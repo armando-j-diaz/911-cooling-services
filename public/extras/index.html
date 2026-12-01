@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Extra Services | 911 Cooling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, friendly, 6th-grade words. A menu the tech hands over, not a checkout.
+   IDEA: design B5 = B4's top (big question + navy "how it works" steps + "Got it" box) and B3's quick list.
+   PICTURE: real product and before/after photos as thumbnails, tap to see big.
+   COLOUR and TYPE: white, light gray #f3f5f8, deep navy #0d1b2a; 911 red only on buttons and prices. Poppins caps headings, Figtree body.
+   LAYOUT: phone = one column; computer = same order, wider list with bigger photos; call bar always at the bottom. */
+:root{color-scheme:light;--ink:#0e1a28;--body:#263241;--mute:#4B5563;--line:#E4E7EB;--deep:#0d1b2a;--red:#D0191F;--redtxt:#B91C1C;--ok:#16A34A}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.pop{font-family:Poppins,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.preview{background:#F4F4F5;color:var(--mute);font-size:13px;text-align:center;padding:6px 12px}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.logo{height:58px;width:auto;display:block}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:2px;font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tel:hover{background:var(--ink);color:#fff}
+.top{padding:clamp(30px,5vw,60px) 0 clamp(24px,4vw,40px)}
+.top h1{font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.06;margin:0 0 12px;text-transform:uppercase;text-wrap:balance}
+.top p{margin:0;font-size:clamp(17px,1.7vw,20px);color:var(--body);max-width:34em}
+.steps{background:var(--deep);color:#fff}
+.steps .wrap{display:grid;gap:16px;padding-block:24px}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.step p{margin:0}
+.step svg{flex:0 0 24px;margin-top:1px}
+.got{display:none;margin-top:18px;background:#F0FDF4;border:2px solid var(--ok);border-radius:2px;padding:12px 14px;gap:10px;align-items:center;font-size:15px;line-height:1.4;font-weight:600}
+.got.on{display:flex}
+.got svg{flex:0 0 20px}
+.list{padding-top:6px}
+.row{padding:18px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.main{display:flex;gap:14px;align-items:flex-start}
+.th{all:unset;cursor:pointer;position:relative;flex:0 0 108px;width:108px;height:108px;border-radius:8px;overflow:hidden;background:#E5E7EB;outline:3px solid transparent;outline-offset:-3px}
+.row.on .th{outline-color:var(--red)}
+.th img,.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.th img.act,.big img.act{opacity:1}
+.th .tt{position:absolute;right:5px;bottom:5px;background:rgba(14,26,40,.82);color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:2px}
+.txt{flex:1;display:flex;flex-direction:column;gap:4px}
+.txt h2{font-weight:700;font-size:19px;line-height:1.2;margin:0}
+.price{font-weight:700;font-size:14px;color:var(--redtxt)}
+.txt p{margin:0;font-size:16px;line-height:1.45;color:var(--body)}
+.big{display:none;position:relative;border-radius:8px;overflow:hidden;background:#E5E7EB}
+.big.open{display:block}
+.big .cap{position:absolute;left:8px;bottom:8px;background:rgba(14,26,40,.82);color:#fff;font-size:13px;font-weight:600;padding:4px 8px;border-radius:2px}
+.opts{display:none;flex-direction:column;gap:8px}
+.opts.open{display:flex}
+.opt{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;border:2px solid #DCE1E7;border-radius:2px;padding:10px 12px}
+.opt.sel{border-color:var(--red)}
+.opt .mk{color:var(--redtxt);line-height:1.3}
+.opt b{display:block;font-size:15px}
+.opt small{display:block;font-size:14px;color:var(--mute);line-height:1.35}
+.opt .pr{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.acts{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.links{display:flex;gap:16px}
+.lk{all:unset;cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;text-decoration:underline}
+.pick{min-height:46px;padding:0 16px;border-radius:2px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:Poppins,sans-serif;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;margin-left:auto}
+.pick:hover{background:#F3F5F8}
+.row.on .pick{background:var(--red);border-color:var(--red);color:#fff}
+.note{padding:26px 0 40px}
+label.pop{display:block;font-weight:700;font-size:18px;margin-bottom:8px}
+label .op{font-family:Figtree,sans-serif;font-weight:600;font-size:15px;color:var(--mute)}
+textarea{width:100%;background:#fff;color:var(--ink);border:2px solid #C8CDD3;border-radius:2px;padding:12px;font:16px/1.45 Figtree,sans-serif;resize:vertical}
+.saved{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.close{background:var(--deep);color:#fff;text-align:center;padding:clamp(36px,6vw,64px) 0 110px}
+.close h2{font-weight:800;font-size:clamp(22px,3.2vw,34px);line-height:1.12;margin:0 0 10px;text-transform:uppercase}
+.close p{margin:0 0 18px;color:#D7DDE5}
+.close a.big-call{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:2px;background:var(--red);color:#fff;text-decoration:none;font-family:Poppins,sans-serif;font-weight:700;font-size:16px}
+.close .foot{margin:24px 0 0;font-size:14px;color:#AEB7C2}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #DCE1E7;box-shadow:0 -6px 18px rgba(14,26,40,.08);z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.bar b{font-size:15px;line-height:1.3}
+.bar a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:2px;background:var(--red);color:#fff;text-decoration:none;font-family:Poppins,sans-serif;font-weight:700;font-size:14px}
+@media(min-width:720px){
+  .steps .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:28px}
+  .th{flex-basis:150px;width:150px;height:150px}
+  .txt h2{font-size:21px}
+  .row{padding:22px 0}
+  .big{max-width:560px}
+  .logo{height:72px}
+}
+@media(max-width:420px){.logo{height:52px}.tel{font-size:14px;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.th img,.big img{transition:none}}
+</style>
+</head>
+<body>
+<div class="preview" id="preview" hidden>Preview only. Taps on this page are not sent anywhere.</div>
+<header><div class="wrap">
+  <img class="logo" src="img/logo.png" alt="911 Cooling Services">
+  <a class="tel" href="tel:7864470015" aria-label="Call 911 Cooling at (786) 447-0015">(786) 447-0015</a>
+</div></header>
+
+<section class="top"><div class="wrap">
+  <h1>Want any extra services?</h1>
+  <p>These extras <b>aren't part of your warranty work.</b> Pick any you'd like to hear about.</p>
+</div></section>
+
+<section class="steps"><div class="wrap">
+  <div class="step"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10V8a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg><p><strong>Tap “I’m interested”</strong></p></div>
+  <div class="step"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p><strong>It goes to our team automatically.</strong></p></div>
+  <div class="step"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg><p><strong>We’ll show you your options at your visit.</strong></p></div>
+</div></section>
+
+<main class="wrap">
+  <div class="got" id="got" role="status" aria-live="polite">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.8" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    <span id="gotText"></span>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="note">
+    <label class="pop" for="note">Anything we should know? <span class="op">(optional)</span></label>
+    <textarea id="note" rows="3" placeholder="Example: the mini split is for my garage"></textarea>
+    <p class="saved" id="saved">Saves on its own. No need to press send. We’ll go over your options with you at your visit.</p>
+  </div>
+</main>
+
+<section class="close"><div class="wrap">
+  <h2>Rather talk to someone?</h2>
+  <p>Ask your tech at your visit, or give us a call.</p>
+  <a class="big-call" href="tel:7864470015">Call (786) 447-0015</a>
+  <p class="foot">911 Cooling · Miami-Dade &amp; Broward</p>
+</div></section>
+
+<div class="bar"><div class="wrap">
+  <b id="barText">Tap “I’m interested” on what you like</b>
+  <a href="tel:7864470015" aria-label="Call (786) 447-0015">Call us</a>
+</div></div>
+
+<script>
+{
+const OPTS=[
+  {id:'nest',name:'Nest Learning Thermostat (latest)',desc:'Learns your schedule and adjusts on its own.',price:''},
+  {id:'ecobee',name:'ecobee Smart Thermostat',desc:'Room sensors help even out hot and cold rooms.',price:''},
+  {id:'honeywell',name:'Honeywell touch-screen thermostat',desc:'Simple touch screen and phone app.',price:''},
+  {id:'basic',name:'Basic Wi-Fi thermostat',desc:'Phone control without the extras.',price:''},
+  {id:'help',name:'Not sure, help me pick',desc:'We’ll go over it with you.',price:''}
+];
+const ITEMS=[
+  {id:'thermo',name:'Smart thermostat',blurb:'Set your temperature from your phone. Helps keep your power bill down.',price:'Price depends on the model',ratio:'4/3',expand:true,
+   slides:[['img/th-nest.jpg','Nest Learning Thermostat (4th gen)'],['img/th-ecobee.jpg','ecobee smart thermostat'],['img/th-touch.jpg','Honeywell touch-screen Wi-Fi thermostat'],['img/th-basic.jpg','Basic Wi-Fi thermostat']]},
+  {id:'duct',name:'Duct cleaning',blurb:'Less dust and cleaner air coming out of every vent.',price:'',ratio:'4/3',tag:'Photo',
+   slides:[['img/duct.jpg','Duct cleaning']]},
+  {id:'iaq',name:'Indoor air quality',blurb:'Whole-home purifier or UV light. Helps with dust, allergies, mold and odors.',price:'Price depends on the option',ratio:'4/3',
+   slides:[['img/iaq-purifier.jpg','Whole-home air purifier (goes in your ducts)'],['img/iaq-uv.jpg','UV light inside the AC']]},
+  {id:'mini',name:'Mini split install',blurb:'Cool a garage, office or new room your main AC can’t reach.',price:'',ratio:'4/3',tag:'Photo',
+   slides:[['img/mini.jpg','Mini split on a wall']]},
+  {id:'coil',name:'Coil cleaning',blurb:'Warranties don’t cover cleaning. A dirty coil makes your AC work harder and cool less.',price:'',ratio:'1208/750',tag:'Before/after',
+   slides:[['img/coil.jpg','Coil cleaning: before and after']]}
+];
+const S={picked:{},opt:null,open:false,idx:{},big:{}};
+// ── Sending: one quiet update a few seconds after the last change ──
+const GAS_URL='https://script.google.com/macros/s/AKfycbyXS8LKHSnLAnfQ95b9aXZgD5hUcNs2_47dQZUXPAurR66_zCt8mHdGpMEZ2hLVZ6AB7Q/exec';                       // Apps Script /exec URL goes here
+const SECRET='e9c4-extras-2b71';
+const Q=new URLSearchParams(location.search);
+const JOB=(Q.get('j')||'').replace(/[^0-9]/g,'').slice(0,12);
+const SRC=(Q.get('src')||'').replace(/[^a-z0-9]/gi,'').slice(0,10);
+const LIVE=!!(GAS_URL&&JOB);
+if(!LIVE)document.getElementById('preview').hidden=false;
+let sendT=null,dirty=false;
+function beacon(event){
+  if(!LIVE)return;
+  const body=JSON.stringify({secret:SECRET,event,job:JOB,src:SRC,
+    picks:ITEMS.filter(it=>S.picked[it.id]).map(it=>it.id),model:S.opt||'',
+    note:(document.getElementById('note')||{}).value||''});
+  try{navigator.sendBeacon(GAS_URL,new Blob([body],{type:'text/plain'}))}
+  catch(e){try{fetch(GAS_URL,{method:'POST',body,mode:'no-cors',keepalive:true})}catch(_){}}
+}
+function queueSend(){dirty=true;clearTimeout(sendT);sendT=setTimeout(flush,4000)}
+function flush(){if(!dirty)return;dirty=false;clearTimeout(sendT);beacon('update')}
+addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+list.innerHTML=ITEMS.map(it=>{
+  S.idx[it.id]=0;const n=it.slides.length;
+  const imgs=it.slides.map((s,j)=>`<img src="${s[0]}" alt="${esc(s[1])}" class="${j?'':'act'}"${j?' loading="lazy"':''}>`).join('');
+  const opts=it.expand?`<div class="opts" data-opts>${OPTS.map(o=>`<button type="button" class="opt" data-opt="${o.id}" aria-pressed="false"><span class="mk">○</span><span><b>${esc(o.name)}</b><small>${esc(o.desc)}</small></span>${o.price?`<span class="pr">${esc(o.price)}</span>`:''}</button>`).join('')}</div>`:'';
+  return `<article class="row" data-id="${it.id}">
+    <div class="main">
+      <button type="button" class="th" data-big aria-label="See a bigger photo of ${esc(it.name)}">${imgs}<span class="tt">${n>1?'1/'+n:it.tag}</span></button>
+      <div class="txt"><h2>${esc(it.name)}</h2>${it.price?`<span class="price">${esc(it.price)}</span>`:''}<p>${esc(it.blurb)}</p></div>
+    </div>
+    <div class="big" style="aspect-ratio:${it.ratio}">${imgs}<span class="cap">${esc(it.slides[0][1])}</span></div>
+    ${opts}
+    <div class="acts"><div class="links"><button type="button" class="lk" data-big aria-expanded="false">See photo</button>${it.expand?'<button type="button" class="lk" data-more aria-expanded="false">See models</button>':''}</div>
+    <button type="button" class="pick" data-pick aria-pressed="false">I’m interested</button></div>
+  </article>`;
+}).join('');
+
+function show(id,j){
+  const it=ITEMS.find(x=>x.id===id),r=list.querySelector(`[data-id="${id}"]`),n=it.slides.length;
+  S.idx[id]=j;
+  r.querySelectorAll('.th img').forEach((im,k)=>im.classList.toggle('act',k===j));
+  r.querySelectorAll('.big img').forEach((im,k)=>im.classList.toggle('act',k===j));
+  r.querySelector('.tt').textContent=(j+1)+'/'+n;
+  r.querySelector('.cap').textContent=it.slides[j][1];
+}
+function render(){
+  const n=ITEMS.filter(it=>S.picked[it.id]).length;
+  ITEMS.forEach(it=>{
+    const r=list.querySelector(`[data-id="${it.id}"]`),on=!!S.picked[it.id],b=r.querySelector('[data-pick]');
+    r.classList.toggle('on',on);b.textContent=on?'✓ Sent':'I’m interested';b.setAttribute('aria-pressed',on);
+    const big=!!S.big[it.id];r.querySelector('.big').classList.toggle('open',big);
+    const lk=r.querySelector('.lk[data-big]');lk.textContent=big?'Hide photo':'See photo';lk.setAttribute('aria-expanded',big);
+  });
+  list.querySelectorAll('[data-opt]').forEach(o=>{const sel=o.dataset.opt===S.opt;o.classList.toggle('sel',sel);o.setAttribute('aria-pressed',sel);o.querySelector('.mk').textContent=sel?'●':'○'});
+  document.getElementById('got').classList.toggle('on',n>0);
+  document.getElementById('gotText').textContent=`Got it! ${n} ${n===1?'pick was':'picks were'} sent to 911 Cooling. Tap again to undo.`;
+  document.getElementById('barText').textContent=n?`✓ ${n} ${n===1?'pick':'picks'} sent to our team`:'Tap “I’m interested” on what you like';
+}
+list.addEventListener('click',e=>{
+  const r=e.target.closest('.row');if(!r)return;const id=r.dataset.id;
+  if(e.target.closest('[data-pick]')){S.picked[id]=!S.picked[id];render();queueSend();return}
+  if(e.target.closest('[data-big]')){S.big[id]=!S.big[id];render();return}
+  const more=e.target.closest('[data-more]');
+  if(more){S.open=!S.open;r.querySelector('[data-opts]').classList.toggle('open',S.open);more.textContent=S.open?'Hide models':'See models';more.setAttribute('aria-expanded',S.open);return}
+  const opt=e.target.closest('[data-opt]');
+  if(opt){S.opt=S.opt===opt.dataset.opt?null:opt.dataset.opt;if(S.opt)S.picked.thermo=true;render();queueSend()}
+});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>ITEMS.forEach(it=>{if(it.slides.length>1)show(it.id,(S.idx[it.id]+1)%it.slides.length)}),5000);
+}
+const note=document.getElementById('note'),saved=document.getElementById('saved'),base=saved.textContent;let nt;
+note.addEventListener('input',()=>{saved.textContent='Saving…';queueSend();clearTimeout(nt);nt=setTimeout(()=>{saved.textContent=note.value.trim()?'✓ Note saved.':base},4500)});
+// Pre-check what they picked on the form (?p=Smart thermostat, Coil cleaning)
+const FORM_P=(Q.get('p')||'').toLowerCase();
+if(FORM_P){const keys={thermo:'thermostat',duct:'duct',iaq:'air quality',mini:'mini split',coil:'coil'};
+  Object.keys(keys).forEach(k=>{if(FORM_P.includes(keys[k]))S.picked[k]=true});}
+render();
+beacon('page_open');
+}
+</script>
+</body>
+</html>
