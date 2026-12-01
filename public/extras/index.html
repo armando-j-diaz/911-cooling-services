@@ -21,6 +21,7 @@ body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Figtree,system-ui,s
 h1,h2,h3,.pop{font-family:Poppins,system-ui,sans-serif}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.thanks{background:#E8F6EE;color:#14532D;font-weight:600;font-size:15px;text-align:center;padding:12px 16px;border-bottom:1px solid #CDEBD8}
 .preview{background:#F4F4F5;color:var(--mute);font-size:13px;text-align:center;padding:6px 12px}
 .wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
 header{border-bottom:1px solid var(--line)}
@@ -95,6 +96,7 @@ textarea{width:100%;background:#fff;color:var(--ink);border:2px solid #C8CDD3;bo
 </style>
 </head>
 <body>
+<div class="thanks" id="thanks" hidden>✓ Thanks! We got your info. You’re all set.</div>
 <div class="preview" id="preview" hidden>Preview only. Taps on this page are not sent anywhere.</div>
 <header><div class="wrap">
   <img class="logo" src="img/logo.png" alt="911 Cooling Services">
@@ -167,6 +169,8 @@ const JOB=(Q.get('j')||'').replace(/[^0-9]/g,'').slice(0,12);
 const SRC=(Q.get('src')||'').replace(/[^a-z0-9]/gi,'').slice(0,10);
 const LIVE=!!(GAS_URL&&JOB);
 if(!LIVE)document.getElementById('preview').hidden=false;
+if(/^form/.test(SRC))document.getElementById('thanks').hidden=false;
+const T0=Date.now();let resendT=null;
 let sendT=null,dirty=false;
 function beacon(event){
   if(!LIVE)return;
@@ -177,7 +181,9 @@ function beacon(event){
   catch(e){try{fetch(GAS_URL,{method:'POST',body,mode:'no-cors',keepalive:true})}catch(_){}}
 }
 function queueSend(){dirty=true;clearTimeout(sendT);sendT=setTimeout(flush,4000)}
-function flush(){if(!dirty)return;dirty=false;clearTimeout(sendT);beacon('update')}
+function flush(){if(!dirty)return;dirty=false;clearTimeout(sendT);beacon('update');
+  // Right after the form, our system may still be saving the job (~10-20s). Send once more at 30s so early taps aren't lost.
+  const left=30000-(Date.now()-T0);if(left>0&&!resendT)resendT=setTimeout(()=>beacon('update'),left)}
 addEventListener('pagehide',flush);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
