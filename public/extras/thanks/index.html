@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Thank You | 911 Cooling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Thank-you screen after the appointment form. Looks like a simple notification:
+   say "we got it" first, the text is coming, then one quiet button to the extras page. */
+:root{color-scheme:light;--ink:#0e1a28;--mute:#4B5563;--line:#E4E7EB;--red:#D0191F;--ok:#16A34A}
+*{box-sizing:border-box}
+html,body{margin:0;background:#F3F5F8}
+body{color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(14,26,40,.07);max-width:420px;width:100%;padding:28px 24px 26px;text-align:center}
+.logo{height:46px;width:auto;display:block;margin:0 auto 18px}
+.check{width:64px;height:64px;border-radius:50%;background:#E8F6EE;display:grid;place-items:center;margin:0 auto 14px}
+.check svg{width:34px;height:34px}
+h1{font-family:Poppins,system-ui,sans-serif;font-size:26px;line-height:1.2;margin:0 0 8px}
+.lead{font-size:18px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0}
+.picked{margin:16px 0 0;padding:10px 12px;background:#F3F5F8;border-radius:10px;font-size:15px;color:var(--ink)}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0 18px}
+.ask{margin:0 0 12px;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.btn:focus-visible{outline:3px solid #2563EB;outline-offset:3px}
+.small{color:var(--mute);font-size:13px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="../img/logo.png" alt="911 Cooling Services">
+  <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>Thank you!</h1>
+  <p class="lead">We got your info.</p>
+  <p class="sub">You’ll get a confirmation text from us soon.</p>
+  <p class="picked" id="picked" hidden></p>
+  <hr>
+  <p class="ask">Want to learn about the extra services we offer?</p>
+  <a class="btn" id="go" href="../">See extra services</a>
+  <p class="small">Not part of your warranty work. Nothing to pay.</p>
+</main>
+<script>
+// Pass the job number, source and form picks on to the extras page.
+const Q=new URLSearchParams(location.search);
+const out=new URLSearchParams();
+['j','src','p'].forEach(k=>{const v=Q.get(k);if(v)out.set(k,v)});
+if([...out].length)document.getElementById('go').href='../?'+out.toString();
+// If they picked extras on the form, say so (ignore "No thanks").
+const picks=(Q.get('p')||'').split(',').map(s=>s.replace(/\s*\(.*\)\s*/,'').trim()).filter(s=>s&&!/^no thanks$/i.test(s));
+if(picks.length){
+  const el=document.getElementById('picked');
+  el.textContent='We noted you’d like info on: '+picks.join(', ')+'.';
+  el.hidden=false;
+  document.querySelector('.ask').textContent='Want to see the details and other options?';
+}
+</script>
+</body>
+</html>

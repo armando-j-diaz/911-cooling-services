@@ -169,7 +169,6 @@ const JOB=(Q.get('j')||'').replace(/[^0-9]/g,'').slice(0,12);
 const SRC=(Q.get('src')||'').replace(/[^a-z0-9]/gi,'').slice(0,10);
 const LIVE=!!(GAS_URL&&JOB);
 if(!LIVE)document.getElementById('preview').hidden=false;
-if(/^form/.test(SRC))document.getElementById('thanks').hidden=false;
 const T0=Date.now();let resendT=null;
 let sendT=null,dirty=false;
 function beacon(event){
