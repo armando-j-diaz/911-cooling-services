@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Extra Services | 911 Cooling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* One-tap version (Dec 2026): tap one thing -> it is sent right away -> "Sent" screen with Undo + Add more.
+   /extras = regular prices. /extrasd = 25% feedback prices (link from the "it went well" reply). Same file, one flag. */
+
+/* VOICE: plain, friendly, 6th-grade words. A menu the tech hands over, not a checkout.
+   IDEA: design B5 = B4's top (big question + navy "how it works" steps + "Got it" box) and B3's quick list.
+   PICTURE: real product and before/after photos as thumbnails, tap to see big.
+   COLOUR and TYPE: white, light gray #f3f5f8, deep navy #0d1b2a; 911 red only on buttons and prices. Poppins caps headings, Figtree body.
+   LAYOUT: phone = one column; computer = same order, wider list with bigger photos; call bar always at the bottom. */
+:root{color-scheme:light;--ink:#0e1a28;--body:#263241;--mute:#4B5563;--line:#E4E7EB;--deep:#0d1b2a;--red:#D0191F;--redtxt:#B91C1C;--ok:#16A34A}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.pop{font-family:Poppins,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.preview{background:#F4F4F5;color:var(--mute);font-size:13px;text-align:center;padding:6px 12px}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.logo{height:58px;width:auto;display:block}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:2px;font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tel:hover{background:var(--ink);color:#fff}
+.top{padding:clamp(30px,5vw,60px) 0 clamp(24px,4vw,40px)}
+.top h1{font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.06;margin:0 0 12px;text-transform:uppercase;text-wrap:balance}
+.top p{margin:0;font-size:clamp(17px,1.7vw,20px);color:var(--body);max-width:34em}
+.steps{background:var(--deep);color:#fff}
+.steps .wrap{display:grid;gap:16px;padding-block:24px}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.step p{margin:0}
+.step svg{flex:0 0 24px;margin-top:1px}
+.list{padding-top:6px}
+.row{padding:18px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.main{display:flex;gap:14px;align-items:flex-start}
+.th{all:unset;cursor:pointer;position:relative;flex:0 0 108px;width:108px;height:108px;border-radius:8px;overflow:hidden;background:#E5E7EB;outline:3px solid transparent;outline-offset:-3px}
+.row.on .th{outline-color:var(--red)}
+.th img,.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.th img.act,.big img.act{opacity:1}
+.th .tt{position:absolute;right:5px;bottom:5px;background:rgba(14,26,40,.82);color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:2px}
+.txt{flex:1;display:flex;flex-direction:column;gap:4px}
+.txt h2{font-weight:700;font-size:19px;line-height:1.2;margin:0}
+.price{font-weight:700;font-size:14px;color:var(--redtxt)}
+.txt p{margin:0;font-size:16px;line-height:1.45;color:var(--body)}
+.big{display:none;position:relative;border-radius:8px;overflow:hidden;background:#E5E7EB}
+.big.open{display:block}
+.big .cap{position:absolute;left:8px;bottom:8px;background:rgba(14,26,40,.82);color:#fff;font-size:13px;font-weight:600;padding:4px 8px;border-radius:2px}
+.opts{display:none;flex-direction:column;gap:8px}
+.opts.open{display:flex}
+.opt{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;border:2px solid #DCE1E7;border-radius:2px;padding:10px 12px}
+.opt.sel{border-color:var(--red)}
+.opt .mk{color:var(--redtxt);line-height:1.3}
+.opt b{display:block;font-size:15px}
+.opt small{display:block;font-size:14px;color:var(--mute);line-height:1.35}
+.opt .pr{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.acts{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.links{display:flex;gap:16px}
+.lk{all:unset;cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;text-decoration:underline}
+.pick{min-height:46px;padding:0 16px;border-radius:2px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:Poppins,sans-serif;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;margin-left:auto}
+.pick:hover{background:#F3F5F8}
+.row.on .pick{background:var(--red);border-color:var(--red);color:#fff}
+.close{background:var(--deep);color:#fff;text-align:center;padding:clamp(36px,6vw,64px) 0 110px}
+.close h2{font-weight:800;font-size:clamp(22px,3.2vw,34px);line-height:1.12;margin:0 0 10px;text-transform:uppercase}
+.close p{margin:0 0 18px;color:#D7DDE5}
+.close a.big-call{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:2px;background:var(--red);color:#fff;text-decoration:none;font-family:Poppins,sans-serif;font-weight:700;font-size:16px}
+.close .foot{margin:24px 0 0;font-size:14px;color:#AEB7C2}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #DCE1E7;box-shadow:0 -6px 18px rgba(14,26,40,.08);z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.bar b{font-size:15px;line-height:1.3}
+.bar a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:2px;background:var(--red);color:#fff;text-decoration:none;font-family:Poppins,sans-serif;font-weight:700;font-size:14px}
+@media(min-width:720px){
+  .steps .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:28px}
+  .th{flex-basis:150px;width:150px;height:150px}
+  .txt h2{font-size:21px}
+  .row{padding:22px 0}
+  .big{max-width:560px}
+  .logo{height:72px}
+}
+@media(max-width:420px){.logo{height:52px}.tel{font-size:14px;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.th img,.big img{transition:none}}
+
+.fb{display:inline-block;background:#E8F6EE;color:#14532D;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;margin:0 0 14px}
+.row.on .pick{background:var(--red);border-color:var(--red);color:#fff}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--deep);color:#fff;font-weight:600;font-size:15px;padding:10px 16px;border-radius:10px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+/* Sent screen: looks like the simple thank-you card */
+.sheet{position:fixed;inset:0;background:#F3F5F8;z-index:20;display:none;align-items:center;justify-content:center;padding:24px 16px;overflow:auto}
+.sheet.on{display:flex}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(14,26,40,.07);max-width:420px;width:100%;padding:28px 24px 24px;text-align:center}
+.card .clogo{height:44px;width:auto;display:block;margin:0 auto 16px}
+.check{width:64px;height:64px;border-radius:50%;background:#E8F6EE;display:grid;place-items:center;margin:0 auto 14px}
+.card h2{font-family:Poppins,system-ui,sans-serif;font-size:26px;line-height:1.2;margin:0 0 6px}
+.card .lead{font-size:18px;margin:0}
+.card .sub{color:var(--mute);margin:4px 0 0}
+.your{margin:16px 0 0;padding:12px 14px;background:#F3F5F8;border-radius:10px;text-align:left;font-size:15px}
+.your b{display:block;margin-bottom:4px}
+.your ul{margin:0;padding-left:20px}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btns button{flex:1;min-height:50px;border-radius:12px;font:700 16px Poppins,system-ui,sans-serif;cursor:pointer}
+.b-undo{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.b-more{background:var(--red);color:#fff;border:2px solid var(--red);box-shadow:0 4px 14px rgba(208,25,31,.28)}
+.form{text-align:left;margin-top:16px;display:grid;gap:10px}
+.form label{font-weight:700;font-size:15px}
+.form input{width:100%;min-height:46px;border:2px solid #C8CDD3;border-radius:10px;padding:0 12px;font:16px Figtree,sans-serif;color:var(--ink);background:#fff}
+.form .err{color:var(--redtxt);font-size:14px;margin:0;min-height:1em}
+.form .send{min-height:50px;border-radius:12px;background:var(--red);color:#fff;border:0;font:700 16px Poppins,system-ui,sans-serif;cursor:pointer}
+.form .cancel{background:none;border:0;color:var(--mute);text-decoration:underline;font:600 15px Figtree,sans-serif;cursor:pointer;min-height:40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img class="logo" src="/extras/img/logo.png" alt="911 Cooling Services">
+  <a class="tel" href="tel:7864470015" aria-label="Call 911 Cooling at (786) 447-0015">(786) 447-0015</a>
+</div></header>
+
+<section class="top"><div class="wrap">
+  <p class="fb">Thanks for your feedback! Your 25% off is already in these prices.</p>
+  <h1>Want any extra services?</h1>
+  <p>These extras <b>aren't part of your home warranty.</b> Tap the one you want and we’ll reach out.</p>
+</div></section>
+
+<section class="steps"><div class="wrap">
+  <div class="step"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10V8a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg><p><strong>Tap the one you want.</strong></p></div>
+  <div class="step"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p><strong>It’s sent to our team right away.</strong></p></div>
+  <div class="step"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg><p><strong>We’ll contact you within 24 hours.</strong></p></div>
+</div></section>
+
+<main class="wrap">
+  <div class="list" id="list"></div>
+</main>
+
+<section class="close"><div class="wrap">
+  <h2>Rather talk to someone?</h2>
+  <p>Give us a call. We’re happy to help.</p>
+  <a class="big-call" href="tel:7864470015">Call (786) 447-0015</a>
+  <p class="foot">911 Cooling · Miami-Dade &amp; Broward</p>
+</div></section>
+
+<div class="bar"><div class="wrap">
+  <b id="barText">Tap the one you want</b>
+  <a href="tel:7864470015" aria-label="Call (786) 447-0015">Call us</a>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="card">
+    <img class="clogo" src="/extras/img/logo.png" alt="">
+    <!-- step 1 (no link only): where can we reach you -->
+    <div id="askBox" hidden>
+      <h2 id="sheetTitleAsk">Almost done</h2>
+      <p class="sub">Where can we reach you about <b id="askItem"></b>?</p>
+      <form class="form" id="askForm" novalidate>
+        <label for="fName">Your name</label><input id="fName" autocomplete="name" required>
+        <label for="fPhone">Phone</label><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required>
+        <label for="fStreet">Street address</label><input id="fStreet" autocomplete="address-line1" required>
+        <div style="display:grid;grid-template-columns:1fr 110px;gap:10px">
+          <div style="display:grid;gap:6px"><label for="fCity">City</label><input id="fCity" autocomplete="address-level2" required></div>
+          <div style="display:grid;gap:6px"><label for="fZip">ZIP</label><input id="fZip" autocomplete="postal-code" inputmode="numeric" maxlength="5" required></div>
+        </div>
+        <p class="err" id="askErr"></p>
+        <button class="send" type="submit">Send</button>
+        <button class="cancel" type="button" id="askCancel">Never mind</button>
+      </form>
+    </div>
+    <!-- step 2: sent -->
+    <div id="sentBox">
+      <div class="check" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 id="sheetTitle">Sent!</h2>
+      <p class="lead">We’ll contact you within 24 hours.</p>
+      <div class="your"><b>Your request</b><ul id="yourList"></ul></div>
+      <div class="btns">
+        <button type="button" class="b-undo" id="undoBtn">Undo</button>
+        <button type="button" class="b-more" id="moreBtn">Add more</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const DISC=true;
+const PRICES=DISC
+  ?{thermo:'Starting at $200',duct:'$99 per vent',iaq:'Starting at $159',mini:'Starting at $1,200',coil:'Starting at $350'}
+  :{thermo:'Starting at $269',duct:'$129 per vent',iaq:'Starting at $219',mini:'Starting at $1,599',coil:'Starting at $469'};
+const OPTS=[
+  {id:'nest',name:'Nest Learning Thermostat (latest)',desc:'Learns your schedule and adjusts on its own.',price:''},
+  {id:'ecobee',name:'ecobee Smart Thermostat',desc:'Room sensors help even out hot and cold rooms.',price:''},
+  {id:'honeywell',name:'Honeywell touch-screen thermostat',desc:'Simple touch screen and phone app.',price:''},
+  {id:'basic',name:'Basic Wi-Fi thermostat',desc:'Phone control without the extras.',price:''},
+  {id:'help',name:'Not sure, help me pick',desc:'We’ll go over it with you.',price:''}
+];
+const ITEMS=[
+  {id:'thermo',name:'Smart thermostat',blurb:'Set your temperature from your phone. Helps keep your power bill down.',price:'Price depends on the model',ratio:'4/3',expand:true,
+   slides:[['img/th-nest.jpg','Nest Learning Thermostat (4th gen)'],['img/th-ecobee.jpg','ecobee smart thermostat'],['img/th-touch.jpg','Honeywell touch-screen Wi-Fi thermostat'],['img/th-basic.jpg','Basic Wi-Fi thermostat']]},
+  {id:'duct',name:'Duct cleaning',blurb:'Less dust and cleaner air coming out of every vent.',price:'',ratio:'4/3',tag:'Photo',
+   slides:[['img/duct.jpg','Duct cleaning']]},
+  {id:'iaq',name:'Indoor air quality',blurb:'Whole-home purifier or UV light. Helps with dust, allergies, mold and odors.',price:'Price depends on the option',ratio:'4/3',
+   slides:[['img/iaq-purifier.jpg','Whole-home air purifier (goes in your ducts)'],['img/iaq-uv.jpg','UV light inside the AC']]},
+  {id:'mini',name:'Mini split install',blurb:'Cool a garage, office or new room your main AC can’t reach.',price:'',ratio:'4/3',tag:'Photo',
+   slides:[['img/mini.jpg','Mini split on a wall']]},
+  {id:'coil',name:'Coil cleaning',blurb:'Warranties don’t cover cleaning. A dirty coil makes your AC work harder and cool less.',price:'',ratio:'1208/750',tag:'Before/after',
+   slides:[['img/coil.jpg','Coil cleaning: before and after']]}
+];
+ITEMS.forEach(it=>{it.price=PRICES[it.id];it.slides.forEach(s=>s[0]='/extras/'+s[0])});
+const NAME={};ITEMS.forEach(it=>NAME[it.id]=it.name);
+const MODEL={};OPTS.forEach(o=>MODEL[o.id]=o.name);
+
+// ── Who is this? A feedback link carries the old job (j) and a signature (k). No link = we ask for contact info.
+const GAS_URL='https://script.google.com/macros/s/AKfycbyXS8LKHSnLAnfQ95b9aXZgD5hUcNs2_47dQZUXPAurR66_zCt8mHdGpMEZ2hLVZ6AB7Q/exec';
+const SECRET='e9c4-extras-2b71';
+const Q=new URLSearchParams(location.search);
+const C=(Q.get('c')||'').replace(/[^0-9]/g,'').slice(0,12);
+const K=(Q.get('k')||'').replace(/[^a-z0-9]/gi,'').slice(0,40);
+const SRC=(Q.get('src')||'').replace(/[^a-z0-9]/gi,'').slice(0,10);
+const LINKED=!!(C&&K);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let VID=store.get('ex_vid');if(!VID){VID=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('ex_vid',VID)}
+const KEY='ex_req_'+(LINKED?'c'+C:'v')+(DISC?'d':'');
+const WEEK=7*864e5;
+let S=store.get(KEY);if(!S||!S.t||Date.now()-S.t>WEEK)S={t:Date.now(),picked:[]};   // picked: [{id,model}] in tap order
+let contact=LINKED?null:store.get('ex_contact');
+const save=()=>store.set(KEY,S);
+
+function post(event,extra){
+  if(!GAS_URL)return;
+  const body=JSON.stringify(Object.assign({secret:SECRET,event,c:C,k:K,src:SRC,vid:VID,disc:DISC,picks:S.picked},extra||{}));
+  try{fetch(GAS_URL,{method:'POST',body,mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'}})}
+  catch(e){try{navigator.sendBeacon(GAS_URL,new Blob([body],{type:'text/plain'}))}catch(_){}}
+}
+
+// ── List
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+const st={idx:{},big:{},open:false};
+list.innerHTML=ITEMS.map(it=>{
+  st.idx[it.id]=0;const n=it.slides.length;
+  const imgs=it.slides.map((s,j)=>`<img src="${s[0]}" alt="${esc(s[1])}" class="${j?'':'act'}"${j?' loading="lazy"':''}>`).join('');
+  const opts=it.expand?`<div class="opts" data-opts><p style="margin:0;font-weight:700">Which one?</p>${OPTS.map(o=>`<button type="button" class="opt" data-opt="${o.id}"><span class="mk">○</span><span><b>${esc(o.name)}</b><small>${esc(o.desc)}</small></span></button>`).join('')}</div>`:'';
+  return `<article class="row" data-id="${it.id}">
+    <div class="main">
+      <button type="button" class="th" data-big aria-label="See a bigger photo of ${esc(it.name)}">${imgs}<span class="tt">${n>1?'1/'+n:it.tag}</span></button>
+      <div class="txt"><h2>${esc(it.name)}</h2><span class="price">${esc(it.price)}</span><p>${esc(it.blurb)}</p></div>
+    </div>
+    <div class="big" style="aspect-ratio:${it.ratio}">${imgs}<span class="cap">${esc(it.slides[0][1])}</span></div>
+    ${opts}
+    <div class="acts"><div class="links"><button type="button" class="lk" data-big aria-expanded="false">See photo</button></div>
+    <button type="button" class="pick" data-pick>I want this</button></div>
+  </article>`;
+}).join('');
+
+function has(id){return S.picked.some(p=>p.id===id)}
+function render(){
+  ITEMS.forEach(it=>{
+    const r=list.querySelector(`[data-id="${it.id}"]`),on=has(it.id),b=r.querySelector('[data-pick]');
+    r.classList.toggle('on',on);b.textContent=on?'✓ Requested':'I want this';b.setAttribute('aria-pressed',on);
+    const big=!!st.big[it.id];r.querySelector('.big').classList.toggle('open',big);
+    const lk=r.querySelector('.lk[data-big]');lk.textContent=big?'Hide photo':'See photo';lk.setAttribute('aria-expanded',big);
+  });
+  const p=S.picked.find(x=>x.id==='thermo');
+  list.querySelectorAll('[data-opt]').forEach(o=>{const sel=!!p&&p.model===o.dataset.opt;o.classList.toggle('sel',sel);o.querySelector('.mk').textContent=sel?'●':'○'});
+  const n=S.picked.length;
+  document.getElementById('barText').textContent=n?`✓ ${n} ${n===1?'request':'requests'} sent`:'Tap the one you want';
+  document.getElementById('yourList').innerHTML=S.picked.map(p=>`<li>${esc(NAME[p.id])}${p.model?' ('+esc(MODEL[p.model])+')':''}</li>`).join('');
+}
+function show(id,j){
+  const it=ITEMS.find(x=>x.id===id),r=list.querySelector(`[data-id="${id}"]`),n=it.slides.length;st.idx[id]=j;
+  r.querySelectorAll('.th img').forEach((im,k)=>im.classList.toggle('act',k===j));
+  r.querySelectorAll('.big img').forEach((im,k)=>im.classList.toggle('act',k===j));
+  r.querySelector('.tt').textContent=(j+1)+'/'+n;r.querySelector('.cap').textContent=it.slides[j][1];
+}
+let toastT;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
+
+// ── Sent screen
+const sheet=document.getElementById('sheet'),askBox=document.getElementById('askBox'),sentBox=document.getElementById('sentBox');
+let pending=null,lastFocus=null;
+function openSheet(ask){lastFocus=document.activeElement;askBox.hidden=!ask;sentBox.hidden=!!ask;sheet.classList.add('on');document.body.style.overflow='hidden';
+  setTimeout(()=>(ask?document.getElementById('fName'):document.getElementById('moreBtn')).focus(),30)}
+function closeSheet(){sheet.classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+
+function add(id,model){
+  if(has(id)){                          // thermostat: changing the model just updates it
+    const p=S.picked.find(x=>x.id===id);if(model&&p.model!==model){p.model=model;save();render();post('pick',{item:id,model,contact});}
+    openSheet(false);return;
+  }
+  if(!LINKED&&!contact){pending={id,model};document.getElementById('askItem').textContent=NAME[id];openSheet(true);return}
+  S.picked.push({id,model:model||''});S.t=S.t||Date.now();save();render();
+  post('pick',{item:id,model:model||'',contact});
+  openSheet(false);
+}
+function remove(id,msg){
+  if(!has(id))return;
+  S.picked=S.picked.filter(p=>p.id!==id);save();render();
+  post('remove',{item:id,contact});
+  toast(msg||('Removed: '+NAME[id]));
+}
+document.getElementById('undoBtn').addEventListener('click',()=>{
+  const last=S.picked[S.picked.length-1];closeSheet();if(last)remove(last.id,'Undone: '+NAME[last.id]);
+});
+document.getElementById('moreBtn').addEventListener('click',closeSheet);
+document.getElementById('askCancel').addEventListener('click',()=>{pending=null;closeSheet()});
+document.getElementById('askForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.replace(/[^0-9]/g,''),street=document.getElementById('fStreet').value.trim(),city=document.getElementById('fCity').value.trim(),zip=document.getElementById('fZip').value.replace(/[^0-9]/g,'');
+  const err=document.getElementById('askErr');
+  if(name.length<2){err.textContent='Please add your name.';return}
+  if(phone.length<10){err.textContent='Please add a 10-digit phone number.';return}
+  if(street.length<4||city.length<2){err.textContent='Please add your street and city.';return}
+  if(zip.length!==5){err.textContent='Please add your 5-digit ZIP.';return}
+  err.textContent='';contact={name:name.slice(0,80),phone:phone.slice(-10),street:street.slice(0,120),city:city.slice(0,60),zip};store.set('ex_contact',contact);
+  const p=pending;pending=null;if(p)add(p.id,p.model);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeSheet()});
+
+list.addEventListener('click',e=>{
+  const r=e.target.closest('.row');if(!r)return;const id=r.dataset.id;
+  if(e.target.closest('[data-big]')){st.big[id]=!st.big[id];render();return}
+  const opt=e.target.closest('[data-opt]');if(opt){add('thermo',opt.dataset.opt);return}
+  if(e.target.closest('[data-pick]')){
+    if(has(id)){remove(id);return}
+    const it=ITEMS.find(x=>x.id===id);
+    if(it.expand){const box=r.querySelector('[data-opts]');box.classList.add('open');box.scrollIntoView({behavior:'smooth',block:'nearest'});toast('Pick a model');return}
+    add(id,'');
+  }
+});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>ITEMS.forEach(it=>{if(it.slides.length>1)show(it.id,(st.idx[it.id]+1)%it.slides.length)}),5000);
+}
+render();
+post('page_open');
+}
+</script>
+</body>
+</html>
