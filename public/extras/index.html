@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* One-tap version (Dec 2026): tap one thing -> it is sent right away -> "Sent" screen with Undo + Add more.
-   /extras = regular prices. /extrasd = 25% feedback prices (link from the "it went well" reply). Same file, one flag. */
+   /extras = regular prices. /extrasd = feedback prices (link from the "it went well" reply). Same file, one flag. */
 
 /* VOICE: plain, friendly, 6th-grade words. A menu the tech hands over, not a checkout.
    IDEA: design B5 = B4's top (big question + navy "how it works" steps + "Got it" box) and B3's quick list.
@@ -49,6 +49,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .th .tt{position:absolute;right:5px;bottom:5px;background:rgba(14,26,40,.82);color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:2px}
 .txt{flex:1;display:flex;flex-direction:column;gap:4px}
 .txt h2{font-weight:700;font-size:19px;line-height:1.2;margin:0}
+.prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.price-regular{font-weight:600;font-size:14px;color:var(--mute)}
 .price{font-weight:700;font-size:14px;color:var(--redtxt)}
 .txt p{margin:0;font-size:16px;line-height:1.45;color:var(--body)}
 .big{display:none;position:relative;border-radius:8px;overflow:hidden;background:#E5E7EB}
@@ -189,9 +191,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <script>
 {
 const DISC=false;
-const PRICES=DISC
-  ?{thermo:'Starting at $200',duct:'$99 per vent',iaq:'Starting at $159',mini:'Starting at $1,200',coil:'Starting at $350'}
-  :{thermo:'Starting at $269',duct:'$129 per vent',iaq:'Starting at $219',mini:'Starting at $1,599',coil:'Starting at $469'};
+const PRICES={
+  thermo:{regular:'$269',feedback:'$200',prefix:'Starting at '},
+  duct:{regular:'$129',feedback:'$99',suffix:' per vent'},
+  iaq:{regular:'$219',feedback:'$159',prefix:'Starting at '},
+  mini:{regular:'$1,599',feedback:'$1,200',prefix:'Starting at '},
+  coil:{regular:'$469',feedback:'$350',prefix:'Starting at '}
+};
 const OPTS=[
   {id:'nest',name:'Nest Learning Thermostat (latest)',desc:'Learns your schedule and adjusts on its own.',price:''},
   {id:'ecobee',name:'ecobee Smart Thermostat',desc:'Room sensors help even out hot and cold rooms.',price:''},
@@ -200,18 +206,18 @@ const OPTS=[
   {id:'help',name:'Not sure, help me pick',desc:'We’ll go over it with you.',price:''}
 ];
 const ITEMS=[
-  {id:'thermo',name:'Smart thermostat',blurb:'Set your temperature from your phone. Helps keep your power bill down.',price:'Price depends on the model',ratio:'4/3',expand:true,
+  {id:'thermo',name:'Smart thermostat',blurb:'Set your temperature from your phone. Helps keep your power bill down.',ratio:'4/3',expand:true,
    slides:[['img/th-nest.jpg','Nest Learning Thermostat (4th gen)'],['img/th-ecobee.jpg','ecobee smart thermostat'],['img/th-touch.jpg','Honeywell touch-screen Wi-Fi thermostat'],['img/th-basic.jpg','Basic Wi-Fi thermostat']]},
-  {id:'duct',name:'Duct cleaning',blurb:'Less dust and cleaner air coming out of every vent.',price:'',ratio:'4/3',tag:'Photo',
+  {id:'duct',name:'Duct cleaning',blurb:'Less dust and cleaner air coming out of every vent.',ratio:'4/3',tag:'Photo',
    slides:[['img/duct.jpg','Duct cleaning']]},
-  {id:'iaq',name:'Indoor air quality',blurb:'Whole-home purifier or UV light. Helps with dust, allergies, mold and odors.',price:'Price depends on the option',ratio:'4/3',
+  {id:'iaq',name:'Indoor air quality',blurb:'Whole-home purifier or UV light. Helps with dust, allergies, mold and odors.',ratio:'4/3',
    slides:[['img/iaq-purifier.jpg','Whole-home air purifier (goes in your ducts)'],['img/iaq-uv.jpg','UV light inside the AC']]},
-  {id:'mini',name:'Mini split install',blurb:'Cool a garage, office or new room your main AC can’t reach.',price:'',ratio:'4/3',tag:'Photo',
+  {id:'mini',name:'Mini split install',blurb:'Cool a garage, office or new room your main AC can’t reach.',ratio:'4/3',tag:'Photo',
    slides:[['img/mini.jpg','Mini split on a wall']]},
-  {id:'coil',name:'Coil cleaning',blurb:'Warranties don’t cover cleaning. A dirty coil makes your AC work harder and cool less.',price:'',ratio:'1208/750',tag:'Before/after',
+  {id:'coil',name:'Coil cleaning',blurb:'Warranties don’t cover cleaning. A dirty coil makes your AC work harder and cool less.',ratio:'1208/750',tag:'Before/after',
    slides:[['img/coil.jpg','Coil cleaning: before and after']]}
 ];
-ITEMS.forEach(it=>{it.price=PRICES[it.id];it.slides.forEach(s=>s[0]='/extras/'+s[0])});
+ITEMS.forEach(it=>{it.slides.forEach(s=>s[0]='/extras/'+s[0])});
 const NAME={};ITEMS.forEach(it=>NAME[it.id]=it.name);
 const MODEL={};OPTS.forEach(o=>MODEL[o.id]=o.name);
 
@@ -246,10 +252,13 @@ list.innerHTML=ITEMS.map(it=>{
   st.idx[it.id]=0;const n=it.slides.length;
   const imgs=it.slides.map((s,j)=>`<img src="${s[0]}" alt="${esc(s[1])}" class="${j?'':'act'}"${j?' loading="lazy"':''}>`).join('');
   const opts=it.expand?`<div class="opts" data-opts><p style="margin:0;font-weight:700">Which one?</p>${OPTS.map(o=>`<button type="button" class="opt" data-opt="${o.id}"><span class="mk">○</span><span><b>${esc(o.name)}</b><small>${esc(o.desc)}</small></span></button>`).join('')}</div>`:'';
+  const {regular,feedback,prefix='',suffix=''}=PRICES[it.id];
+  const price=prefix+(DISC?feedback:regular)+suffix;
+  const comparison=DISC?`<del class="price-regular">${esc(regular)}</del>`:'';
   return `<article class="row" data-id="${it.id}">
     <div class="main">
       <button type="button" class="th" data-big aria-label="See a bigger photo of ${esc(it.name)}">${imgs}<span class="tt">${n>1?'1/'+n:it.tag}</span></button>
-      <div class="txt"><h2>${esc(it.name)}</h2><span class="price">${esc(it.price)}</span><p>${esc(it.blurb)}</p></div>
+      <div class="txt"><h2>${esc(it.name)}</h2><div class="prices">${comparison}<span class="price">${esc(price)}</span></div><p>${esc(it.blurb)}</p></div>
     </div>
     <div class="big" style="aspect-ratio:${it.ratio}">${imgs}<span class="cap">${esc(it.slides[0][1])}</span></div>
     ${opts}
