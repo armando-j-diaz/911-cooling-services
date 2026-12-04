@@ -54,7 +54,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .price{font-weight:700;font-size:14px;color:var(--redtxt)}
 .txt p{margin:0;font-size:16px;line-height:1.45;color:var(--body)}
 .txt .report-note{font-size:14px;color:var(--mute)}
-.report-note a{color:inherit;text-decoration:underline}
 .big{display:none;position:relative;border-radius:8px;overflow:hidden;background:#E5E7EB}
 .big.open{display:block}
 .big .cap{position:absolute;left:8px;bottom:8px;background:rgba(14,26,40,.82);color:#fff;font-size:13px;font-weight:600;padding:4px 8px;border-radius:2px}
@@ -258,7 +257,7 @@ list.innerHTML=ITEMS.map(it=>{
   const price=prefix+(DISC?feedback:regular)+suffix;
   const comparison=DISC?`<del class="price-regular">${esc(regular)}</del>`:'';
   const reportNote=it.id==='coil'?
-    `<p class="report-note">Dirty or frozen indoor coils showed up in 8.5% of the 3,009 AC repair jobs in <a href="https://sunnycoastac.com/miami-ac-report/#top-problems">Sunny Coast AC’s Miami AC Report</a>.</p>`:'';
+    `<p class="report-note">Dirty or frozen indoor coils showed up in 8.5% of AC repair jobs.*</p><p class="report-note">*Based on a review of 3,009 completed AC repair jobs, mostly in Miami-Dade and Broward.</p>`:'';
   return `<article class="row" data-id="${it.id}">
     <div class="main">
       <button type="button" class="th" data-big aria-label="See a bigger photo of ${esc(it.name)}">${imgs}<span class="tt">${n>1?'1/'+n:it.tag}</span></button>
