@@ -53,6 +53,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .price-regular{font-weight:600;font-size:14px;color:var(--mute)}
 .price{font-weight:700;font-size:14px;color:var(--redtxt)}
 .txt p{margin:0;font-size:16px;line-height:1.45;color:var(--body)}
+.txt .report-note{font-size:14px;color:var(--mute)}
+.report-note a{color:inherit;text-decoration:underline}
 .big{display:none;position:relative;border-radius:8px;overflow:hidden;background:#E5E7EB}
 .big.open{display:block}
 .big .cap{position:absolute;left:8px;bottom:8px;background:rgba(14,26,40,.82);color:#fff;font-size:13px;font-weight:600;padding:4px 8px;border-radius:2px}
@@ -214,7 +216,7 @@ const ITEMS=[
    slides:[['img/iaq-purifier.jpg','Whole-home air purifier (goes in your ducts)'],['img/iaq-uv.jpg','UV light inside the AC']]},
   {id:'mini',name:'Mini split install',blurb:'Cool a garage, office or new room your main AC can’t reach.',ratio:'4/3',tag:'Photo',
    slides:[['img/mini.jpg','Mini split on a wall']]},
-  {id:'coil',name:'Coil cleaning',blurb:'Warranties don’t cover cleaning. A dirty coil makes your AC work harder and cool less.',ratio:'1208/750',tag:'Before/after',
+  {id:'coil',name:'Coil cleaning',blurb:'Buildup on your indoor coil can restrict airflow and reduce cooling.',ratio:'1208/750',tag:'Before/after',
    slides:[['img/coil.jpg','Coil cleaning: before and after']]}
 ];
 ITEMS.forEach(it=>{it.slides.forEach(s=>s[0]='/extras/'+s[0])});
@@ -255,10 +257,12 @@ list.innerHTML=ITEMS.map(it=>{
   const {regular,feedback,prefix='',suffix=''}=PRICES[it.id];
   const price=prefix+(DISC?feedback:regular)+suffix;
   const comparison=DISC?`<del class="price-regular">${esc(regular)}</del>`:'';
+  const reportNote=it.id==='coil'?
+    `<p class="report-note">Dirty or frozen indoor coils showed up in 8.5% of the 3,009 AC repair jobs in <a href="https://sunnycoastac.com/miami-ac-report/#top-problems">Sunny Coast AC’s Miami AC Report</a>.</p>`:'';
   return `<article class="row" data-id="${it.id}">
     <div class="main">
       <button type="button" class="th" data-big aria-label="See a bigger photo of ${esc(it.name)}">${imgs}<span class="tt">${n>1?'1/'+n:it.tag}</span></button>
-      <div class="txt"><h2>${esc(it.name)}</h2><div class="prices">${comparison}<span class="price">${esc(price)}</span></div><p>${esc(it.blurb)}</p></div>
+      <div class="txt"><h2>${esc(it.name)}</h2><div class="prices">${comparison}<span class="price">${esc(price)}</span></div><p>${esc(it.blurb)}</p>${reportNote}</div>
     </div>
     <div class="big" style="aspect-ratio:${it.ratio}">${imgs}<span class="cap">${esc(it.slides[0][1])}</span></div>
     ${opts}
