@@ -1,0 +1,33 @@
+---
+import { site } from '../../data/site';
+import { serviceRegion } from '../../data/v2';
+import { basePath } from '../../lib/paths';
+const year = new Date().getFullYear();
+---
+<footer class="v2-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img src={basePath('logo-husky.png')} alt="911 Cooling Services" width="623" height="360" />
+        <p style="margin-top:16px;max-width:340px">AC repair, replacement and home warranty service across {serviceRegion}.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href={basePath('/')}>Home</a></li>
+          <li><a href={basePath('installations/')}>Our Work</a></li>
+          <li><a href={basePath('about/')}>About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <a class="fphone" href={`tel:${site.phoneTel}`}>{site.phone}</a>
+        <p style="margin:8px 0 0">Licensed &amp; insured HVAC contractor</p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {year} 911 Cooling Services. Owned by Jet Mobile Engineering LLC.</span>
+      <span><a href={basePath('sms-privacy-policy.html')}>Privacy</a> · <a href={basePath('sms-terms.html')}>SMS Terms</a></span>
+    </div>
+  </div>
+</footer>

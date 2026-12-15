@@ -1,0 +1,35 @@
+---
+import { site } from '../../data/site';
+import { ratings, serviceRegion } from '../../data/v2';
+import { basePath } from '../../lib/paths';
+import Icon from './Icon.astro';
+const n = ratings.allTimeFiveStar.toLocaleString('en-US');
+---
+<section class="hero2">
+  <div class="wrap">
+    <div>
+      <span class="rating-pill"><span class="stars">★★★★★</span><b>{n}+</b> five-star ratings from home warranty customers</span>
+      <h1>AC trouble?<br /><em>911 Cooling</em> is on the way.</h1>
+      <p class="lead">Fast, honest AC repair and replacement across {serviceRegion}. Real techs, clear options, and work we stand behind.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red" href={`tel:${site.phoneTel}`}><Icon name="phone" />Call {site.phone}</a>
+        <a class="btn btn-outline" href={basePath('installations/')}>See Our Work</a>
+      </div>
+      <ul class="hero-ticks">
+        <li><Icon name="check" />Licensed &amp; insured</li>
+        <li><Icon name="check" />Upfront options</li>
+        <li><Icon name="check" />Home warranty experts</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc">
+        <svg class="flake f1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3"/></svg>
+        <svg class="flake f2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/></svg>
+      </div>
+      <div class="swoosh"></div>
+      <img class="badge" src={basePath('logo-husky.png')} alt="" width="623" height="360" />
+      <div class="float fb"><span class="ico red"><Icon name="star" /></span><div><div class="big">{n}+</div><div class="sm">5-star ratings<br />since {ratings.sinceYear}</div></div></div>
+      <div class="float fa"><span class="ico"><Icon name="clock" /></span><div><div class="big" style="font-size:22px">Local team</div><div class="sm">Miami-Dade &amp; Broward</div></div></div>
+    </div>
+  </div>
+</section>

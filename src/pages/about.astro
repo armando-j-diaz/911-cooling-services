@@ -1,35 +1,34 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import AboutHero from '../components/about/AboutHero.astro';
-import AboutStory from '../components/about/AboutStory.astro';
-import GoogleReviews from '../components/GoogleReviews.astro';
-import AboutFaq from '../components/about/AboutFaq.astro';
-import LeadForm from '../components/LeadForm.astro';
+import Layout from '../layouts/LayoutV2.astro';
+import Header from '../components/v2/Header.astro';
+import PageHero from '../components/v2/PageHero.astro';
+import Story from '../components/v2/Story.astro';
+import Ratings from '../components/v2/Ratings.astro';
+import Steps from '../components/v2/Steps.astro';
+import Quote from '../components/v2/Quote.astro';
+import Footer from '../components/v2/Footer.astro';
 import { site } from '../data/site';
-import '../styles/sections-dark.css';
+const faq = [
+  ...site.about.faq.items.slice(0, 3),
+  { question: 'Do you work with home warranty companies?', answer: 'Yes. We handle American Home Shield / Frontdoor service calls every day, and we can also help with work your warranty does not cover.' },
+];
 ---
-
-<Layout
-  title={`About Us | ${site.name}`}
-  description={`Learn about ${site.name} — licensed South Florida HVAC, emergency AC repair, and customer-first service.`}
->
-  <Header />
+<Layout title="About Us | 911 Cooling Services">
+  <Header current="about" />
   <main>
-    <AboutHero />
-    <div class="site-dark-band">
-      <AboutStory />
-      <AboutFaq />
-      <GoogleReviews />
-      <LeadForm />
-    </div>
+    <PageHero crumb="Home / About Us" eyebrow="About us" title="About 911 Cooling" text="A South Florida AC team built on showing up fast, fixing it right, and treating your home like our own." />
+    <Story showLink={false} />
+    <Ratings />
+    <Steps />
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head center"><span class="eyebrow">Got questions?</span><h2>Frequently asked questions</h2></div>
+        <div class="faq">
+          {faq.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+        </div>
+      </div>
+    </section>
+    <Quote />
   </main>
   <Footer />
 </Layout>
-
-<style is:global>
-  body {
-    padding-bottom: 0 !important;
-  }
-</style>

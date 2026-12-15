@@ -1,25 +1,31 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import WhoWeAre from '../components/WhoWeAre.astro';
-import GoogleReviews from '../components/GoogleReviews.astro';
-import LeadForm from '../components/LeadForm.astro';
-import ServiceAreas from '../components/ServiceAreas.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/sections-dark.css';
+import Layout from '../layouts/LayoutV2.astro';
+import Header from '../components/v2/Header.astro';
+import Hero from '../components/v2/Hero.astro';
+import Ratings from '../components/v2/Ratings.astro';
+import Services from '../components/v2/Services.astro';
+import BeforeAfter from '../components/v2/BeforeAfter.astro';
+import Reviews from '../components/v2/Reviews.astro';
+import Proof from '../components/v2/Proof.astro';
+import Steps from '../components/v2/Steps.astro';
+import Story from '../components/v2/Story.astro';
+import Quote from '../components/v2/Quote.astro';
+import Areas from '../components/v2/Areas.astro';
+import Footer from '../components/v2/Footer.astro';
 ---
-
-<Layout>
-  <Header />
+<Layout title="911 Cooling Services | AC Repair & Replacement in Miami-Dade & Broward">
+  <Header current="home" />
   <main>
     <Hero />
-    <div class="site-dark-band">
-      <GoogleReviews />
-      <WhoWeAre />
-      <LeadForm />
-      <ServiceAreas />
-    </div>
+    <Ratings />
+    <Services />
+    <BeforeAfter limit={6} showCta />
+    <Reviews />
+    <Proof />
+    <Steps />
+    <Story />
+    <Quote />
+    <Areas />
   </main>
   <Footer />
 </Layout>

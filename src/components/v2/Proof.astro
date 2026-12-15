@@ -1,0 +1,33 @@
+---
+import { ratings, surveyWall } from '../../data/v2';
+import { basePath } from '../../lib/paths';
+---
+<section class="section tint" id="proof">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">See the proof</span>
+      <h2>Straight from the Frontdoor portal</h2>
+      <p>A real screenshot from the American Home Shield / Frontdoor contractor portal. Customer details are blurred.</p>
+    </div>
+    <div class="proof-one">
+      <figure class="card proof">
+        <img src={basePath('images/proof/frontdoor-5-star-list.webp')} alt="Frontdoor survey list filtered to 5-star ratings from 2010 to Dec 14, 2026, showing 3,045 items. Job numbers, vendor IDs and addresses are blurred." />
+        <figcaption><b>{ratings.allTimeFiveStar.toLocaleString('en-US')} five-star surveys</b> — the survey list filtered to 5 stars, every date since we started.</figcaption>
+      </figure>
+    </div>
+
+    <div class="sec-head center" style="margin:64px auto 28px">
+      <h2 style="font-size:32px">What customers wrote in their surveys</h2>
+      <p>{surveyWall.length} recent 5-star comments, copied word for word. First names only.</p>
+    </div>
+    <div class="wall">
+      {surveyWall.map((r) => (
+        <figure class="wq">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>{r.text}</blockquote>
+          <figcaption>— {r.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

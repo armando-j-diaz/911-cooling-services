@@ -1,0 +1,16 @@
+---
+import { ratings } from '../../data/v2';
+import { basePath } from '../../lib/paths';
+const fmt = (x: number) => x.toLocaleString('en-US');
+---
+<section class="ratings two" aria-labelledby="ratings-h">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Proven on the job</span>
+      <h2 id="ratings-h">Rated by thousands of American Home Shield customers</h2>
+    </div>
+    <div class="stat"><div class="num">{fmt(ratings.allTimeFiveStar)}<span class="accent">+</span></div><div class="lbl">5-star ratings since {ratings.sinceYear}</div></div>
+    <div class="stat"><div class="num">{fmt(ratings.ytdFiveStar)}<span class="accent">+</span></div><div class="lbl">5-star ratings in 2026 alone</div></div>
+    <p class="note">{ratings.sourceNote} <a href={basePath("/#proof")} style="color:#fff;font-weight:700">See the proof →</a></p>
+  </div>
+</section>

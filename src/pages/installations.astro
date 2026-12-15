@@ -1,42 +1,38 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import InstallationsHero from '../components/installations/InstallationsHero.astro';
-import InstallationsGallery from '../components/installations/InstallationsGallery.astro';
-import ScrollCtaBar from '../components/ScrollCtaBar.astro';
-import { site } from '../data/site';
-import '../styles/sections-dark.css';
+import Layout from '../layouts/LayoutV2.astro';
+import Header from '../components/v2/Header.astro';
+import PageHero from '../components/v2/PageHero.astro';
+import BeforeAfter from '../components/v2/BeforeAfter.astro';
+import Ratings from '../components/v2/Ratings.astro';
+import CtaBand from '../components/v2/CtaBand.astro';
+import Quote from '../components/v2/Quote.astro';
+import Footer from '../components/v2/Footer.astro';
+import { jobPhotos } from '../data/v2';
+import { basePath } from '../lib/paths';
 ---
-
-<Layout
-  title={`Our Installations | ${site.name}`}
-  description="View 911 Cooling AC installation projects across South Florida and Miami-Dade."
->
-  <Header />
+<Layout title="Our Work | 911 Cooling Services">
+  <Header current="work" />
   <main>
-    <InstallationsHero />
-    <div class="site-dark-band">
-      <InstallationsGallery />
-    </div>
+    <PageHero crumb="Home / Our Work" eyebrow="Our work" title="See our work" text="Before-and-after repairs and clean installs from real 911 Cooling jobs across Miami-Dade and Broward." />
+    <BeforeAfter />
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="eyebrow">Finished jobs</span>
+          <h2>Clean, neat installs</h2>
+          <p>Air handlers, outdoor units and ductless systems we've worked on.</p>
+        </div>
+        <div class="masonry">
+          {jobPhotos.map((p) => (
+            <figure><img src={basePath(p.src)} alt={p.alt} loading="lazy" /><figcaption>{p.alt}</figcaption></figure>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Ratings />
+    <div style="height:40px"></div>
+    <CtaBand />
+    <Quote />
   </main>
   <Footer />
-  <ScrollCtaBar
-    id="installations-cta-bar"
-    trigger="sentinel"
-    latch={true}
-    bodyClass="has-installations-cta"
-  />
 </Layout>
-
-<style is:global>
-  body.has-installations-cta .installations-gallery-grid {
-    padding-bottom: 5.5rem;
-  }
-
-  @media (min-width: 640px) {
-    body.has-installations-cta .installations-gallery-grid {
-      padding-bottom: 6.5rem;
-    }
-  }
-</style>

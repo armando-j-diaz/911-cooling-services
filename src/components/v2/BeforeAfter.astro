@@ -1,0 +1,30 @@
+---
+import { beforeAfter } from '../../data/v2';
+import { basePath } from '../../lib/paths';
+interface Props { limit?: number; showCta?: boolean; heading?: boolean }
+const { limit = beforeAfter.length, showCta = false, heading = true } = Astro.props;
+const items = beforeAfter.slice(0, limit);
+---
+<section class="section tint" id="work">
+  <div class="wrap">
+    {heading && (
+      <div class="sec-head center">
+        <span class="eyebrow">Before &amp; after</span>
+        <h2>Real jobs. Real results.</h2>
+        <p>Photos from our own service calls. Same camera, same angle, no filters to make the "after" look better.</p>
+      </div>
+    )}
+    <div class="ba-grid">
+      {items.map((b) => (
+        <article class="ba">
+          <div class="pair">
+            <figure><img src={basePath(`images/work/ba/${b.id}-before.webp`)} alt={`${b.title} — before`} loading="lazy" /><span class="tag b">BEFORE</span></figure>
+            <figure><img src={basePath(`images/work/ba/${b.id}-after.webp`)} alt={`${b.title} — after`} loading="lazy" /><span class="tag a">AFTER</span></figure>
+          </div>
+          <div class="cap"><b>{b.title}</b><span>{b.place}</span></div>
+        </article>
+      ))}
+    </div>
+    {showCta && <div class="center-cta"><a class="btn btn-navy" href={basePath('installations/')}>See all our work</a></div>}
+  </div>
+</section>

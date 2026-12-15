@@ -237,8 +237,8 @@ export const site = {
     'Westchester',
   ],
   meta: {
-    title: '911 Cooling | 24/7 Emergency HVAC Miami-Dade',
+    title: '911 Cooling Services | AC Repair & Replacement in Miami-Dade & Broward',
     description:
-      'South Florida emergency AC repair and HVAC service. 24/7 dispatch, licensed technicians, diagnostic fee waived with repair. Call 911 Cooling now.',
+      'AC repair, replacement and home warranty service across Miami-Dade and Broward. Licensed and insured, with thousands of 5-star ratings from home warranty customers.',
   },
 } as const;

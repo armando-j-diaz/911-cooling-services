@@ -1,0 +1,16 @@
+---
+import { basePath } from '../../lib/paths';
+interface Props { crumb: string; eyebrow: string; title: string; text: string }
+const { crumb, eyebrow, title, text } = Astro.props;
+---
+<section class="phero">
+  <div class="wrap">
+    <div>
+      <div class="crumb">{crumb}</div>
+      <span class="eyebrow" style="margin-top:14px">{eyebrow}</span>
+      <h1>{title}</h1>
+      <p>{text}</p>
+    </div>
+    <img class="pbadge" src={basePath('logo-husky.png')} alt="" width="623" height="360" />
+  </div>
+</section>

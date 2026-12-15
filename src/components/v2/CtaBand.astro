@@ -1,0 +1,16 @@
+---
+import { site } from '../../data/site';
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string }
+const { title = 'Like what you see?', text = 'Get your AC handled by the team thousands of customers rate 5 stars.' } = Astro.props;
+---
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div style="position:relative"><h2>{title}</h2><p>{text}</p></div>
+      <div class="acts">
+        <a class="btn btn-white" href={`tel:${site.phoneTel}`}><Icon name="phone" />Call {site.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>

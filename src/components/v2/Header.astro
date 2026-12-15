@@ -1,0 +1,48 @@
+---
+import { site } from '../../data/site';
+import { topStrip, serviceRegion } from '../../data/v2';
+import { basePath } from '../../lib/paths';
+import Icon from './Icon.astro';
+interface Props { current?: 'home' | 'work' | 'about' }
+const { current = 'home' } = Astro.props;
+const nav = [
+  { key: 'home', label: 'Home', href: basePath('/') },
+  { key: 'work', label: 'Our Work', href: basePath('installations/') },
+  { key: 'about', label: 'About Us', href: basePath('about/') },
+];
+---
+<div class="topstrip">
+  <div class="wrap">
+    <span><strong>911 Cooling Services</strong> · {topStrip}</span>
+    <span class="ts-right"><span>Licensed &amp; insured</span><span>{serviceRegion}</span></span>
+  </div>
+</div>
+<header class="v2-header">
+  <div class="wrap">
+    <a href={basePath('/')} class="v2-logo" aria-label="911 Cooling Services home">
+      <img src={basePath('logo-husky.png')} alt="911 Cooling Services" width="623" height="360" />
+    </a>
+    <nav class="v2-nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="v2-head-cta">
+      <a class="btn btn-red" href={`tel:${site.phoneTel}`}><Icon name="phone" />Call {site.phone}</a>
+    </div>
+    <button class="v2-burger" aria-label="Open menu" aria-expanded="false" data-burger><Icon name="menu" class="w-8 h-8" /></button>
+  </div>
+  <nav class="v2-mnav" data-mnav aria-label="Mobile">
+    {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    <a href={`tel:${site.phoneTel}`} style="color:#e31e24">Call {site.phone}</a>
+  </nav>
+</header>
+<div class="mbar">
+  <a class="btn btn-red" href={`tel:${site.phoneTel}`}><Icon name="phone" />Call {site.phone}</a>
+</div>
+<script>
+  const b = document.querySelector('[data-burger]');
+  const m = document.querySelector('[data-mnav]');
+  b?.addEventListener('click', () => {
+    const open = m?.classList.toggle('open');
+    b.setAttribute('aria-expanded', String(!!open));
+  });
+</script>

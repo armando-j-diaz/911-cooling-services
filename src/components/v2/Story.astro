@@ -1,0 +1,26 @@
+---
+import { promises } from '../../data/v2';
+import { basePath } from '../../lib/paths';
+import Icon from './Icon.astro';
+interface Props { showLink?: boolean }
+const { showLink = true } = Astro.props;
+---
+<section class="section">
+  <div class="wrap story">
+    <div class="story-art">
+      <img src={basePath('logo-husky.png')} alt="The 911 Cooling husky" width="623" height="360" />
+      <span class="chip">Thousands of 5-star ratings</span>
+    </div>
+    <div>
+      <span class="eyebrow">Who we are</span>
+      <h2>When your AC quits, we answer the call.</h2>
+      <p>Since 2019, American Home Shield has sent us thousands of South Florida homes with AC trouble — and those homeowners have rated us 5 stars more than 3,000 times. When your AC goes out in Miami heat, it feels like an emergency. That is why we are <b>911 Cooling</b>, and we treat every call like one.</p>
+      <div class="promises">
+        {promises.map((p) => (
+          <div class="promise"><span class="dot"><Icon name="check" /></span><div><b>{p.title}</b><span>{p.body}</span></div></div>
+        ))}
+      </div>
+      {showLink && <a class="btn btn-navy" href={basePath('about/')}>More about us</a>}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import { services } from '../../data/v2';
+import { basePath } from '../../lib/paths';
+import Icon from './Icon.astro';
+---
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">What we do</span>
+      <h2>Cooling help for every kind of AC problem</h2>
+      <p>From a quick repair to a brand-new system, one call gets it handled.</p>
+    </div>
+    <div class="grid-4">
+      {services.map((s) => (
+        <article class="card svc">
+          <div class="ph"><img src={basePath(s.img)} alt="" loading="lazy" /><span class="ico"><Icon name={s.icon} /></span></div>
+          <div class="body"><h3>{s.title}</h3><p>{s.body}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

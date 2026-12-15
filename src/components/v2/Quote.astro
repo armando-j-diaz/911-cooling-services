@@ -1,0 +1,20 @@
+---
+import { site } from '../../data/site';
+import { ratings, serviceRegion } from '../../data/v2';
+import { basePath } from '../../lib/paths';
+import Icon from './Icon.astro';
+---
+<section class="section tint" id="call">
+  <div class="wrap">
+    <div class="callbox">
+      <div class="cb-text">
+        <span class="eyebrow">Talk to a real person</span>
+        <h2>Questions about your AC? Just call.</h2>
+        <p>We'll tell you what's going on and what your options are. Licensed &amp; insured, serving {serviceRegion}.</p>
+        <a class="cb-phone" href={`tel:${site.phoneTel}`}><Icon name="phone" />{site.phone}</a>
+        <div class="cb-stars"><span>★★★★★</span> {ratings.allTimeFiveStar.toLocaleString('en-US')}+ five-star ratings from home warranty customers</div>
+      </div>
+      <img src={basePath('logo-husky.png')} alt="" width="623" height="360" />
+    </div>
+  </div>
+</section>
