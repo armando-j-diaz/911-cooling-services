@@ -304,7 +304,7 @@ function shortDay(d) { try { return new Date(d + 'T12:00:00Z').toLocaleDateStrin
 function dayText(d) { return dateText(d + 'T17:00:00Z'); }
 function visitUrl(d) { return API ? '?c=' + D.code + '&v=' + d : '/j/' + D.code + '?v=' + d; }
 function jump(id) { return function (e) { e.preventDefault(); var el = document.getElementById(id); if (el) el.scrollIntoView(); }; }
-function wrongs(it, a) { return ((a && it[a.s] && it[a.s].opts) || []).filter(function (o) { return (a.p || []).indexOf(o.id) >= 0; }); }
+function wrongs(it, a) { var o = (a && it[a.s] && it[a.s].opts) || []; return o.filter(function (o) { return (a.p || []).indexOf(o.id) >= 0; }).concat(o.length && a.s === 'r' ? (a.x || []).map(function (w) { return { en: w, es: w, then: { kind: 'office' } }; }) : []); } // a.x = the tech's own words
 // Same rules as kindOf() in index.js and tech.html.
 function kindOf(it, a) { if (!a || a.s !== 'r') return ''; if (a.fx && it.r.opts) return 'fixed'; var k = wrongs(it, a).map(function (o) { return o.then.kind; }); k = k.indexOf('autho') >= 0 ? 'autho' : k.indexOf('office') >= 0 ? 'office' : k[0] || (it.r.then || {}).kind || ''; return D && D.always && k === 'office' ? 'autho' : k; }
 function ageWords(a) { return a && a.yr ? t(a.s === 'g' ? 'ageG' : 'ageY').replace('{n}', Number(D.day.slice(0, 4)) - a.yr).replace('{y}', a.yr) : ''; } // read from the label on the unit
@@ -340,7 +340,7 @@ function render() {
     if (!a || !groups[a.s]) return;
     if (it[a.s].then && it[a.s].then.kind === 'upgrade') { showUpgrade = true; old = { it: it, a: a }; return; } // system age is an option, not a problem: its own card, not in the red or yellow list
     if (kindOf(it, a) === 'fixed') { groups.f.push({ it: it, a: a }); return; }
-    if (a.s === 'g' && was && was.s === 'r' && it.r.opts && kindOf(it, was) !== 'house') { groups.f.push({ it: it, a: { s: 'r', p: was.p, note: was.note, fx: true } }); return; } // broken last time, good now: we fixed it
+    if (a.s === 'g' && was && was.s === 'r' && it.r.opts && kindOf(it, was) !== 'house') { groups.f.push({ it: it, a: { s: 'r', p: was.p, x: was.x, note: was.note, fx: true } }); return; } // broken last time, good now: we fixed it
     groups[a.s].push({ it: it, a: a }); if (a.s === 'r' && left[kindOf(it, a)] !== undefined) left[kindOf(it, a)]++;
     var w = wrongs(it, a), all = a.s === 'y' && w.length ? w.map(function (o) { return o.then; }) : [it[a.s].then];
     all.forEach(function (th) { if (th && th.kind === 'improve' && CFG.offers[th.offer] && recommended.indexOf(th.offer) < 0) recommended.push(th.offer); });
