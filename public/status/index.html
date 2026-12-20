@@ -92,9 +92,9 @@
   .qbox{margin-top:12px;background:var(--tint);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:2px;padding:13px 16px} .qbox b{display:block;font-family:var(--head);font-weight:800;font-size:19px;line-height:1.25;color:var(--navy);margin-bottom:3px}
   .vis li.qi{display:block} .qi .qr{display:flex;justify-content:space-between;gap:12px} .qi .yes{display:block;width:100%;margin-top:10px;padding:13px;border:2px solid #15803d;border-radius:2px;background:#15803d;color:#fff;font:700 17px var(--head);cursor:pointer} .qi .yes[disabled]{opacity:.6} .qi .said{margin-top:10px;padding:11px 13px;border:1.5px solid #15803d;border-left-width:6px;border-radius:2px;background:#f0f9f3} .qi .said b{display:block;font-size:18px;color:#15803d} .qi .lnk{background:none;border:0;padding:8px 0 0;color:var(--muted);font:600 15px var(--head);text-decoration:underline;cursor:pointer}
   .sub{color:var(--muted);font-size:15.5px;margin-top:4px} .vis .amt{font-family:var(--head);font-weight:800;font-size:22px;line-height:1.2;color:#15803d;white-space:nowrap} .sub a{color:var(--navy);font-weight:700}
-  .tb{background:#f4f7fc;border-bottom:1px solid var(--line)} .tb .wrap{display:flex;gap:10px;padding-top:9px;padding-bottom:9px} .tb .wrap div{flex:1;text-align:center;font-size:13.5px;line-height:1.3;color:var(--muted)} .tb b{display:block;font:700 16px/1.25 var(--head);color:var(--navy)}
+  .tb{background:#f4f7fc;border-bottom:1px solid var(--line)} .tb .wrap{display:flex;gap:10px;padding-top:9px;padding-bottom:9px} .tb .wrap div{flex:1;text-align:center;font-size:13.5px;line-height:1.3;color:var(--muted)} .tb b{display:block;font:700 16px/1.25 var(--head);color:var(--navy)} .tb i{font-style:normal;color:#f5b400;margin-right:4px}
   .say{margin:0;text-align:center} .say .st{color:#e0a100;font-size:22px;letter-spacing:3px;line-height:1.1} .say blockquote{margin:8px 0 6px;font:700 20px/1.35 var(--head);color:var(--navy);text-wrap:balance} .say figcaption{color:var(--muted);font-size:15.5px}
-  .foot{font-size:13.5px;color:var(--muted);text-align:center;padding:16px 0 28px}
+  .foot a{color:inherit} .foot{font-size:13.5px;color:var(--muted);text-align:center;padding:16px 0 28px}
 </style>
 </head>
 <body>
@@ -268,7 +268,7 @@ function lineBig() { var s = lineParts()[0], k = glue((D.mark || {})[lang] || ''
 function lineRest() { var s = lineParts()[1]; return s ? h('div', { class: 'rest', text: s }) : null; }
 // The thin trust bar under the logo. Only things we can prove. No warranty company's name, so it is right for everyone.
 function trustBar() { var b = document.getElementById('tb'), T = D && D.trust; b.hidden = !T; if (!T) return; var es = lang === 'es';
-  b.firstChild.replaceChildren.apply(b.firstChild, [[T.count, es ? 'calificaciones de 5 estrellas' : 'five-star ratings'], [es ? 'Desde ' + T.since : 'Since ' + T.since, es ? 'en el sur de la Florida' : 'in South Florida'], [es ? 'Con licencia' : 'Licensed', es ? 'y seguro' : 'and insured']].map(function (x) { return h('div', {}, [h('b', { text: x[0] }), x[1]]); })); }
+  b.firstChild.replaceChildren.apply(b.firstChild, [[T.count, es ? 'calificaciones de 5 estrellas' : 'five-star ratings', 1], [es ? 'Desde ' + T.since : 'Since ' + T.since, es ? 'en el sur de la Florida' : 'in South Florida'], [es ? 'Con licencia' : 'Licensed', es ? 'y seguro' : 'and insured']].map(function (x) { return h('div', {}, [h('b', {}, [x[2] ? h('i', { 'aria-hidden': 'true', text: '★' }) : null, x[0]]), x[1]]); })); }
 function render() {
   trustBar();
   if (inPerson && !(D && D.preview)) { var bk = document.getElementById('prev'); bk.className = 'prev ip'; bk.innerHTML = ''; bk.appendChild(h('a', { href: '/t', text: '‹ ' + t('back') })); }
@@ -301,7 +301,7 @@ function render() {
   if (D.visits && D.visits.length) app.appendChild(visitList());
   if (D.show.preExtras && D.trust && D.trust.said) app.appendChild(sec('', [ h('figure', { class: 'say' }, [ h('div', { class: 'st', 'aria-label': lang === 'es' ? '5 de 5 estrellas' : '5 out of 5 stars', text: '★★★★★' }), h('blockquote', { text: '“' + D.trust.said.text + '”' }), h('figcaption', { text: D.trust.said.name + (lang === 'es' ? ', cliente con garantía de casa' : ', home warranty customer') }) ]) ]));
   if (D.show.preExtras) app.appendChild(sec('last', [ h('h2', { text: t('preT') }), h('p', { style: 'margin-top:8px', text: t('preS') }), extras(true) ]));
-  app.appendChild(h('div', { class: 'foot wrap', text: '911 Cooling Services · ' + t('lic') + ' ' + D.license }));
+  app.appendChild(h('div', { class: 'foot wrap' }, ['911 Cooling Services · ' + t('lic') + ' ' + D.license + ' · ', h('a', { href: 'https://911coolingservices.com/privacy/' + (lang === 'es' ? '#es' : ''), text: lang === 'es' ? 'Privacidad' : 'Privacy' })]));
 }
 function begin(d) {
   D = d; picks = {}; (D.picks || []).forEach(function (o) { picks[o] = true; });

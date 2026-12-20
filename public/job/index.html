@@ -110,7 +110,7 @@
   .qbox{margin-top:12px;background:var(--tint);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:2px;padding:13px 16px} .qbox b{display:block;font-family:var(--head);font-weight:800;font-size:20px;line-height:1.25;color:var(--navy);margin-bottom:3px}
   .quote .yes{display:block;width:100%;margin-top:10px;padding:13px;border:2px solid var(--g);border-radius:2px;background:var(--g);color:#fff;font:700 17px var(--head);cursor:pointer} .quote .yes[disabled]{opacity:.6} .quote .said{margin-top:10px;padding:11px 13px;border:1.5px solid var(--g);border-left-width:6px;border-radius:2px;background:#f0f9f3} .quote .said b{display:block;font-family:var(--head);font-size:18px;color:var(--g)} .before{margin-top:12px;color:var(--muted);font-size:16px} .before b{color:var(--navy)}
   .quote .amt{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.2;color:var(--g);margin-top:2px} .quote .small{margin-top:2px} .quote .lnk{background:none;border:0;padding:8px 0 0;color:var(--muted);font:600 15px var(--head);text-decoration:underline}
-  .foot{font-size:13.5px;color:var(--muted);text-align:center;padding:16px 0 28px}
+  .foot a{color:inherit} .foot{font-size:13.5px;color:var(--muted);text-align:center;padding:16px 0 28px}
   .zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
   .zoom img{max-width:96vw;max-height:92vh}
   .finp{display:block;width:100%;margin-top:14px;padding:13px 14px;font:inherit;font-size:19px;border:1.5px solid var(--navy);border-radius:2px;color:var(--ink);background:#fff}
@@ -415,7 +415,7 @@ function render() {
   var others = (D.visits || []).filter(function (d) { return d !== D.day; });
   if (others.length) app.appendChild(sec('', [ h('h2', { text: t('other') }), h('div', { class: 'list' }, others.map(function (d) { return h('div', {}, [h('a', { href: visitUrl(d), text: dayText(d) })]); })) ]));
   app.appendChild(sec('last', [ stat(), h('h2', { text: t('closeT'), style: D.status ? 'margin-top:22px' : null }), h('a', { class: 'btn', href: 'tel:' + CFG.phoneTel, text: t('call') + ' ' + CFG.phone }), CFG.findUrl ? h('p', { class: 'meta', text: t('lost').replace('{url}', CFG.findUrl) }) : null ]));
-  app.appendChild(h('div', { class: 'foot wrap', text: '911 Cooling Services · ' + t('lic') + ' ' + CFG.license }));
+  app.appendChild(h('div', { class: 'foot wrap' }, ['911 Cooling Services · ' + t('lic') + ' ' + CFG.license + ' · ', h('a', { href: 'https://911coolingservices.com/privacy/' + (lang === 'es' ? '#es' : ''), text: lang === 'es' ? 'Privacidad' : 'Privacy' })]));
   var bar = document.getElementById('ipbar'); bar.innerHTML = '';
   if (inPerson && !API) bar.appendChild(h('div', { class: 'ipbar' }, [h('a', { href: '/t', text: '‹ ' + t('back') })]));
 }
