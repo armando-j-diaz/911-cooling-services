@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your AC visit | 911 Cooling Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* The intake form, inside our own page. New customers go right to the full Jotform. Repeat customers get two buttons first. Same calm look as the status page. */
+  :root{--navy:#0a2552;--ink:#13203a;--muted:#48566f;--line:#dbe5f3;--red:#e31e24;--head:"Barlow","Source Sans 3",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent} html,body{margin:0} [hidden]{display:none!important}
+  body{font:17px/1.5 var(--body);color:var(--ink);background:#fff}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+  .top{border-bottom:1px solid var(--line)} .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px} .top img{height:56px;width:auto;display:block}
+  .acts{display:flex;gap:8px} .tel{background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:2px;padding:5px 12px;min-height:38px;display:flex;align-items:center;gap:7px;font:700 14.5px/1.2 var(--head);text-decoration:none;white-space:nowrap;cursor:pointer} .tel .num{display:none}
+  @media (min-width:640px){.top img{height:66px} .tel .num{display:inline}}
+  h1{font:800 28px/1.15 var(--head);color:var(--navy);text-align:center;margin:24px 0 6px;text-wrap:balance} .sub{text-align:center;color:var(--muted);margin:0}
+  .card{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:14px 16px;margin:20px 0 0} .card dt{font:700 13px var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)} .card dd{margin:0 0 10px;font-weight:600;font-size:18px} .card dd:last-child{margin:0}
+  .btn{display:block;width:100%;margin-top:14px;padding:14px;border-radius:2px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 18px var(--head);cursor:pointer;text-align:center;text-decoration:none} .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .lnk{background:none;border:0;padding:10px 0;font:600 16px var(--body);color:var(--navy);text-decoration:underline;cursor:pointer}
+  iframe{display:block;width:100%;border:0;min-height:620px;margin-top:8px} .c{text-align:center} .foot{text-align:center;color:var(--muted);font-size:13.5px;padding:18px 0 30px}
+  button:focus-visible,a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="https://job-page.jetac.workers.dev/logo-911.webp" width="800" height="537" alt="911 Cooling Services"><div class="acts"><a class="tel" href="tel:+13054499924" aria-label="Call (305) 449-9924"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="num">(305) 449-9924</span></a><button class="tel" id="lang" type="button">Español</button></div></div></header>
+<main class="wrap" id="app"></main>
+<p class="foot">911 Cooling Services · License CAC1825279</p>
+<script>
+'use strict';
+var D = null;      /* filled in by the server. null on the 911coolingservices.com copy, which loads it by link code */
+var API = 'https://job-page.jetac.workers.dev';   /* empty on the server */
+var L = {
+  en: { lang: 'Español', hi: 'Hi{f}, tell us about your AC', hiS: 'About 3 minutes. It helps your tech come prepared.', wb: 'Welcome back{n}', same: 'Is everything still the same?', addr: 'Address', phone: 'Phone', yes: 'Everything is the same', no: 'Something changed',
+    sh: 'Almost done', shS: '3 quick questions. About 1 minute.', ch: 'Tell us what changed', chS: 'About 3 minutes.', back: 'Back', stuck: 'Form not showing? Open it here', got: 'We already have your form. Thank you{n}!', st: 'View your status page', again: 'I need to change something', loading: 'Loading…', saving: 'Saving your form…',
+    nf: 'We could not find that form. The link may be wrong. Call us at', busy: 'This page can’t load right now. Try again in a few minutes, or call us at' },
+  es: { lang: 'English', hi: 'Hola{f}, cuéntenos de su aire', hiS: 'Son unos 3 minutos. Así el técnico llega preparado. El formulario está en inglés.', wb: 'Qué bueno verle de nuevo{n}', same: '¿Todo sigue igual?', addr: 'Dirección', phone: 'Teléfono', yes: 'Todo sigue igual', no: 'Algo cambió',
+    sh: 'Ya casi', shS: 'Son 3 preguntas cortas, en inglés.', ch: 'Díganos qué cambió', chS: 'Son unos 3 minutos. El formulario está en inglés.', back: 'Volver', stuck: '¿No ve el formulario? Ábralo aquí', got: 'Ya tenemos su formulario. ¡Gracias{n}!', st: 'Ver su página de estado', again: 'Necesito cambiar algo', loading: 'Cargando…', saving: 'Guardando su formulario…',
+    nf: 'No encontramos ese formulario. Puede que el enlace esté mal. Llámenos al', busy: 'Esta página no carga en este momento. Inténtelo en unos minutos o llámenos al' }
+};
+var SHORT = '261217457437056', FULL = '261596245237059'; // the two live Jotforms. Their webhooks go to Intake-4 and Intake-2
+var lang = 'en', view = '', frame = null, gone = false, FAIL = '', app = document.getElementById('app');
+try { lang = localStorage.getItem('jpCustLang') || ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'); } catch (e) {}
+function t(k) { return (L[lang][k] || L.en[k]).replace('{n}', D && D.first ? ', ' + D.first : '').replace('{f}', D && D.first ? ' ' + D.first : ''); }
+function h(tag, attrs, kids) { var el = document.createElement(tag); for (var k in (attrs || {})) { if (attrs[k] == null) continue; if (k === 'class') el.className = attrs[k]; else if (k === 'text') el.textContent = attrs[k]; else if (k === 'on') el.addEventListener('click', attrs[k]); else el.setAttribute(k, attrs[k]); } (kids || []).forEach(function (c) { if (c) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); return el; }
+function formUrl(short) { var p = new URLSearchParams(short ? { wo: D.num } : { jobNum: D.num, address: D.address }); return 'https://form.jotform.com/' + (short ? SHORT : FULL) + '?' + p; } // the same names Intake-1 uses today
+function statusUrl(sent) { return (API ? '/status/?c=' + D.code : '/s/' + D.code) + (sent ? (API ? '&' : '?') + 'sent=1' : ''); }
+function go(v) { view = v; frame = null; render(); window.scrollTo(0, 0); }
+// The form that is open never gets rebuilt when they switch languages, so nothing they typed is lost.
+function render() {
+  document.documentElement.lang = lang; document.getElementById('lang').textContent = t('lang');
+  if (!D) { app.replaceChildren(h('p', { class: 'sub', style: 'margin-top:28px' }, FAIL ? [t(FAIL) + ' ', h('a', { href: 'tel:+13054499924', text: '(305) 449-9924' }), '.'] : [t('loading')])); return; }
+  if (!view) view = D.sent ? 'sent' : D.repeat ? 'ask' : 'new';
+  if (view === 'sent') return app.replaceChildren(h('h1', { text: t('got') }), h('a', { class: 'btn', href: statusUrl(false), text: t('st') }), h('p', { class: 'c' }, [h('button', { class: 'lnk', type: 'button', text: t('again'), on: function () { go('change'); } })]));
+  if (view === 'ask') return app.replaceChildren(h('h1', { text: t('wb') }), h('p', { class: 'sub', text: t('same') }), h('dl', { class: 'card' }, [h('dt', { text: t('addr') }), h('dd', { text: D.show }), D.phone ? h('dt', { text: t('phone') }) : null, D.phone ? h('dd', { text: D.phone }) : null]),
+    h('button', { class: 'btn', type: 'button', text: t('yes'), on: function () { go('short'); } }), h('button', { class: 'btn alt', type: 'button', text: t('no'), on: function () { go('change'); } }));
+  var short = view === 'short', k = { new: 'hi', short: 'sh', change: 'ch' }[view], top = h('div', {}, [view === 'new' ? null : h('button', { class: 'lnk', type: 'button', text: t('back'), on: function () { go(D.sent ? 'sent' : 'ask'); } }), h('h1', { text: t(k) }), h('p', { class: 'sub', text: t(k + 'S') })]);
+  var help = h('p', { class: 'c' }, [h('a', { class: 'lnk', href: formUrl(short), target: '_blank', rel: 'noopener', text: t('stuck') })]);
+  if (frame) { app.firstChild.replaceWith(top); app.lastChild.replaceWith(help); return; }
+  var loads = 0; frame = h('iframe', { title: '911 Cooling form', src: formUrl(short) + '&isIframeEmbed=1' }); app.replaceChildren(top, frame, help);
+  // The second time it loads is Jotform's own thank-you page (with an ad). Cover it for the moment it takes to open the status page. If it was something else, it comes back.
+  frame.addEventListener('load', function () { if (++loads < 2) return; var f = this, p = h('p', { class: 'sub', role: 'status', style: 'margin-top:40px', text: t('saving') }); f.hidden = true; f.before(p); window.scrollTo(0, 0); setTimeout(function () { if (!gone) { p.remove(); f.hidden = false; } }, 4000); });
+}
+function sent() { // Jotform says the form went through: remember it, then their status page
+  if (gone) return; gone = true; var body = JSON.stringify({ code: D.code });
+  var leave = function () { location.href = statusUrl(true); }, late = setTimeout(leave, 2500);
+  fetch(API + '/api/form-sent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, keepalive: true }).catch(function () {}).then(function () { clearTimeout(late); leave(); });
+}
+window.addEventListener('message', function (e) {
+  if (!frame || e.source !== frame.contentWindow || !/^https:\/\/([a-z0-9-]+\.)*jotform\.com$/.test(e.origin)) return;
+  var d = e.data; if (typeof d === 'string' && d.charAt(0) === '{') { try { d = JSON.parse(d); } catch (x) { return; } }
+  if (d && d.action === 'submission-completed') return sent();
+  if (typeof d !== 'string') return; var a = d.split(':');
+  if (a[0] === 'setHeight' && +a[1] > 0) frame.style.height = Math.ceil(+a[1]) + 20 + 'px'; else if (a[0] === 'scrollIntoView') frame.scrollIntoView();
+});
+document.getElementById('lang').addEventListener('click', function () { lang = lang === 'en' ? 'es' : 'en'; try { localStorage.setItem('jpCustLang', lang); } catch (e) {} render(); });
+render();
+if (!D) { var m = location.search.match(/[?&]c=([a-z0-9]{12})(?:&|$)/);
+  if (!m) { FAIL = 'nf'; render(); } else fetch(API + '/api/form?code=' + m[1]).then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? 'nf' : 'busy'); return r.json(); }).then(function (d) { D = d; render(); }).catch(function (e) { FAIL = e.message === 'nf' ? 'nf' : 'busy'; render(); }); }
+</script>
+</body>
+</html>

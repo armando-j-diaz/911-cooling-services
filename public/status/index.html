@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your service request - Status page | 911 Cooling Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Status page: the customer's page and the team preview. Same calm look as the service report.
+     Timeline: navy = the step we are on, dark gray = done, light gray = not yet. */
+  :root{--navy:#0a2552;--ink:#13203a;--muted:#48566f;--line:#dbe5f3;--tint:#f4f7fc;--red:#e31e24;--done:#4b5563;--todo:#cfd6e0;--head:"Barlow","Source Sans 3",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{font-family:var(--body);color:var(--ink);background:#fff;font-size:17px;line-height:1.5}
+  .wrap{max-width:680px;margin:0 auto;padding:0 18px}
+  h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.15;margin:0}
+  p{margin:0}
+  .prev{background:#fff7e0;border-bottom:1px solid #ecd9a0;color:#5c4a12;font-weight:600;font-size:14.5px;text-align:center;padding:7px 14px}
+  .prev a{color:#5c4a12} .prev.ip{background:var(--tint);border-color:var(--line)} .prev.ip a{color:var(--navy)}
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px}
+  .top img{height:56px;width:auto;display:block}
+  .tel{background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:2px;padding:5px 12px;min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--head);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;line-height:1.2;cursor:pointer}
+  .acts{display:flex;gap:8px} .tel .num{display:none} /* phones: just the phone icon */
+  @media (min-width:640px){.top img{height:66px} .tel .num{display:inline}}
+  [hidden]{display:none!important}
+  .sec{padding:24px 0;border-bottom:1px solid var(--line)}
+  .got{background:#e9f7ee;border-bottom:1px solid #b9e0c6;color:#14632f;font-family:var(--head);font-weight:700;font-size:18px;text-align:center;padding:12px 16px}
+  .sec.last{border-bottom:0}
+  h1{font-size:30px;font-weight:800;text-align:center;text-wrap:balance}
+  .meta{color:var(--muted);margin-top:6px;font-size:16px;text-align:center}
+  .now{margin-top:20px;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:14px 16px;background:#fff}
+  .now.who{display:flex;gap:14px;align-items:center}
+  .now.who img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line)}
+  .now .lab{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .now .line{font-family:var(--head);font-weight:700;font-size:23px;color:var(--navy);line-height:1.3;margin-top:5px} .now .line u{text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--red)}
+  .now .rest{font-size:17.5px;line-height:1.5;margin-top:12px}
+  .now .basis{color:var(--muted);font-size:14.5px;margin-top:12px}
+  /* timeline: down the page on phones */
+  .tl{list-style:none;margin:22px 0 0;padding:0}
+  .tl li{position:relative;padding:0 0 14px 34px;color:var(--todo)}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--todo);z-index:1}
+  .tl li::after{content:"";position:absolute;left:10px;top:20px;bottom:-2px;width:2px;background:var(--todo)}
+  .tl li:last-child::after{display:none}
+  .tl .name{font-family:var(--head);font-weight:700;font-size:16.5px;line-height:1.3}
+  .tl li .name{color:#76829a} .tl li.done .name,.tl li.now-step .name{color:inherit} /* not yet: light dot, label still readable */
+  .tl li.done{color:var(--done)} .tl li.done::before,.tl li.done::after{background:var(--done)}
+  .tl li.now-step{color:var(--navy)} .tl li.now-step::before{background:var(--navy);box-shadow:0 0 0 4px #dfe7f5}
+  .tl li.now-step .name{font-size:18px}
+  .tl li.now-step::after{background:var(--todo)}
+  /* across the page on wide screens */
+  @media (min-width:720px){
+    .tl{display:flex}
+    .tl li{flex:1;padding:30px 6px 0;text-align:center}
+    .tl li::before{left:50%;top:0;margin-left:-8px}
+    .tl li::after{left:50%;right:-50%;top:7px;bottom:auto;width:auto;height:2px}
+    .tl .name{font-size:15px} .tl li.now-step .name{font-size:16px}
+  }
+  /* short timeline (5 steps or less): across on phones too, so the visit day stays near the top */
+  .tl.few{display:flex} .tl.few li{flex:1;padding:26px 4px 0;text-align:center} .tl.few li::before{left:50%;top:0;margin-left:-8px} .tl.few li::after{left:50%;right:-50%;top:7px;bottom:auto;width:auto;height:2px}
+  .tl.few .name{font-size:14.5px;line-height:1.2} .tl.few li.now-step .name{font-size:14.5px}
+  .next{margin-top:16px;background:var(--tint);border:1px solid var(--line);border-radius:2px;padding:14px 16px}
+  .next h3{font-size:18px;font-weight:700}
+  .next ol{margin:6px 0 0;padding-left:22px}
+  .next li{margin:4px 0}
+  /* the video they should watch before we come: the one loud thing on the page */
+  .sec.watch{background:var(--navy);color:#fff;text-align:center;padding:22px 0 26px;border-bottom:0} .watch h2{color:#fff;font-size:27px;font-weight:800;line-height:1.15} .watch p{font-size:17px;margin:6px 0 14px;color:#dbe4f5}
+  .scr{position:relative;background:#071634;border-radius:8px;overflow:hidden;max-width:560px;margin:0 auto} .scr video{display:block;width:100%;max-height:72vh;background:#000} .scr.none{aspect-ratio:16/9;display:flex;align-items:flex-end;justify-content:center;padding:14px;font-size:15.5px;color:#c6d3ea}
+  .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:4px solid #fff;background:var(--red);cursor:pointer;padding:0} .none .play{top:44%;cursor:default} .play::after{content:"";position:absolute;left:30px;top:20px;border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+  .watch .lnk,.seen .lnk{background:none;border:0;padding:8px;font:600 16px var(--body,inherit);text-decoration:underline;cursor:pointer;color:inherit} .seen{margin-top:12px;text-align:center;color:#15803d;font-weight:700} .seen .lnk{color:var(--navy)}
+  .btn{display:block;width:100%;margin-top:14px;padding:14px;border-radius:2px;border:2px solid var(--red);background:var(--red);color:#fff;font-family:var(--head);font-weight:700;font-size:18px;text-align:center;text-decoration:none}
+  .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn.off{background:#fff;color:#8a94a6;border:1.5px dashed #b9c5d8}
+  details.ex{margin-top:14px;border:1.5px solid var(--navy);border-radius:2px;background:#fff}
+  details.ex summary{cursor:pointer;list-style:none;padding:14px;font-family:var(--head);font-weight:700;font-size:18px;color:var(--navy);text-align:center}
+  details.ex summary::-webkit-details-marker{display:none}
+  details.ex summary::after{content:" ▾"} details.ex[open] summary::after{content:" ▴"}
+  .ex .in{padding:0 14px 14px}
+  .ex .note{background:#fdecec;border:1.5px solid #f3bdbf;border-left:6px solid var(--red);padding:13px 15px;font-size:16.5px}
+  .ex .note b{display:block;font-family:var(--head);color:#b8141a;font-size:20px}
+  .ex .of{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}
+  .ex .of .ic{font-size:26px;line-height:1} .ex .of .tx{flex:1}
+  .ex .of b{font-family:var(--head);color:var(--navy);font-size:17.5px;display:block}
+  .ex .of .bl{font-size:15.5px;color:var(--ink)}
+  .ex .pick{display:block;width:100%;margin-top:8px;padding:9px;border-radius:2px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-family:var(--head);font-weight:700;font-size:16px;cursor:pointer}
+  .ex .pick.on{background:var(--navy);color:#fff}
+  .ex .q{display:block;font-family:var(--head);color:var(--navy);font-size:18px} .ex .pick[disabled]{opacity:.45;cursor:default} .ex .warn{color:#b8141a;font-weight:600;margin-bottom:8px}
+  h2{font-size:21px;font-weight:700} .vis{list-style:none;margin:8px 0 0;padding:0} .vis li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)} .vis li:first-child{border-top:0} .vis b{font-family:var(--head);color:var(--navy)} .vis a{color:var(--navy);font-weight:700}
+  .qbox{margin-top:12px;background:var(--tint);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:2px;padding:13px 16px} .qbox b{display:block;font-family:var(--head);font-weight:800;font-size:19px;line-height:1.25;color:var(--navy);margin-bottom:3px}
+  .vis li.qi{display:block} .qi .qr{display:flex;justify-content:space-between;gap:12px} .qi .yes{display:block;width:100%;margin-top:10px;padding:13px;border:2px solid #15803d;border-radius:2px;background:#15803d;color:#fff;font:700 17px var(--head);cursor:pointer} .qi .yes[disabled]{opacity:.6} .qi .said{margin-top:10px;padding:11px 13px;border:1.5px solid #15803d;border-left-width:6px;border-radius:2px;background:#f0f9f3} .qi .said b{display:block;font-size:18px;color:#15803d} .qi .lnk{background:none;border:0;padding:8px 0 0;color:var(--muted);font:600 15px var(--head);text-decoration:underline;cursor:pointer}
+  .sub{color:var(--muted);font-size:15.5px;margin-top:4px} .vis .amt{font-family:var(--head);font-weight:800;font-size:22px;line-height:1.2;color:#15803d;white-space:nowrap} .sub a{color:var(--navy);font-weight:700}
+  .foot{font-size:13.5px;color:var(--muted);text-align:center;padding:16px 0 28px}
+</style>
+</head>
+<body>
+<div id="prev"></div>
+<header class="top"><div class="wrap"><img src="https://job-page.jetac.workers.dev/logo-911.webp" width="800" height="537" alt="911 Cooling Services"><div class="acts"><a class="tel" id="tel" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="num"></span></a><button class="tel" id="lang" type="button">Español</button></div></div></header>
+<div id="app"></div>
+<script>
+var D = null;      /* filled in by the server. null on the 911coolingservices.com copy, which loads it by link code */
+var API = 'https://job-page.jetac.workers.dev';   /* empty on the server. full address on the 911coolingservices.com copy */
+var L = {
+  en: { title:'Your\u00a0service\u00a0request\u00a0- Status\u00a0page', back:'Technician: back to jobs', wo:'Work order', where:'Where things stand', upd:'Updated', techAlt:'Your technician',
+    offT:'Leaking or not cooling?', off:'Turn your AC off 4 hours before your visit so it can thaw. Morning visit? Turn it off before bed.',
+    nextT:'What happens next', next1:'We send American Home Shield the photos and details.', next2:'They decide what your plan covers.', next3:'If any part is not covered, we go over the price with you first. You decide.', next4:'We come back and finish.',
+    got:'✓ Form received. Thank you{n}!', vT:'Watch this before we come', vS:'3 minutes. How your repair works, from start to finish.', vNone:'The video goes here once it is recorded.', vTry:'Test: pretend I watched it', vSeen:'✓ You watched the video', vAgain:'Watch it again', vPlay:'Play the video', report:'See your service report', visits:'Your visits', seeRep:'See report', resched:'Change my visit day', reschedCall:'Need to change your visit? Call us at', pickDay:'Pick a new day', full:'Full', noDays:'No open days right now. Please call us.', sure:'Move your visit to {d}?', sure2:'We will text and call you when we have your time window. You can change the day once.', yes:'Yes, move it', keep:'Keep my day', moving:'Moving…', dayFull:'That day just filled up. Please pick another.', mvErr:'Your visit did not move. Please try again or call us.',
+    pick:'I’m interested in a quote', picked:'✓ Quote requested (tap to undo)', err:'That did not go through. Tap to try again.', notSaved:'✓ Works (preview only, not saved)',
+    preT:'Want a free quote on anything else? (Optional)', preS:'Customers sometimes want a quote on things American Home Shield doesn’t cover, like duct cleaning or a smart thermostat. We can give you a free quote the day we come, along with your repair.', ncPre:'These are directly through us and completely optional. Tap what you like and we will go over it with you at your visit. Nothing is charged here.',
+    ex:'Want any extras? (Optional)', nc:'Not covered by American Home Shield', ncSub:'These are optional. Tap what you like and we will give you a quote. Nothing is charged here. If you say yes to a quote, you pay 911 Cooling directly.',
+    improve:'Improvements for your home (optional)', call:'Have any questions? Call', lang:'Español', lic:'License',
+    yV:'Yes, do it on my next visit', yC:'Yes, I want this', yP:'I want this. Call me with the price', yOk:'✓ You said yes', gV:'We will plan it with your next visit.', gC:'We will call you from {p} to set a day.', gP:'We will call you from {p} with the price.', yUndo:'I changed my mind', qT:'Your improvement quotes', qTop:'Optional, and separate from your warranty work', qSub:'Say yes or no, your warranty work stays the same. If you say yes, you pay 911 Cooling directly.', qDay:'Quoted on {d}', qNo:'Ask us for the price, or check your email.', qCall:'Questions? Call us at', qHave:'✓ You have a quote. It is on this page',
+    nf:'We could not find that service request.', nf2:'The link may be wrong. Call us at', busy:'This page can’t load right now. Try again in a few minutes, or call us at', loading:'Loading…' },
+  es: { title:'Su\u00a0servicio\u00a0- Página\u00a0de\u00a0estado', back:'Técnico: volver a los trabajos', wo:'Orden', where:'Así va su servicio', upd:'Actualizado', techAlt:'Su técnico',
+    offT:'¿Gotea o no enfría?', off:'Apague el aire 4 horas antes de su cita para que se descongele. ¿Su cita es en la mañana? Apáguelo antes de acostarse.',
+    nextT:'Qué pasa ahora', next1:'Le mandamos las fotos y los detalles a American Home Shield.', next2:'Ellos deciden qué cubre su plan.', next3:'Si algo no está cubierto, primero le decimos cuánto cuesta y usted decide.', next4:'Volvemos y terminamos el trabajo.',
+    got:'✓ Recibimos su formulario. ¡Gracias{n}!', vT:'Vea esto antes de su cita', vS:'3 minutos. Cómo funciona su reparación, de principio a fin.', vNone:'Aquí va el video cuando esté grabado.', vTry:'Prueba: como si ya lo hubiera visto', vSeen:'✓ Ya vio el video', vAgain:'Verlo otra vez', vPlay:'Ver el video', report:'Ver su reporte de servicio', visits:'Sus visitas', seeRep:'Ver reporte', resched:'Cambiar el día de mi cita', reschedCall:'¿Necesita cambiar su cita? Llámenos al', pickDay:'Escoja otro día', full:'Lleno', noDays:'Ahora mismo no hay días disponibles. Llámenos, por favor.', sure:'¿Cambiamos su cita para el {d}?', sure2:'Cuando tengamos la hora, le avisamos por mensaje y por teléfono. El día solo se puede cambiar una vez.', yes:'Sí, cambiarla', keep:'Dejar el mismo día', moving:'Cambiando…', dayFull:'Ese día se acaba de llenar. Escoja otro, por favor.', mvErr:'No se pudo cambiar su cita. Inténtelo otra vez o llámenos.',
+    pick:'Quiero una cotización', picked:'✓ Cotización pedida (toque para quitarla)', err:'No se pudo guardar. Toque otra vez.', notSaved:'✓ Funciona (solo vista previa, no se guarda)',
+    preT:'¿Quiere una cotización gratis de algo más? (opcional)', preS:'A veces los clientes quieren cotizar cosas que American Home Shield no cubre, como limpieza de ductos o un termostato inteligente. El mismo día que vamos por su reparación, le podemos dar una cotización gratis.', ncPre:'Esto es directo con nosotros y completamente opcional. Toque lo que le interese y lo vemos con usted el día de su cita. Aquí no se cobra nada.',
+    ex:'¿Quiere agregar algo más? (opcional)', nc:'American Home Shield no cubre esto', ncSub:'Es opcional. Toque lo que le interese y le damos una cotización. Aquí no se cobra nada. Si decide hacerlo, le paga directo a 911 Cooling.',
+    improve:'Mejoras para su casa (opcional)', call:'¿Tiene preguntas? Llámenos al', lang:'English', lic:'Licencia',
+    yV:'Sí, háganlo en mi próxima visita', yC:'Sí, lo quiero', yP:'Lo quiero. Llámenme con el precio', yOk:'✓ Usted dijo que sí', gV:'Lo planificamos con su próxima visita.', gC:'Le llamamos del {p} para escoger el día.', gP:'Le llamamos del {p} con el precio.', yUndo:'Cambié de opinión', qT:'Sus cotizaciones de mejoras', qTop:'Es opcional y aparte del trabajo de su garantía', qSub:'Diga que sí o que no, el trabajo de su garantía sigue igual. Si dice que sí, le paga directo a 911 Cooling.', qDay:'Cotizado el {d}', qNo:'Pregúntenos el precio o revise su correo.', qCall:'¿Tiene preguntas? Llámenos al', qHave:'✓ Ya tiene una cotización. Está en esta página',
+    nf:'No encontramos ese servicio.', nf2:'Puede que el enlace esté mal. Llámenos al', busy:'Esta página no carga en este momento. Inténtelo en unos minutos o llámenos al', loading:'Cargando…' }
+};
+var lang = 'en'; /* same saved choice as the service report */
+try { lang = localStorage.getItem('jpCustLang') || ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'); } catch (e) {}
+// Jobs from another warranty company (2-10): never show American Home Shield's name.
+function wc(s) {
+  if (!D || !D.other || typeof s !== 'string') return s;
+  return s.replace('Needs American Home Shield authorization', 'Needs authorization from your warranty company').replace(/^American Home Shield review$/, 'Warranty company review')
+    .replace(/(^|[.!?]\s+)American Home Shield/g, function (m, a) { return a + (lang === 'es' ? 'Su compañía de garantía' : 'Your warranty company'); })
+    .replace(/American Home Shield/g, lang === 'es' ? 'su compañía de garantía' : 'your warranty company');
+}
+function t(k) { return wc(L[lang][k] || L.en[k] || k); }
+function h(tag, attrs, kids) {
+  var el = document.createElement(tag);
+  for (var k in (attrs || {})) { var v = attrs[k]; if (v == null || v === false) continue; if (k === 'class') el.className = v; else if (k === 'text') el.textContent = v; else el.setAttribute(k, v); }
+  (kids || []).forEach(function (c) { if (c == null || c === false) return; el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return el;
+}
+var app = document.getElementById('app'), tel = document.getElementById('tel'), langBtn = document.getElementById('lang');
+var inPerson = /[?&]ip=1/.test(location.search) && !API; /* opened on the tech's own device */
+// They just sent the intake form: ?sent=1 shows one green line at the top. Taken out of the address right away, so opening the page again later does not show it.
+var justSent = /[?&]sent=1(&|$)/.test(location.search);
+if (justSent) try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])sent=1(&|$)/, function (m, a, b) { return b ? a : ''; })); } catch (e) {}
+var picks = {}, exOpen = false, loadedAt = Date.now(), FAIL = '';
+function sec(cls, kids) { return h('section', { class: 'sec ' + cls }, [h('div', { class: 'wrap' }, kids)]); }
+function btn(cls, text, fn) { var b = h('button', { class: cls, type: 'button', text: text }); b.addEventListener('click', fn); return b; }
+// ── "Watch this before we come" ── Counts as watched once they have really played 80% of it (jumping to the end does not count). Then it folds into one line.
+var vidAgain = false, vidOn = false, vidTold = {};
+function tell(how) { if (vidTold[how] || D.preview || !D.code) return; vidTold[how] = true; fetch(API + '/api/watched', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: D.code, how: how }) }).catch(function () { vidTold[how] = false; }); }
+function sawIt() { tell('done'); D.video.seen = true; }
+function videoBox() {
+  var src = D.video[lang] || D.video.en, box = h('div', { class: 'scr' }), full = function (u) { return u && u.charAt(0) === '/' ? API + u : u; };
+  if (!src) { box.className = 'scr none'; box.appendChild(h('span', { class: 'play', 'aria-hidden': 'true' })); box.appendChild(document.createTextNode(t('vNone'))); }
+  else {
+    var v = h('video', { src: full(src), poster: full(D.video.poster) || null, preload: 'metadata', playsinline: '' }), play = btn('play', '', function () { v.setAttribute('controls', ''); play.hidden = true; v.play().catch(function () {}); }), was = D.video.seen; play.setAttribute('aria-label', t('vPlay'));
+    var far = function () { var s = 0; for (var i = 0; i < v.played.length; i++) s += v.played.end(i) - v.played.start(i); return v.duration ? s / v.duration : 0; };
+    v.addEventListener('play', function () { vidOn = true; tell('start'); }); v.addEventListener('pause', function () { vidOn = false; });
+    v.addEventListener('timeupdate', function () { if (!was && far() >= 0.8) { was = true; sawIt(); } });
+    v.addEventListener('ended', function () { vidOn = false; if (D.video.seen) { vidAgain = false; render(); window.scrollTo(0, 0); } else play.hidden = false; });
+    box.appendChild(v); box.appendChild(play);
+  }
+  return sec('watch', [ h('h2', { text: t('vT') }), h('p', { text: t('vS') }), box, src ? null : btn('lnk', t('vTry'), function () { vidAgain = false; sawIt(); render(); window.scrollTo(0, 0); }) ]);
+}
+function when(ms) { try { return new Date(ms).toLocaleString(lang === 'es' ? 'es-US' : 'en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }); } catch (e) { return ''; } }
+function reportUrl(code, day) { return (API ? '/job/?c=' + code + '&' : '/j/' + code + '?') + 'v=' + day + (inPerson ? '&ip=1' : ''); }
+// Every finished visit, newest first. A recall is a new job at American Home Shield, but to the customer it is one story.
+function visitList() {
+  return sec('', [ h('h2', { text: t('visits') }), h('ul', { class: 'vis' }, D.visits.map(function (x) {
+    return h('li', {}, [ h('span', {}, [ h('b', { text: new Date(x.day + 'T12:00:00Z').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) }), x.tech ? ' · ' + x.tech : '' ]),
+      x.code ? h('a', { href: reportUrl(x.code, x.day), text: t('seeRep') }) : null ]); })) ]);
+}
+// "Yes, I want this" on a quote. Same as on the service report.
+function yesBox(q) {
+  var P = D.preview, box = h('div', {});
+  function send(on, btn) {
+    var was = btn.textContent; btn.disabled = true;
+    if (P && !P.savesTaps) { btn.textContent = t('notSaved'); return; }
+    fetch(API + '/api/quote-yes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: myCode(), offer: q.offer, on: on, page: 'status' }) })
+      .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+      .then(function (j) { q.yes = j.yes; paint(); })
+      .catch(function () { btn.disabled = false; btn.textContent = t('err'); setTimeout(function () { btn.textContent = was; }, 2600); });
+  }
+  function btn(cls, text, on) { var b = h('button', { type: 'button', class: cls, text: text }); b.addEventListener('click', function () { send(on, b); }); return b; }
+  function paint() {
+    box.innerHTML = '';
+    if (!q.yes) { box.appendChild(btn('yes', t(!q.price ? 'yP' : D.back ? 'yV' : 'yC'), true)); return; }
+    var k = q.yes === 'visit' && !D.back ? 'call' : q.yes;
+    box.appendChild(h('div', { class: 'said' }, [ h('b', { text: t('yOk') }), t({ visit: 'gV', call: 'gC', price: 'gP' }[k]).replace('{p}', D.callFrom) ])); box.appendChild(btn('lnk', t('yUndo'), false));
+  }
+  paint(); return box;
+}
+// What the tech already gave them a price for. Not shown when there is nothing quoted.
+function quoteList() {
+  return sec('', [ h('h2', { text: t('qT') }), h('div', { class: 'qbox' }, [ h('b', { text: t('qTop') }), t('qSub') ]), h('ul', { class: 'vis' }, D.quotes.map(function (q) {
+    var day = new Date(q.day + 'T12:00:00Z').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    return h('li', { class: 'qi' }, [ h('div', { class: 'qr' }, [ h('div', {}, [ h('b', { text: (q.icon ? q.icon + ' ' : '') + (q[lang] || q.en) + (q.detail ? ' (' + q.detail + ')' : '') }), q.price ? null : h('div', { text: t('qNo') }), h('div', { class: 'sub', text: t('qDay').replace('{d}', day) }) ]),
+      q.price ? h('div', { class: 'amt', text: q.price }) : null ]), yesBox(q) ]); })),
+    h('p', { class: 'sub' }, [ t('qCall') + ' ', h('a', { href: 'tel:' + D.phoneTel, text: D.phone }), '.' ]) ]);
+}
+function extras(pre) { // pre: before the first visit, its own section near the bottom. Same message as the video: directly through us, optional
+  // Optional extras while we are coming back anyway. Opens only when the customer taps it.
+  var rows = D.extras.map(function (x) {
+    var btn = h('button', { class: 'pick' + (picks[x.id] ? ' on' : ''), type: 'button', text: picks[x.id] ? t('picked') : t('pick') });
+    btn.addEventListener('click', function () {
+      var on = !picks[x.id], P = D.preview;
+      if (D.sample) { picks[x.id] = on; btn.className = 'pick' + (on ? ' on' : ''); btn.textContent = on ? t('picked') : t('pick'); return; }
+      btn.disabled = true;
+      fetch(API + (P ? '/api/status-interest' : '/api/interest'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(P ? { job_id: P.jobId, offer: x.id, on: on } : { code: D.code, offer: x.id, on: on, page: 'status' }) })
+        .then(function (r) { if (!r.ok) throw new Error('x');
+          if (P && !P.savesTaps) { btn.textContent = t('notSaved'); return; }
+          picks[x.id] = on; btn.className = 'pick' + (on ? ' on' : ''); btn.textContent = on ? t('picked') : t('pick'); })
+        .catch(function () { btn.textContent = t('err'); })
+        .then(function () { btn.disabled = false; });
+    });
+    if ((D.quotes || []).some(function (q) { return q.offer === x.id; })) btn = h('div', { class: 'bl', style: 'font-weight:700;color:#15803d;margin-top:6px', text: t('qHave') });
+    return h('div', { class: 'of' }, [ h('div', { class: 'ic', text: x.icon }), h('div', { class: 'tx' }, [ h('b', { text: x[lang] || x.en }), h('div', { class: 'bl', text: x['blurb_' + lang] || x.blurb_en }), btn ]) ]);
+  });
+  var inside = [ h('div', { class: 'note' }, [ h('b', { text: t('nc') }), t(pre ? 'ncPre' : 'ncSub') ]) ].concat(rows);
+  if (pre) return h('div', { class: 'ex', style: 'margin-top:14px' }, inside); // laid out in the open: they see it when they scroll (Armando, Dec 19)
+  var det = h('details', { class: 'ex', open: exOpen ? 'open' : null }, [ h('summary', { text: t('ex') }), h('div', { class: 'in' }, inside) ]);
+  det.addEventListener('toggle', function () { exOpen = det.open; });
+  return det;
+}
+// Change my visit day: pick a day, then say yes. Nothing moves until the second tap.
+var rs = { open: false, days: null, pick: '', busy: false, msg: '' };
+function longDay(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+function myCode() { return D.code || (D.preview && D.preview.custUrl || '').slice(3); }
+function loadDays() {
+  fetch(API + '/api/resched?code=' + myCode()).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+    .then(function (j) { rs.days = j.days; }).catch(function () { rs.days = []; }).then(render);
+}
+function moveTo(d) {
+  rs.busy = true; rs.msg = ''; render();
+  fetch(API + '/api/resched', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: myCode(), date: d }) })
+    .then(function (r) { return r.json().catch(function () { return {}; }); })
+    .then(function (j) { if (j.ok) { location.href = location.pathname + location.search.replace(/[?&]fresh=1/, ''); return; } rs.busy = false; rs.pick = ''; rs.msg = j.error === 'full' ? t('dayFull') : t('mvErr'); rs.days = null; loadDays(); render(); })
+    .catch(function () { rs.busy = false; rs.pick = ''; rs.msg = t('mvErr'); render(); });
+}
+function dayBtn(d) {
+  var b = h('button', { class: 'pick', type: 'button', text: longDay(d.date) + (d.full ? ' · ' + t('full') : ''), disabled: d.full ? 'disabled' : null });
+  if (!d.full) b.addEventListener('click', function () { rs.pick = d.date; rs.msg = ''; render(); });
+  return b;
+}
+function rescheduler() {
+  var kids = [ rs.msg ? h('p', { class: 'warn', role: 'alert', text: rs.msg }) : null ];
+  if (rs.pick) {
+    var yes = h('button', { class: 'btn', type: 'button', text: rs.busy ? t('moving') : t('yes'), disabled: rs.busy ? 'disabled' : null }), no = h('button', { class: 'pick', type: 'button', text: t('keep'), disabled: rs.busy ? 'disabled' : null });
+    yes.addEventListener('click', function () { moveTo(rs.pick); }); no.addEventListener('click', function () { rs.pick = ''; render(); });
+    kids.push(h('b', { class: 'q', text: t('sure').replace('{d}', longDay(rs.pick)) }), h('div', { class: 'bl', text: t('sure2') }), yes, no);
+  } else if (!rs.days) kids.push(h('p', { class: 'bl', text: t('loading') }));
+  else if (!rs.days.length) kids.push(h('p', { class: 'bl', text: t('noDays') }));
+  else kids = kids.concat([h('b', { class: 'q', text: t('pickDay') })], rs.days.map(dayBtn));
+  var det = h('details', { class: 'ex', open: rs.open ? 'open' : null }, [ h('summary', { text: t('resched') }), h('div', { class: 'in' }, kids) ]);
+  det.addEventListener('toggle', function () { if (det.open === rs.open) return; rs.open = det.open; if (rs.open && !rs.days) loadDays(); });
+  return det;
+}
+// "Where things stand": the first sentence big with the day underlined, then a space, then the rest.
+function glue(s) { return s.replace(/(\d) (?=[AaPp]\.?\s?[Mm])/g, '$1\u00a0'); } // "1 PM" stays on one line
+function lineParts() { var s = glue(wc(D.line[lang] || D.line.en)), m = s.match(/^(.+?[.?!])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])([\s\S]+)$/); return m ? [m[1], m[2]] : [s, '']; }
+function lineBig() { var s = lineParts()[0], k = glue((D.mark || {})[lang] || ''), i = k ? s.indexOf(k) : -1; return h('div', { class: 'line' }, i < 0 ? [s] : [s.slice(0, i), h('u', { text: k }), s.slice(i + k.length)]); }
+function lineRest() { var s = lineParts()[1]; return s ? h('div', { class: 'rest', text: s }) : null; }
+function render() {
+  if (inPerson && !(D && D.preview)) { var bk = document.getElementById('prev'); bk.className = 'prev ip'; bk.innerHTML = ''; bk.appendChild(h('a', { href: '/t', text: '‹ ' + t('back') })); }
+  document.documentElement.lang = lang; langBtn.textContent = t('lang'); document.title = t('title') + ' | 911 Cooling Services';
+  app.innerHTML = '';
+  if (!D) {
+    app.appendChild(sec('last', [ FAIL ? h('p', { class: 'meta' }, [ (FAIL === 'busy' ? t('busy') : t('nf') + ' ' + t('nf2')) + ' ', h('a', { href: 'tel:+13054499924', text: '(305) 449-9924' }), '.' ]) : h('p', { class: 'meta', text: t('loading') }) ]));
+    return;
+  }
+  tel.href = 'tel:' + D.phoneTel; tel.querySelector('.num').textContent = D.phone; tel.setAttribute('aria-label', 'Call ' + D.phone); tel.hidden = false;
+  if (justSent) app.appendChild(h('div', { class: 'got', role: 'status', text: t('got').replace('{n}', D.first ? ', ' + D.first : '') }));
+  app.appendChild(sec('', [ h('h1', { text: t('title') }), h('p', { class: 'meta', text: [D.first, D.street, D.ahs && (t('wo') + ' ' + D.ahs)].filter(Boolean).join(' · ') }),
+    D.dots.length ? h('ol', { class: 'tl' + (D.dots.length <= 5 ? ' few' : '') }, D.dots.map(function (d) { return h('li', { class: d.state === 'now' ? 'now-step' : d.state === 'done' ? 'done' : '', 'aria-current': d.state === 'now' ? 'step' : null }, [h('div', { class: 'name', text: wc(lang === 'es' ? d.es : d.name) })]); })) : null,
+    h('div', { class: 'now' + (D.techPhoto ? ' who' : '') }, [ D.techPhoto ? h('img', { src: API + D.techPhoto, alt: t('techAlt'), width: '76', height: '76' }) : null,
+      h('div', {}, [ h('div', { class: 'lab', text: t('where') }), lineBig(), lineRest(), h('div', { class: 'basis', text: t('upd') + ' ' + when(D.at) }) ]) ]),
+    D.video && D.video.seen && !vidAgain ? h('div', { class: 'seen' }, [ t('vSeen') + ' ', btn('lnk', t('vAgain'), function () { vidAgain = true; render(); }) ]) : null ]));
+  if (D.video && (!D.video.seen || vidAgain)) app.appendChild(videoBox()); // right under their visit day, before anything else
+  var more = [];
+  if (D.key === 'sending' || D.key === 'reviewing') more.push(h('div', { class: 'next' }, [ h('h3', { text: t('nextT') }), h('ol', {}, [ h('li', { text: t('next1') }), h('li', { text: t('next2') }), h('li', { text: t('next3') }), h('li', { text: t('next4') }) ]) ]));
+  if (D.show.acOff) more.push(h('div', { class: 'next' }, [ h('h3', { text: t('offT') }), h('div', { style: 'margin-top:4px', text: t('off') }) ]));
+  if (D.show.report) more.push(h('a', { class: 'btn', href: reportUrl(D.reportCode, D.reportDay), text: t('report') }));
+  if (D.show.resched === 'on') more.push(rescheduler());
+  else if (D.show.resched === 'call') more.push(h('p', { class: 'meta', style: 'margin-top:16px' }, [ t('reschedCall') + ' ', h('a', { href: 'tel:' + D.phoneTel, text: D.phone }), '.' ]));
+  if (D.show.extras) more.push(extras());
+  if (D.show.improve) more.push(h('a', { class: 'btn alt', href: reportUrl(D.reportCode, D.reportDay) + '#improvements', text: t('improve') }));
+  more.push(h('a', { class: 'btn alt', href: 'tel:' + D.phoneTel, text: t('call') + ' ' + D.phone }));
+  var hasQ = D.quotes && D.quotes.length;
+  app.appendChild(sec(hasQ || (D.visits && D.visits.length) || D.show.preExtras ? '' : 'last', more));
+  if (hasQ) app.appendChild(quoteList());
+  if (D.visits && D.visits.length) app.appendChild(visitList());
+  if (D.show.preExtras) app.appendChild(sec('last', [ h('h2', { text: t('preT') }), h('p', { style: 'margin-top:8px', text: t('preS') }), extras(true) ]));
+  app.appendChild(h('div', { class: 'foot wrap', text: '911 Cooling Services · ' + t('lic') + ' ' + D.license }));
+}
+function begin(d) {
+  D = d; picks = {}; (D.picks || []).forEach(function (o) { picks[o] = true; });
+  if (D.preview) { // team only
+    var P = D.preview, bar = document.getElementById('prev'); bar.className = 'prev'; bar.innerHTML = '';
+    bar.appendChild(h('span', {}, [ 'Preview for the team. ', h('a', { href: '/t', text: 'Back to the tech app' }), ' · ', h('a', { href: '?fresh=1', text: 'Check Dispatch now' }), P.custUrl ? ' · ' : null, P.custUrl ? h('a', { href: P.custUrl, text: 'Open the customer’s link (test job)' }) : null ]));
+    if (P.flags.length) bar.appendChild(h('div', { text: 'Needs a look: ' + P.flags.join(' · ') }));
+  }
+  render();
+}
+langBtn.addEventListener('click', function () { lang = lang === 'en' ? 'es' : 'en'; try { localStorage.setItem('jpCustLang', lang); } catch (e) {} render(); });
+// A page left open on the phone goes out of date. Coming back to it after a minute loads it again, unless they are looking at the extras.
+document.addEventListener('visibilitychange', function () { if (!document.hidden && D && !exOpen && !rs.open && !vidOn && Date.now() - loadedAt > 60000) location.reload(); });
+if (D) begin(D);
+else {
+  var m = location.search.match(/[?&]c=([a-z0-9]{12})(?:&|$)/);
+  if (!m) { FAIL = 'nf'; render(); }
+  else {
+    render();
+    fetch(API + '/api/status?code=' + m[1]).then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? 'nf' : 'busy'); return r.json(); }).then(begin).catch(function (e) { FAIL = e.message === 'nf' ? 'nf' : 'busy'; render(); });
+  }
+}
+</script>
+</body>
+</html>

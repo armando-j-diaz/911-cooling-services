@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your AC service report | 911 Cooling Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Look: calm and plain. White page, navy text, one light tint, red only for the
+     main buttons. Green / amber / red appear only as small status marks.
+     Square flat buttons and boxes, no shadows. Only two things move: the unit photos and the gentle
+     "more below" arrow that goes with the scroll bar (Armando, Dec 18). Both stay still for people who turned motion off. */
+  :root{--navy:#0a2552;--ink:#13203a;--muted:#48566f;--line:#dbe5f3;--tint:#f4f7fc;--red:#e31e24;--red-dark:#b8141a;--g:#15803d;--y:#b7791f;--r:#c81e1e;--head:"Barlow","Source Sans 3",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{font-family:var(--body);color:var(--ink);background:#fff;font-size:17px;line-height:1.5}
+  .wrap{max-width:680px;margin:0 auto;padding:0 18px}
+  h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.15;margin:0}
+  p{margin:0}
+  button{font-family:var(--head);cursor:pointer}
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
+  .top img{height:56px;width:auto;display:block}
+  .top .acts{display:flex;align-items:stretch;gap:8px}
+  .top button,.top .tel{background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:2px;padding:5px 12px;min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--head);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;line-height:1.2}
+  .top .tel[hidden]{display:none} .top .tel .num{display:none} /* phones: just the phone icon */
+  @media (min-width:640px){.top img{height:66px} .top .tel .num{display:inline}}
+  .ipbar{background:var(--tint);border-bottom:1px solid var(--line);font-weight:600;font-size:15px;text-align:center;padding:8px 16px}
+  .ipbar a{color:var(--navy)}
+  .sec{padding:26px 0;border-bottom:1px solid var(--line)}
+  .sec.tint{background:var(--tint)}
+  .sec.last{border-bottom:0}
+  h1{font-size:32px;font-weight:800}
+  h2{font-size:24px;font-weight:800}
+  h2 + .rowi{margin-top:14px}
+  .meta{color:var(--muted);margin-top:6px;font-size:16px}
+  .sec.topsec{text-align:center}
+  .score{display:flex;gap:30px;margin-top:18px;justify-content:center}
+  .score b{font-family:var(--head);font-weight:800;font-size:34px;line-height:1;display:block}
+  .score span{font-size:15px;font-weight:600;color:var(--ink)}
+  .score .g b{color:var(--g)}.score .y b{color:var(--y)}.score .r b{color:var(--r)}
+  .vent{margin-top:16px;font-weight:600}
+  .rowi{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:12px;background:#fff}
+  .rowi.n{border-left-color:var(--navy)} .next ~ .rowi.n{margin-top:28px} /* system age: an option, not a problem */
+  .lede{font-size:20px;font-weight:600;line-height:1.4;color:var(--navy);max-width:560px;margin:14px auto 0}
+  .rowi.f{border-left-color:var(--g)} .out.done{color:var(--g)}
+  .rowi.r{border-left-color:var(--r)}.rowi.y{border-left-color:var(--y)}
+  .rowi h3{font-size:19px;font-weight:700}
+  .state{margin-top:1px}
+  .note{margin-top:6px;color:var(--muted);font-style:italic}
+  .photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .photos img{width:112px;height:112px;object-fit:cover;border:1px solid var(--line);border-radius:2px;cursor:zoom-in;display:block}
+  .out{margin-top:8px;font-weight:700;color:var(--navy)}
+  .out.soft{font-weight:400;color:var(--ink)}
+  .out.autho{display:flex;gap:8px;align-items:baseline;margin-top:10px;background:#fdf1f1;border-radius:6px;padding:8px 11px;color:var(--red-dark);font-size:17.5px}
+  .opt{display:inline-block;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:2px;padding:3px 10px;margin-bottom:6px}
+  .out a{color:var(--navy);font-weight:700}
+  .next{margin-top:20px;background:var(--tint);border:1px solid var(--line);border-radius:2px;padding:14px 16px}
+  .next h3{font-size:18px;font-weight:700}
+  .next ol{margin:6px 0 0;padding-left:22px}
+  .next li{margin:4px 0}
+  .list{margin-top:10px}
+  .list div{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+  .list div:last-child{border-bottom:0}
+  .list b{font-weight:600}
+  .list a{color:var(--navy);font-weight:600}
+  .list span{margin-left:auto;color:var(--g);font-weight:600;text-align:right}
+  .lead{margin-top:6px}
+  /* New units, one after another (same photos as the Sunny Coast price tool). Small, so the whole offer fits on one phone screen. */
+  .uphead{display:flex;align-items:center;justify-content:space-between;gap:14px} .units{position:relative;flex:none;width:112px;height:112px}
+  .units img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:unit 9s infinite} .units img:nth-child(2){animation-delay:3s} .units img:nth-child(3){animation-delay:6s}
+  @keyframes unit{0%{opacity:0}5%,33%{opacity:1}38%,100%{opacity:0}} @media (prefers-reduced-motion:reduce){.units img{animation:none} .units img:first-child{opacity:1}}
+  .upc .checks{margin-top:8px} .upc .checks li{font-size:16px;line-height:1.35;padding-top:2px;padding-bottom:2px} .upc .bars{margin-top:0} .upc .bars .bar{height:11px;margin-top:3px} .upc .bars .lab{margin-top:8px} .upc .inst{margin-top:8px} .upc .btn{margin-top:12px} .upc .small{margin-top:7px}
+  .bars{margin-top:16px}
+  .bars .lab{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:12px}
+  .bars .lab b{font-family:var(--head);font-weight:800;font-size:22px;color:var(--navy);white-space:nowrap}
+  .bars .bar{height:14px;margin-top:5px;background:#e3989b;border-radius:1px}
+  .bars .bar.you{background:var(--g);width:42%}
+  .bars .lab b.bad{color:var(--red-dark)} .bars .lab b.good{color:var(--g)}
+  .inst{margin-top:10px} .inst b{color:var(--navy)}
+  .checks{list-style:none;margin:14px 0 0;padding:0}
+  .checks li{padding:3px 0 3px 26px;position:relative}
+  .checks li:before{content:"✓";position:absolute;left:2px;color:var(--g);font-weight:700}
+  .small{font-size:14.5px;color:var(--muted);margin-top:10px}
+  .btn{display:block;width:100%;margin-top:16px;padding:14px;border-radius:2px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700;font-size:18px;text-align:center;text-decoration:none}
+  .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn.navy{background:var(--navy);border-color:var(--navy)}
+  .btn.on{background:#fff;border-color:var(--g);color:var(--g)}
+  .notice{margin-top:14px;background:#fdecec;border:1.5px solid #f3bdbf;border-left:7px solid var(--red);border-radius:2px;padding:16px 18px;font-size:18px}
+  .notice b{display:block;font-family:var(--head);font-weight:800;font-size:24px;line-height:1.2;margin-bottom:5px;color:var(--red-dark)}
+  .sec.trust{text-align:center;padding:60px 0 34px} .sec.upsec{padding:34px 0 60px} .sec.upsec + .sec{padding-top:48px} .sec.foldsec{padding:64px 0} .h2sub{font-size:.72em;font-weight:600;color:var(--muted);white-space:nowrap}
+  .checks b{color:var(--navy)}
+  .qz{margin-top:20px;border:2px solid var(--navy);border-radius:2px;padding:18px 16px} .qz .n{font-size:14.5px;color:var(--muted);font-weight:600} .qz h3{font-size:21px;font-weight:700;margin-top:2px} .qz .pick{padding:13px;font-size:17.5px;text-align:left} .qz .lnk{background:none;border:0;padding:8px 0;margin:8px 18px 0 0;color:var(--navy);font:600 15.5px var(--head);text-decoration:underline}
+  .qz.ok{border-color:var(--g)} .qz.ok h3{color:var(--g)}
+  .trust .stars{color:#e0a100;font-size:26px;letter-spacing:4px;line-height:1.1} .trust b{display:block;font-family:var(--head);font-size:24px;color:var(--navy)} .trust span{display:block} .trust .ind{font-weight:600;color:var(--navy);margin-top:6px} .trust .small{margin-top:4px}
+  .fold summary{cursor:pointer;font-family:var(--head);font-weight:700;font-size:20px;color:var(--navy)} .fold[open] summary{margin-bottom:16px}
+  .offer{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:2px;padding:14px;margin-top:10px}
+  .offer .ic{font-size:26px;line-height:1.15;flex:none;width:32px;text-align:center}
+  .offer .tx{flex:1;min-width:0}
+  .offer h3{font-size:18px;font-weight:700}
+  .offer p{margin-top:2px;font-size:16px}
+  .rec{display:block;font-weight:700;font-size:14.5px;color:var(--g);margin-bottom:2px}
+  .price{font-weight:700;margin-top:4px}
+  .pick{display:block;width:100%;margin-top:10px;padding:10px;border-radius:2px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:16.5px}
+  .pick.on{border-color:var(--g);color:var(--g)}
+  a.pick{font-family:var(--head);text-align:center;text-decoration:none}
+  .btn.qsee{background:#fff;border:1.5px solid var(--g);color:var(--g)}
+  .qbox{margin-top:12px;background:var(--tint);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:2px;padding:13px 16px} .qbox b{display:block;font-family:var(--head);font-weight:800;font-size:20px;line-height:1.25;color:var(--navy);margin-bottom:3px}
+  .quote .yes{display:block;width:100%;margin-top:10px;padding:13px;border:2px solid var(--g);border-radius:2px;background:var(--g);color:#fff;font:700 17px var(--head);cursor:pointer} .quote .yes[disabled]{opacity:.6} .quote .said{margin-top:10px;padding:11px 13px;border:1.5px solid var(--g);border-left-width:6px;border-radius:2px;background:#f0f9f3} .quote .said b{display:block;font-family:var(--head);font-size:18px;color:var(--g)} .before{margin-top:12px;color:var(--muted);font-size:16px} .before b{color:var(--navy)}
+  .quote .amt{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.2;color:var(--g);margin-top:2px} .quote .small{margin-top:2px} .quote .lnk{background:none;border:0;padding:8px 0 0;color:var(--muted);font:600 15px var(--head);text-decoration:underline}
+  .foot{font-size:13.5px;color:var(--muted);text-align:center;padding:16px 0 28px}
+  .zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
+  .zoom img{max-width:96vw;max-height:92vh}
+  .finp{display:block;width:100%;margin-top:14px;padding:13px 14px;font:inherit;font-size:19px;border:1.5px solid var(--navy);border-radius:2px;color:var(--ink);background:#fff}
+  .ferr{margin-top:12px;color:var(--red-dark);font-weight:600}
+  .ferr a{color:var(--red-dark)}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:2px;padding:11px 18px;font-weight:600;z-index:30;max-width:92vw;text-align:center}
+  /* Fills up as they scroll, so they want to reach the end. On the left edge: phones draw their own scroll mark on the right. */
+  .sbar{position:fixed;left:0;top:0;bottom:0;width:11px;background:#dfe7f3;z-index:15;pointer-events:none} .sbar[hidden],.pill[hidden]{display:none}
+  .sbar i{display:block;position:relative;overflow:hidden;width:100%;height:0;background:var(--navy);transition:height .12s linear,background .6s} .sbar.full i{background:var(--g)}
+  /* One soft light runs down the filled part, then rests. Every 5 seconds. The stripes were too distracting (Armando, Dec 18). */
+  .sbar i:before{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(to bottom,transparent calc(100% - 150px),rgba(255,255,255,.55) calc(100% - 60px),transparent);transform:translateY(-100%);animation:pulse 5s cubic-bezier(.45,.05,.55,.95) infinite} @keyframes pulse{0%{transform:translateY(-100%)}62%,100%{transform:translateY(150px)}}
+  @media (max-width:720px){.hasbar .wrap{padding-left:25px}} /* room for the bar */
+  .pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;white-space:nowrap;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15.5px;opacity:0;pointer-events:none;transition:opacity .5s}
+  .pill.up{bottom:auto;top:calc(12px + env(safe-area-inset-top))} .pill.on{opacity:1;pointer-events:auto} .pill svg{flex:none} .more svg{animation:nudge 1.8s ease-in-out infinite} @keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}} @media (prefers-reduced-motion:reduce){.more svg{animation:none} .sbar i{transition:none} .sbar i:before{display:none}}
+  @media print{.sbar,.pill{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="https://job-page.jetac.workers.dev/logo-911.webp" width="800" height="537" alt="911 Cooling Services"><div class="acts"><a id="toptel" class="tel" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="num"></span></a><button id="lang" type="button">Español</button></div></div></header>
+<div id="ipbar"></div>
+<div id="app"></div>
+<div class="sbar" id="sbar" aria-hidden="true" hidden><i></i></div>
+<button class="pill up" id="upBtn" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 16l7-8 7 8"/></svg><span></span></button>
+<button class="pill more" id="more" type="button" tabindex="-1" aria-hidden="true" hidden><span></span><svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 8l7 8 7-8"/></svg></button>
+<script>
+var D = null;      /* filled in by the server. null on the 911coolingservices.com copy, which loads it by link code */
+var API = 'https://job-page.jetac.workers.dev';   /* empty on the server. full address on the 911coolingservices.com copy */
+var CFG = null;
+var L = {
+  en: { more:'More below', upMain:'Back to the main problem', upTop:'Back to the top', title:'Your AC service report', tech:'Technician', sum_f:'fixed', sum_g:'good', sum_y:'to watch', sum_r:'need attention',
+    sec_r:'Needs attention', sec_f:'Fixed on this visit', fixed:'Fixed', officeL:'Our office is reviewing this and will contact you.', houseL:'The house is not giving the AC power. A licensed electrician has to fix that first.', ofc:'Our office is reviewing the repair and will contact you.', fxOk:'We fixed what was wrong, and nothing else needs fixing right now.', sec_y:'Keep an eye on', sec_g:'Looking good',
+    nextT:'What happens next', next1:'We send American Home Shield the photos and details.', next2:'They decide what your plan covers.', next3:'If any part is not covered, we go over the price with you first. You decide.', next4:'We come back and finish.',
+    autho:'Needs American Home Shield authorization',
+    watch:'Working today. Nothing to do right now.',
+    ageY:'About {n} years old (made in {y})', ageG:'Made in {y}', improve:'We can help:', seeImp:'see Improvements', excl:'American Home Shield member exclusive', upFold:'Thinking about a new AC? See your members-only price',
+    trust1:'five-star ratings', trust2:'from American Home Shield customers since {y}', trust2o:'from home warranty customers since {y}', trust3:'Independent American Home Shield contractor', trustS:'From customer surveys on our jobs, Nov {y} to {t}.',
+    upT:'Save up to half on a new AC',
+    upA:'Most homeowners', upB:'With your plan', upInc:'Most members pay **{m}, installation included**.',
+    ups:['Access to **American Home Shield’s national buying power**', '**Installation included**, by 911 Cooling Services (licensed and insured)', '**10-year** manufacturer warranty', '**Financing** through American Home Shield’s portal', 'Installed **1 to 2 days** after payment', '**150+ systems** installed since 2023', 'We earn **the same** on any system you pick, so we have no reason to push a more expensive one'],
+    upNote:'Rough numbers. Your price depends on your home and the system you pick.', upBtn:'See if I qualify', qOf:'Question {n} of 3', qBack:'Back',
+    q_own:'Do you own this home?', own_yes:'Yes, I own it', own_mgr:'I manage it for the owner', own_rent:'No, I rent',
+    q_time:'When are you looking to install the new AC?', time_now:'As soon as possible', time_soon:'In the next 3 months', time_look:'Just looking for now',
+    q_pay:'Most members pay {m}, installation included. If everything is to your liking, how would you pay?', pay_cash:'Pay in full (credit card, debit card, etc.)', pay_fin:'Financing through American Home Shield', pay_unsure:'Not sure yet', pay_no:'I would not be able to find the money',
+    r_hot:'You qualify for a free member quote', r_hot2:'We will call you from {p} to go over your options.', r_repair:'A repair is probably your best option', r_repair2:'That is okay. If things change, call us at {c} and we will get you a free quote.', r_rent:'The homeowner has to ask for this one', r_rent2:'Have them call us at {c}. The quote is free.', qEdit:'Change my answers', qUndo:'I changed my mind',
+    impT:'Improvements for your home (Optional)', nc:'Not covered by American Home Shield', ncSub:'These are optional. Tap what you like and we will give you a quote. Nothing is charged here. If you say yes to a quote, you pay 911 Cooling directly.',
+    rec:'Recommended from today’s visit', pick:'I’m interested in a quote', picked:'✓ Quote requested (tap to undo)',
+    statusL:'Service request status (real-time)', other:'Your other visits', closed:'This report is from your visit on {a}. Your service request was closed out on {b}.', tips:'Keep your AC healthy', tipsSub:'(DIY Maintenance & Upkeep)', closeT:'Questions?', call:'Call',
+    qSee:'View your improvement quotes', seeUp:'New AC upgrade: see your members-only price (up to 50% off)',
+    coolY:'When we left, your AC was cooling.', coolYT:'When we left, your AC was cooling ({d}°F at the vent).', coolN:'When we left, your AC was not cooling yet.', ap1:'American Home Shield still has to review one repair and decide if your plan covers it.', apN:'American Home Shield still has to review {n} repairs and decide what your plan covers.', coolNA:'American Home Shield has to review the repair first. They decide what your plan covers. We will call you as soon as we hear back.', coolNQ:'Call us at {c} and we will tell you what is next.', coolOk:'Nothing needs fixing right now.', yV:'Yes, do it on my next visit', yC:'Yes, I want this', yP:'I want this. Call me with the price', yOk:'✓ You said yes', gV:'We will plan it with your next visit.', gC:'We will call you from {p} to set a day.', gP:'We will call you from {p} with the price.', yUndo:'I changed my mind', goodB:'Good on our {d} visit:', qT:'Your improvement quotes', qTop:'Optional, and separate from your warranty work', qSub:'Say yes or no, your warranty work stays the same. If you say yes, you pay 911 Cooling directly.', qDay:'Quoted on {d}', qNo:'Ask us for the price, or check your email.', qCall:'Questions? Call us at', qOff:'I’m no longer interested', qHave:'✓ You have a quote. See it',
+    got:'Got it. We will go over this with you.', undone:'Removed.', err:'That did not go through. Please try again.',
+    back:'Technician: back to jobs', noItems:'Your technician did not record any items on this visit.', lang:'Español',
+    wo:'Work order', findT:'Find your service request', findP:'Type your American Home Shield work order number. It is in the email or text American Home Shield sent you.', findPh:'Work order number', findBtn:'Find it', findNo:'We could not find that number. Check the number, or call us at', findWait:'Too many tries. Please wait an hour, or call us at', lost:'Lost this link? Go to {url} and type your work order number.',
+    nf:'We could not find that report.', nf2:'The link may be wrong, or the report is not ready yet. Call us at', loading:'Loading your report…', lic:'License' },
+  es: { more:'Hay más abajo', upMain:'Volver al problema principal', upTop:'Volver arriba', title:'El reporte de su aire', tech:'Técnico', sum_f:'arreglado', sum_g:'bien', sum_y:'para vigilar', sum_r:'por atender',
+    sec_r:'Hay que atender esto', sec_f:'Arreglado en esta visita', fixed:'Arreglado', officeL:'Nuestra oficina lo está revisando y se comunicará con usted.', houseL:'La casa no le está dando corriente al aire. Primero lo tiene que arreglar un electricista con licencia.', ofc:'Nuestra oficina está revisando la reparación y se comunicará con usted.', fxOk:'Arreglamos lo que estaba mal y no hace falta nada más por ahora.', sec_y:'Para vigilar', sec_g:'Todo bien aquí',
+    nextT:'Qué pasa ahora', next1:'Le mandamos las fotos y los detalles a American Home Shield.', next2:'Ellos deciden qué cubre su plan.', next3:'Si algo no está cubierto, primero le decimos cuánto cuesta y usted decide.', next4:'Volvemos y terminamos el trabajo.',
+    autho:'American Home Shield tiene que autorizarlo',
+    watch:'Hoy funciona. Por ahora no hay que hacer nada.',
+    ageY:'Tiene unos {n} años (fabricado en {y})', ageG:'Fabricado en {y}', improve:'Le podemos ayudar:', seeImp:'vea las mejoras', excl:'Exclusivo para miembros de American Home Shield', upFold:'¿Está pensando en un aire nuevo? Vea su precio de miembro',
+    trust1:'calificaciones de 5 estrellas', trust2:'de clientes de American Home Shield desde {y}', trust2o:'de clientes con garantía de casa desde {y}', trust3:'Contratista independiente de American Home Shield', trustS:'Según encuestas a nuestros clientes, de noviembre de {y} a diciembre de 2026.',
+    upT:'Ahorre hasta la mitad en un aire nuevo',
+    upA:'Lo que paga la mayoría', upB:'Con su plan', upInc:'La mayoría paga **de {m}, con la instalación incluida**.',
+    ups:['Aproveche el **poder de compra nacional de American Home Shield**', '**Instalación incluida**, por 911 Cooling Services (con licencia y seguro)', '**10 años** de garantía del fabricante', '**Financiamiento** por el portal de American Home Shield', 'Instalado **1 o 2 días** después del pago', '**Más de 150 equipos** instalados desde 2023', 'Ganamos **lo mismo** con cualquier equipo que escoja, así que no tenemos por qué venderle uno más caro'],
+    upNote:'Son precios aproximados. El suyo depende de su casa y del equipo que escoja.', upBtn:'Ver si califico', qOf:'Pregunta {n} de 3', qBack:'Atrás',
+    q_own:'¿Esta casa es suya?', own_yes:'Sí, es mía', own_mgr:'Se la administro al dueño', own_rent:'No, alquilo',
+    q_time:'¿Para cuándo está pensando instalar el aire nuevo?', time_now:'Lo antes posible', time_soon:'En los próximos 3 meses', time_look:'Por ahora solo estoy mirando',
+    q_pay:'La mayoría de los miembros paga de {m}, con la instalación incluida. Si todo le gusta, ¿cómo lo pagaría?', pay_cash:'De contado (tarjeta de crédito, débito, etc.)', pay_fin:'Con financiamiento por medio de American Home Shield', pay_unsure:'Todavía no sé', pay_no:'No podría conseguir el dinero',
+    r_hot:'Usted califica para una cotización gratis', r_hot2:'Le va a entrar una llamada nuestra del {p} para ver sus opciones.', r_repair:'Lo mejor para usted es seguir con la reparación', r_repair2:'No hay problema. Si algo cambia, llámenos al {c} y le damos una cotización gratis.', r_rent:'Esto lo tiene que pedir el dueño de la casa', r_rent2:'Dígale que nos llame al {c}. La cotización es gratis.', qEdit:'Cambiar mis respuestas', qUndo:'Ya no me interesa',
+    impT:'Mejoras para su casa (opcional)', nc:'American Home Shield no cubre esto', ncSub:'Es opcional. Toque lo que le interese y le damos una cotización. Aquí no se cobra nada. Si decide hacerlo, le paga directo a 911 Cooling.',
+    rec:'Recomendado según esta visita', pick:'Quiero una cotización', picked:'✓ Cotización pedida (toque para quitarla)',
+    statusL:'Cómo va su servicio (en tiempo real)', other:'Sus otras visitas', closed:'Este reporte es de su visita del {a}. El servicio se cerró el {b}.', tips:'Cuide su aire', tipsSub:'(lo que puede hacer usted)', closeT:'¿Tiene preguntas?', call:'Llámenos al',
+    qSee:'Ver sus cotizaciones de mejoras', seeUp:'Aire nuevo: vea su precio de miembro (hasta 50% menos)',
+    coolY:'Cuando nos fuimos, su aire estaba enfriando.', coolYT:'Cuando nos fuimos, su aire estaba enfriando ({d}°F en la rejilla).', coolN:'Cuando nos fuimos, su aire todavía no estaba enfriando.', ap1:'American Home Shield todavía tiene que revisar una reparación y decidir si su plan la cubre.', apN:'American Home Shield todavía tiene que revisar {n} reparaciones y decidir qué cubre su plan.', coolNA:'American Home Shield primero tiene que revisar la reparación. Ellos deciden qué cubre su plan. Le llamamos apenas sepamos algo.', coolNQ:'Llámenos al {c} y le decimos qué sigue.', coolOk:'Por ahora no hay que arreglar nada.', yV:'Sí, háganlo en mi próxima visita', yC:'Sí, lo quiero', yP:'Lo quiero. Llámenme con el precio', yOk:'✓ Usted dijo que sí', gV:'Lo planificamos con su próxima visita.', gC:'Le llamamos del {p} para escoger el día.', gP:'Le llamamos del {p} con el precio.', yUndo:'Cambié de opinión', goodB:'En la visita del {d} estaban bien:', qT:'Sus cotizaciones de mejoras', qTop:'Es opcional y aparte del trabajo de su garantía', qSub:'Diga que sí o que no, el trabajo de su garantía sigue igual. Si dice que sí, le paga directo a 911 Cooling.', qDay:'Cotizado el {d}', qNo:'Pregúntenos el precio o revise su correo.', qCall:'¿Tiene preguntas? Llámenos al', qOff:'Ya no me interesa', qHave:'✓ Ya tiene una cotización. Véala aquí',
+    got:'Listo. Lo hablamos con usted.', undone:'Listo, lo quitamos.', err:'No se pudo guardar. Inténtelo otra vez.',
+    back:'Técnico: volver a los trabajos', noItems:'Su técnico no marcó nada en esta visita.', lang:'English',
+    wo:'Orden', findT:'Busque su servicio', findP:'Escriba su número de orden de American Home Shield. Lo encuentra en el correo o en el mensaje de texto que ellos le mandaron.', findPh:'Número de orden', findBtn:'Buscar', findNo:'No encontramos ese número. Revíselo o llámenos al', findWait:'Ya lo intentó muchas veces. Espere una hora o llámenos al', lost:'¿Perdió este enlace? Entre a {url} y escriba su número de orden.',
+    nf:'No encontramos ese reporte.', nf2:'Puede que el enlace esté mal o que el reporte todavía no esté listo. Llámenos al', loading:'Cargando su reporte…', lic:'Licencia' }
+};
+var lang = 'en';
+try { lang = localStorage.getItem('jpCustLang') || ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'); } catch (e) {}
+var inPerson = /[?&]ip=1/.test(location.search);
+var picks = {}, upOpen = false;
+var app = document.getElementById('app'), langBtn = document.getElementById('lang');
+// Jobs from another warranty company (2-10): never show American Home Shield's name.
+function wc(s) {
+  if (!D || !D.other || typeof s !== 'string') return s;
+  return s.replace('Needs American Home Shield authorization', 'Needs authorization from your warranty company').replace(/^American Home Shield review$/, 'Warranty company review').replace('American Home Shield member exclusive', 'Home warranty member exclusive')
+    .replace(/(^|[.!?]\s+)American Home Shield/g, function (m, a) { return a + (lang === 'es' ? 'Su compañía de garantía' : 'Your warranty company'); })
+    .replace(/American Home Shield/g, lang === 'es' ? 'su compañía de garantía' : 'your warranty company');
+}
+function t(k) { return wc(L[lang][k] || L.en[k] || k); }
+// **bold** inside a line of text
+function rich(s) { return String(s).split('**').map(function (x, i) { return i % 2 ? h('b', { text: x }) : x; }); }
+function tx(o) { return o ? (o['name_' + lang] || o[lang] || o.name_en || o.en || '') : ''; }
+function h(tag, attrs, kids) {
+  var el = document.createElement(tag); attrs = attrs || {};
+  for (var k in attrs) { var v = attrs[k]; if (v == null || v === false) continue;
+    if (k === 'class') el.className = v; else if (k === 'text') el.textContent = v; else if (k.indexOf('on') === 0) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v); }
+  (kids || []).forEach(function (c) { if (c == null || c === false || c === '') return; el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return el;
+}
+function sec(cls, kids) { return h('section', { class: 'sec ' + (cls || '') }, [h('div', { class: 'wrap' }, kids)]); }
+function toast(msg) { var x = h('div', { class: 'toast', text: msg }); document.body.appendChild(x); setTimeout(function () { x.remove(); }, 2400); }
+function zoom(src) { var z = h('div', { class: 'zoom', onclick: function () { z.remove(); } }, [h('img', { src: src, alt: '' })]); document.body.appendChild(z); }
+function setPick(offer, on, btn) {
+  btn.disabled = true;
+  fetch(API + '/api/interest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: D.code, offer: offer, on: on, src: inPerson ? 'ipad' : 'link' }) })
+    .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+    .then(function (j) { picks = {}; (j.interests || []).forEach(function (o) { picks[o] = true; }); D.quotes = quotes(); var y = window.scrollY; render(); window.scrollTo(0, y); toast(on ? t('got') : t('undone')); })
+    .catch(function () { btn.disabled = false; toast(t('err')); });
+}
+function pickBtn(id, cls, offText, onText) {
+  var on = !!picks[id];
+  var b = h('button', { type: 'button', class: cls + (on ? ' on' : ''), text: on ? onText : offText });
+  b.addEventListener('click', function () { setPick(id, !on, b); });
+  return b;
+}
+// "See if I qualify": three quick questions. They tell Javier who is ready to buy, and they are things we really need to know for a quote.
+var qz = { open: false, a: {}, busy: false }, QZ = [['own', ['yes', 'mgr', 'rent']], ['time', ['now', 'soon', 'look']], ['pay', ['cash', 'fin', 'unsure', 'no']]];
+function qualify() {
+  var box = h('div', {});
+  function send(on) {
+    qz.busy = true; paint();
+    fetch(API + '/api/interest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: D.code, offer: 'upgrade', on: on, src: inPerson ? 'ipad' : 'link', q: on ? qz.a : undefined }) })
+      .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+      .then(function (j) { picks = {}; (j.interests || []).forEach(function (o) { picks[o] = true; }); D.lead = j.lead || ''; qz = { open: false, a: {}, busy: false }; paint(); if (!on) toast(t('undone')); })
+      .catch(function () { qz.busy = false; var last = QZ[QZ.length - 1][0]; delete qz.a[last]; if (!on) qz.a = {}; paint(); toast(t('err')); });
+  }
+  function lnk(k, fn) { return h('button', { type: 'button', class: 'lnk', text: t(k), onclick: fn }); }
+  function paint() {
+    box.innerHTML = '';
+    if (D.lead && !qz.open) {
+      var k = D.lead === 'rent' ? 'r_rent' : D.lead === 'repair' ? 'r_repair' : 'r_hot';
+      box.appendChild(h('div', { class: 'qz' + (k === 'r_hot' ? ' ok' : '') }, [ h('h3', { text: (k === 'r_hot' ? '✓ ' : '') + t(k) }), h('p', { text: t(k + '2').replace('{p}', CFG.upgrade.callFrom).replace('{c}', CFG.phone) }),
+        lnk('qEdit', function () { qz = { open: true, a: {}, busy: false }; paint(); }), D.lead === 'rent' || D.lead === 'repair' ? null : lnk('qUndo', function () { send(false); }) ]));
+      return;
+    }
+    if (!qz.open) { box.appendChild(h('button', { type: 'button', class: 'btn', text: t('upBtn'), onclick: function () { qz.open = true; paint(); } })); return; }
+    var n = 0; while (n < QZ.length && qz.a[QZ[n][0]]) n++;
+    if (n === QZ.length) n--; // the last answer is on its way
+    var key = QZ[n][0];
+    box.appendChild(h('div', { class: 'qz' }, [ h('div', { class: 'n', text: t('qOf').replace('{n}', n + 1) }), h('h3', { text: t('q_' + key).replace('{m}', tx(CFG.upgrade.usual)) }) ].concat(QZ[n][1].map(function (v) {
+      return h('button', { type: 'button', class: 'pick' + (qz.a[key] === v ? ' on' : ''), disabled: qz.busy, text: t(key + '_' + v), onclick: function () {
+        qz.a[key] = v;
+        if (key === 'own' && v === 'rent') { qz.a.time = 'look'; qz.a.pay = 'no'; } // a renter cannot order one, so no need to ask the rest
+        if (qz.a.own && qz.a.time && qz.a.pay) send(true); else paint(); } });
+    })).concat([ n && !qz.busy ? lnk('qBack', function () { delete qz.a[QZ[n - 1][0]]; paint(); }) : null ])));
+  }
+  paint();
+  return box;
+}
+// What the tech already gave them a price for. Not shown at all when there is nothing quoted.
+function quotes() { return (D.quotes || []).filter(function (q) { return picks[q.offer]; }); }
+// "Yes, I want this". What it means depends on where they are: we are coming back, the job is done, or there is no price yet. The server has the last word.
+function yesBox(q) {
+  var p = CFG.upgrade.callFrom;
+  function send(on, btn) {
+    btn.disabled = true;
+    fetch(API + '/api/quote-yes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: D.code, offer: q.offer, on: on }) })
+      .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+      .then(function (j) { D.quotes.forEach(function (x) { if (x.offer === q.offer) x.yes = j.yes; }); var y = window.scrollY; render(); window.scrollTo(0, y); toast(on ? t('yOk') : t('undone')); })
+      .catch(function () { btn.disabled = false; toast(t('err')); });
+  }
+  if (q.yes) {
+    var k = q.yes === 'visit' && !D.back ? 'call' : q.yes, un = h('button', { type: 'button', class: 'lnk', text: t('yUndo') });
+    un.addEventListener('click', function () { send(false, un); });
+    return [ h('div', { class: 'said' }, [ h('b', { text: t('yOk') }), t({ visit: 'gV', call: 'gC', price: 'gP' }[k]).replace('{p}', p) ]), un ];
+  }
+  var b = h('button', { type: 'button', class: 'yes', text: t(!q.price ? 'yP' : D.back ? 'yV' : 'yC') });
+  b.addEventListener('click', function () { send(true, b); });
+  return [b];
+}
+function quoteRow(q) {
+  var off = h('button', { type: 'button', class: 'lnk', text: t('qOff') });
+  off.addEventListener('click', function () { setPick(q.offer, false, off); });
+  return h('div', { class: 'offer quote' }, [ h('div', { class: 'ic', text: q.icon || '•' }), h('div', { class: 'tx' }, [
+    h('h3', { text: (q[lang] || q.en) + (q.detail ? ' (' + q.detail + ')' : '') }),
+    q.price ? h('div', { class: 'amt', text: q.price }) : h('p', { text: t('qNo') }),
+    h('p', { class: 'small', text: t('qDay').replace('{d}', dayText(q.day)) }) ].concat(yesBox(q), q.yes ? [] : [off])) ]);
+}
+function offerRow(id, recommended) {
+  var o = CFG.offers[id]; if (!o) return null;
+  return h('div', { class: 'offer' }, [ h('div', { class: 'ic', text: o.icon || '•' }), h('div', { class: 'tx' }, [
+    recommended ? h('span', { class: 'rec', text: t('rec') }) : null,
+    h('h3', { text: tx(o) }), h('p', { text: lang === 'es' ? o.blurb_es : o.blurb_en }),
+    o.price ? h('div', { class: 'price', text: o.price }) : null,
+    quotes().some(function (q) { return q.offer === id; }) ? h('a', { class: 'pick on', href: '#quotes', text: t('qHave'), onclick: jump('quotes') }) : pickBtn(id, 'pick', t('pick'), t('picked')) ]) ]);
+}
+function dateText(iso) { try { return new Date(iso).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }); } catch (e) { return ''; } }
+function shortDay(d) { try { return new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: lang === 'es' ? 'long' : 'short', day: 'numeric', timeZone: 'UTC' }); } catch (e) { return d; } }
+function dayText(d) { return dateText(d + 'T17:00:00Z'); }
+function visitUrl(d) { return API ? '?c=' + D.code + '&v=' + d : '/j/' + D.code + '?v=' + d; }
+function jump(id) { return function (e) { e.preventDefault(); var el = document.getElementById(id); if (el) el.scrollIntoView(); }; }
+function wrongs(it, a) { return ((a && it[a.s] && it[a.s].opts) || []).filter(function (o) { return (a.p || []).indexOf(o.id) >= 0; }); }
+// Same rules as kindOf() in index.js and tech.html.
+function kindOf(it, a) { if (!a || a.s !== 'r') return ''; if (a.fx && it.r.opts) return 'fixed'; var k = wrongs(it, a).map(function (o) { return o.then.kind; }); k = k.indexOf('autho') >= 0 ? 'autho' : k.indexOf('office') >= 0 ? 'office' : k[0] || (it.r.then || {}).kind || ''; return D && D.always && k === 'office' ? 'autho' : k; }
+function ageWords(a) { return a && a.yr ? t(a.s === 'g' ? 'ageG' : 'ageY').replace('{n}', Number(D.day.slice(0, 4)) - a.yr).replace('{y}', a.yr) : ''; } // read from the label on the unit
+function itemRow(x, s, color) {
+  // What the tech tapped, or their own words. Never a ready-made description that could be wrong (Armando, Dec 18).
+  var hit = wrongs(x.it, x.a), wrong = hit.map(tx).join(', '), own = s === 'r' && x.it.r.opts, kind = own ? kindOf(x.it, x.a) : '';
+  var ths = kind ? [{ kind: kind }] : hit.length ? hit.map(function (o) { return o.then; }) : [x.it[s].then], kids = [ h('h3', { text: tx(x.it) }), h('div', { class: 'state', text: ageWords(x.a) || wrong || (own && x.a.note) || tx(x.it[s]) }),
+    x.a.note && !(own && !wrong) ? h('div', { class: 'note', text: x.a.note }) : null ];
+  var ph = D.photos[x.it.id] || [];
+  if (ph.length) kids.push(h('div', { class: 'photos' }, ph.map(function (id) { var src = API + '/j/' + D.code + '/p/' + id; return h('img', { src: src, alt: tx(x.it), loading: 'lazy', onclick: function () { zoom(src); } }); })));
+  ths.forEach(function (th) {
+    if (!th) return;
+    if (th.kind === 'fixed') kids.push(h('div', { class: 'out done', text: '✓ ' + t('fixed') }));
+    else if (th.kind === 'autho' && !D.closed) kids.push(h('div', { class: 'out autho' }, [h('span', { text: '❗' }), h('span', { text: t('autho') })]));
+    else if ((th.kind === 'office' || th.kind === 'house') && !D.closed) kids.push(h('div', { class: 'out' , text: t(th.kind === 'office' ? 'officeL' : 'houseL') }));
+    else if (th.kind === 'watch') kids.push(h('div', { class: 'out soft', text: t('watch') }));
+    else if (th.kind === 'tip') kids.push(h('div', { class: 'out soft', text: tx(th) }));
+    else if (th.kind === 'improve') kids.push(h('div', { class: 'out soft' }, [t('improve') + ' ' + tx(CFG.offers[th.offer]) + ' (', h('a', { href: '#improvements', text: t('seeImp'), onclick: jump('improvements') }), ').']));
+    else if (th.kind === 'upgrade') kids.push(h('div', { class: 'out' }, [h('span', { class: 'opt', text: t('excl') }), h('br'), h('a', { href: '#upgrade', text: t('seeUp'), onclick: jump('upgrade') })]));
+  });
+  return h('div', { class: 'rowi ' + (color || s) }, kids);
+}
+function render() {
+  langBtn.textContent = t('lang'); document.documentElement.lang = lang; document.title = t('title') + ' | 911 Cooling Services';
+  app.innerHTML = '';
+  var groups = { r: [], y: [], g: [], f: [] }, left = { autho: 0, office: 0, house: 0 }, recommended = [], showUpgrade = false, old = null, autho = { r: false, y: false };
+  // A return visit only checks what needed attention before. System age carries over. What was good stays on the page with the day it was checked.
+  var bf = (D.before && D.before.items) || {}, goodB = {}, redLeft = false;
+  CFG.items.forEach(function (it) {
+    var a = D.answers[it.id], was = bf[it.id];
+    if (!a && was && it.yn) a = { s: was.s, note: '', yr: was.yr };
+    else if (!a && was) { if (was.s === 'g') (goodB[was.day] = goodB[was.day] || []).push(tx(it)); if (was.s === 'r') redLeft = true; return; }
+    if (!a || !groups[a.s]) return;
+    if (it[a.s].then && it[a.s].then.kind === 'upgrade') { showUpgrade = true; old = { it: it, a: a }; return; } // system age is an option, not a problem: its own card, not in the red or yellow list
+    if (kindOf(it, a) === 'fixed') { groups.f.push({ it: it, a: a }); return; }
+    if (a.s === 'g' && was && was.s === 'r' && it.r.opts && kindOf(it, was) !== 'house') { groups.f.push({ it: it, a: { s: 'r', p: was.p, note: was.note, fx: true } }); return; } // broken last time, good now: we fixed it
+    groups[a.s].push({ it: it, a: a }); if (a.s === 'r' && left[kindOf(it, a)] !== undefined) left[kindOf(it, a)]++;
+    var w = wrongs(it, a), all = a.s === 'y' && w.length ? w.map(function (o) { return o.then; }) : [it[a.s].then];
+    all.forEach(function (th) { if (th && th.kind === 'improve' && CFG.offers[th.offer] && recommended.indexOf(th.offer) < 0) recommended.push(th.offer); });
+    if (kindOf(it, a) === 'autho') autho.r = true;
+  });
+  var total = groups.f.length + groups.g.length + groups.y.length + groups.r.length + (old ? 1 : 0);
+  var top = [ h('h1', { text: t('title') }),
+    h('p', { class: 'meta', text: [D.first, D.street, dayText(D.day), D.tech && (t('tech') + ': ' + D.tech), D.ahs && (t('wo') + ' ' + D.ahs)].filter(Boolean).join(' · ') }) ];
+  // One plain sentence first: is it cooling, and what is left? Says "when we left", so it stays true however late they open it.
+  var nAp = D.closed ? 0 : left.autho, nOf = D.closed ? 0 : left.office, nHs = D.closed ? 0 : left.house, say = [];
+  if (D.cooling === 'yes') say.push('❄️ ' + (D.supply_temp ? t('coolYT').replace('{d}', D.supply_temp) : t('coolY')));
+  if (D.cooling === 'no') say.push(t('coolN'));
+  if (D.cooling === 'no' && !D.closed) say.push(nAp ? t('coolNA') : nOf ? t('ofc') : nHs ? t('houseL') : t('coolNQ').replace('{c}', CFG.phone));
+  else if (nAp) say.push(nAp === 1 ? t('ap1') : t('apN').replace('{n}', nAp));
+  else if (nOf) say.push(t('ofc'));
+  else if (nHs) say.push(t('houseL'));
+  else if (D.cooling === 'yes' && !groups.r.length && !redLeft) say.push(t(groups.f.length ? 'fxOk' : 'coolOk'));
+  if (say.length) top.push(h('p', { class: 'lede', text: say.join(' ') }));
+  if (total) top.push(h('div', { class: 'score' }, [
+    groups.f.length ? h('div', { class: 'g' }, [h('b', { text: String(groups.f.length) }), h('span', { text: t('sum_f') })]) : null,
+    h('div', { class: 'g' }, [h('b', { text: String(groups.g.length) }), h('span', { text: t('sum_g') })]),
+    h('div', { class: 'y' }, [h('b', { text: String(groups.y.length) }), h('span', { text: t('sum_y') })]),
+    h('div', { class: 'r' }, [h('b', { text: String(groups.r.length) }), h('span', { text: t('sum_r') })]) ]));
+  else top.push(h('p', { class: 'meta', text: t('noItems') }));
+  if (D.closed) top.push(h('p', { class: 'out soft', text: t('closed').replace('{a}', dayText(D.day)).replace('{b}', dayText(D.closed)) }));
+  // Needs approval: the status button goes right under "What happens next" (Armando, Dec 16). Otherwise it goes after the good news. Always at the bottom too.
+  var serious = (autho.r || autho.y || left.office) && !D.closed, stat = function () { return D.status ? h('a', { class: 'btn navy', href: API ? '/status/?c=' + D.code : '/s/' + D.code + (inPerson ? '?ip=1' : ''), text: t('statusL') }) : null; };
+  app.appendChild(sec('topsec', top));
+  function nextBox() { return h('div', { class: 'next' }, [h('h3', { text: t('nextT') }), h('ol', {}, [h('li', { text: t('next1') }), h('li', { text: t('next2') }), h('li', { text: t('next3') }), h('li', { text: t('next4') })])]); }
+  function ageCard() { return itemRow(old, old.a.s, 'n'); }
+  function seeQuotes() { return quotes().length ? h('a', { class: 'btn qsee', href: '#quotes', text: t('qSee') + ' (' + quotes().length + ')', onclick: jump('quotes') }) : null; }
+  if (groups.r.length) {
+    var kr = [h('h2', { text: '🛠️ ' + t('sec_r') })];
+    groups.r.forEach(function (x) { kr.push(itemRow(x, 'r')); });
+    if (autho.r && !D.closed) kr.push(nextBox(), stat()); else if (left.office && !D.closed) kr.push(stat()); // right under the repairs it is about
+    if (old) kr.push(ageCard());
+    var main = sec('', kr); main.id = 'main'; app.appendChild(main);
+  } else if (old) app.appendChild(sec('', [ageCard()]));
+  if (groups.f.length) app.appendChild(sec('', [h('h2', { text: '🔧 ' + t('sec_f') })].concat(groups.f.map(function (x) { return itemRow(x, 'r', 'f'); }))));
+  if (groups.y.length) {
+    var ky = [h('h2', { text: '👀 ' + t('sec_y') })];
+    groups.y.forEach(function (x) { ky.push(itemRow(x, 'y')); });
+    if (autho.y && !autho.r && !D.closed) ky.push(nextBox(), stat());
+    app.appendChild(sec('', ky));
+  }
+  var beforeL = Object.keys(goodB).sort().reverse().map(function (d) { return h('p', { class: 'before' }, [ h('b', { text: t('goodB').replace('{d}', shortDay(d)) }), ' ' + goodB[d].join(', ') ]); });
+  if (groups.g.length || beforeL.length) {
+    app.appendChild(sec('', [ h('h2', { text: '✅ ' + t('sec_g') }),
+      h('div', { class: 'list' }, groups.g.map(function (x) { return h('div', {}, [h('b', { text: tx(x.it) }), h('span', { text: ageWords(x.a) || tx(x.it.g) })]); })) ].concat(beforeL, [ serious ? null : stat(), seeQuotes() ])));
+  } else if ((!serious && stat()) || seeQuotes()) app.appendChild(sec('', [serious ? null : stat(), seeQuotes()]));
+  if (CFG.trust) app.appendChild(sec('trust', [ h('div', { class: 'stars', text: '★★★★★', 'aria-hidden': 'true' }), h('b', { text: CFG.trust.count + ' ' + t('trust1') }), h('span', { text: t(D.other ? 'trust2o' : 'trust2').replace('{y}', CFG.trust.since) }),
+    D.other ? null : h('span', { class: 'ind', text: t('trust3') }), h('p', { class: 'small', text: t('trustS').replace('{y}', CFG.trust.since).replace('{t}', CFG.trust.through) }) ]));
+  function upCard() { return [ h('span', { class: 'opt', text: t('excl') }), h('div', { class: 'uphead' }, [ h('h2', { text: t('upT') }), h('div', { class: 'units', 'aria-hidden': 'true' }, ['a', 'b', 'c'].map(function (u) { return h('img', { src: API + '/units/unit-' + u + '.webp', alt: '', width: '300', height: '300', loading: 'lazy' }); })) ]),
+      h('div', { class: 'bars' }, [
+        h('div', { class: 'lab' }, [h('span', { text: t('upA') }), h('b', { class: 'bad', text: tx(CFG.upgrade.typical) })]), h('div', { class: 'bar' }),
+        h('div', { class: 'lab' }, [h('span', { text: t('upB') }), h('b', { class: 'good', text: tx(CFG.upgrade.from) })]), h('div', { class: 'bar you' }) ]),
+      h('p', { class: 'inst' }, rich(t('upInc').replace('{m}', tx(CFG.upgrade.usual)))),
+      h('ul', { class: 'checks' }, (L[lang].ups || L.en.ups).map(function (x) { return h('li', {}, rich(wc(x))); })),
+      qualify(),
+      h('p', { class: 'small', text: t('upNote') }) ]; }
+  var canUp = !!CFG.upgrade; // open to members of American Home Shield and its sister companies, so 2-10 customers see it too
+  if (showUpgrade && canUp) { var up = sec('upsec upc', upCard()); up.id = 'upgrade'; app.appendChild(up); }
+  var rest = CFG.extras.filter(function (id) { return recommended.indexOf(id) < 0; });
+  var ki = [ h('h2', { text: '✨ ' + t('impT') }), h('div', { class: 'notice' }, [h('b', { text: t('nc') }), h('span', { text: t('ncSub') })]) ];
+  recommended.forEach(function (id) { ki.push(offerRow(id, true)); });
+  rest.forEach(function (id) { ki.push(offerRow(id, false)); });
+  if (quotes().length) { var qs = sec('', [ h('h2', { text: '💬 ' + t('qT') }), h('div', { class: 'qbox' }, [ h('b', { text: t('qTop') }), t('qSub') ]) ].concat(quotes().map(quoteRow), [ h('p', { class: 'out soft' }, [ t('qCall') + ' ', h('a', { href: 'tel:' + CFG.phoneTel, text: CFG.phone }), '.' ]) ])); qs.id = 'quotes'; app.appendChild(qs); }
+  var imp = sec('tint', ki); imp.id = 'improvements'; app.appendChild(imp);
+  // Newer system, but some people just want a new AC: the same card, folded up.
+  if (!showUpgrade && canUp) { var fold = h('details', { class: 'fold', open: upOpen || D.lead || qz.open ? 'open' : null }, [h('summary', { text: t('upFold') })].concat(upCard())); fold.addEventListener('toggle', function () { upOpen = fold.open; }); app.appendChild(sec('foldsec upc', [fold])); }
+  app.appendChild(sec('', [ h('h2', {}, [t('tips') + ' ', h('span', { class: 'h2sub', text: t('tipsSub') })]), h('ul', { class: 'checks' }, CFG.tips.map(function (x) { return h('li', {}, rich(tx(x))); })) ]));
+  var others = (D.visits || []).filter(function (d) { return d !== D.day; });
+  if (others.length) app.appendChild(sec('', [ h('h2', { text: t('other') }), h('div', { class: 'list' }, others.map(function (d) { return h('div', {}, [h('a', { href: visitUrl(d), text: dayText(d) })]); })) ]));
+  app.appendChild(sec('last', [ stat(), h('h2', { text: t('closeT'), style: D.status ? 'margin-top:22px' : null }), h('a', { class: 'btn', href: 'tel:' + CFG.phoneTel, text: t('call') + ' ' + CFG.phone }), CFG.findUrl ? h('p', { class: 'meta', text: t('lost').replace('{url}', CFG.findUrl) }) : null ]));
+  app.appendChild(h('div', { class: 'foot wrap', text: '911 Cooling Services · ' + t('lic') + ' ' + CFG.license }));
+  var bar = document.getElementById('ipbar'); bar.innerHTML = '';
+  if (inPerson && !API) bar.appendChild(h('div', { class: 'ipbar' }, [h('a', { href: '/t', text: '‹ ' + t('back') })]));
+}
+// Lost link: the customer types their American Home Shield work order number.
+var FIND = false, FINDMSG = '';
+function findBox(msgKey) {
+  FIND = true; if (msgKey !== undefined) FINDMSG = msgKey;
+  app.innerHTML = ''; langBtn.textContent = t('lang');
+  var inp = h('input', { class: 'finp', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: '14', placeholder: t('findPh'), 'aria-label': t('findPh') });
+  var err = h('p', { class: 'ferr' });
+  var btn = h('button', { class: 'btn', type: 'button', text: t('findBtn') });
+  function say(key) { err.textContent = ''; err.appendChild(document.createTextNode(t(key) + ' ')); err.appendChild(h('a', { href: 'tel:+13054499924', text: '(305) 449-9924' })); err.appendChild(document.createTextNode('.')); }
+  function go() {
+    var wo = inp.value.replace(/\D/g, '');
+    if (wo.length < 6) { inp.focus(); return; }
+    btn.disabled = true; err.textContent = '';
+    fetch(API + '/api/lookup?wo=' + wo).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); }).then(function (x) {
+      if (x.j && x.j.code) { var st = x.j.page === 'status'; location.href = API ? (st ? '/status/' : '/job/') + '?c=' + x.j.code : (st ? '/s/' : '/j/') + x.j.code; return; }
+      btn.disabled = false; if (x.s >= 500) { err.textContent = t('err'); return; } say(x.s === 429 ? 'findWait' : 'findNo');
+    }).catch(function () { btn.disabled = false; err.textContent = t('err'); });
+  }
+  btn.addEventListener('click', go);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  app.appendChild(sec('last', [ FINDMSG ? h('p', { class: 'ferr', text: t(FINDMSG) }) : null, h('h2', { text: t('findT') }), h('p', { class: 'meta', text: t('findP') }), inp, btn, err ]));
+}
+function notFound() { findBox('nf'); }
+function begin(d) { D = d; CFG = d.cfg; var tt = document.getElementById('toptel'); if (tt && CFG.phone) { tt.href = 'tel:' + CFG.phoneTel; tt.querySelector('.num').textContent = CFG.phone; tt.setAttribute('aria-label', 'Call ' + CFG.phone); tt.hidden = false; } picks = {}; (d.interests || []).forEach(function (o) { picks[o] = true; }); render(); }
+// The bar on the left fills as they scroll and turns green at the end. The "More below" arrow shows when they stop for a bit, and goes away once they scroll or reach the end.
+var sbar = document.getElementById('sbar'), more = document.getElementById('more'), far = 0, rest;
+function paintBar() {
+  var el = document.documentElement, room = el.scrollHeight - window.innerHeight, on = !!D && room > window.innerHeight * 0.6, at = on ? Math.min(1, Math.max(0, window.scrollY / room)) : 0;
+  if (room - window.scrollY < 24) at = on ? 1 : 0;
+  sbar.hidden = more.hidden = !on; document.documentElement.classList.toggle('hasbar', on); sbar.firstChild.style.height = at * 100 + '%'; sbar.classList.toggle('full', at === 1); far = Math.max(far, at); return at;
+}
+// "Back to the main problem" sits at the top once they are past the red items. Out of the way while they read down, there when they stop or scroll back up.
+var upBtn = document.getElementById('upBtn'), lastY = 0, upT;
+function paintUp(show) { var m = document.getElementById('main'), past = !!D && !sbar.hidden && (m ? m.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight); upBtn.hidden = !D; upBtn.lastChild.textContent = t(m ? 'upMain' : 'upTop'); upBtn.classList.toggle('on', past && show); upBtn.tabIndex = past ? 0 : -1; }
+window.addEventListener('scroll', function () { var y = window.scrollY, up = y < lastY; if (Math.abs(y - lastY) > 3) paintUp(up); lastY = y; clearTimeout(upT); upT = setTimeout(function () { if (!document.querySelector('.zoom')) paintUp(true); }, 700); }, { passive: true });
+upBtn.addEventListener('click', function () { var m = document.getElementById('main'); window.scrollTo({ top: m ? m.getBoundingClientRect().top + window.scrollY : 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
+function nudge() { // not after they have already seen the end, and not while they are answering questions
+  more.classList.remove('on'); clearTimeout(rest); var at = paintBar(); if (far > 0.9 || more.hidden) return;
+  rest = setTimeout(function () { if (qz.open || document.querySelector('.zoom')) return; more.firstChild.textContent = t('more'); more.classList.add('on'); }, at < 0.02 ? 1500 : 5000);
+}
+window.addEventListener('scroll', nudge, { passive: true }); window.addEventListener('resize', nudge); document.addEventListener('toggle', function () { paintBar(); }, true);
+document.addEventListener('click', function (e) { if (!more.contains(e.target)) nudge(); });
+more.addEventListener('click', function () { window.scrollBy({ top: window.innerHeight * 0.75, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
+if (window.ResizeObserver) new ResizeObserver(function () { paintBar(); }).observe(document.getElementById('app'));
+setTimeout(nudge, 0);
+langBtn.addEventListener('click', function () { lang = lang === 'en' ? 'es' : 'en'; try { localStorage.setItem('jpCustLang', lang); } catch (e) {} if (D) render(); else if (FIND) findBox(); else langBtn.textContent = t('lang'); });
+if (D) begin(D);
+else {
+  var m = location.search.match(/[?&]c=([a-z0-9]{12})(?:&|$)/);
+  if (!m) findBox('');
+  else {
+    app.appendChild(sec('last', [h('p', { class: 'meta', text: t('loading') })]));
+    var vm = location.search.match(/[?&]v=(\d{4}-\d{2}-\d{2})(?:&|$)/);
+    fetch(API + '/api/report?code=' + m[1] + (vm ? '&v=' + vm[1] : '')).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(begin).catch(notFound);
+  }
+}
+</script>
+</body>
+</html>
