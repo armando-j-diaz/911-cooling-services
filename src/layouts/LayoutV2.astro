@@ -59,7 +59,8 @@ const makeWebhookUrl = import.meta.env.PUBLIC_MAKE_WEBHOOK_URL ?? '';
     <script define:vars={{ makeWebhookUrl, phoneTel: site.phoneTel }}>
       window.__911COOLING__ = { makeWebhookUrl, phoneTel };
     </script>
-  </body>
+  <script is:inline src="https://job-page.jetac.workers.dev/track.js" defer></script>
+</body>
 </html>
 
 <style is:global>
