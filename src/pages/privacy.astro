@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/LayoutV2.astro';
+import Header from '../components/v2/Header.astro';
+import Footer from '../components/v2/Footer.astro';
+import { basePath } from '../lib/paths';
+// Customer pages link here: /privacy/ and /privacy/#es. Keep it true: if we start saving something new, or use a new company, change it here first.
+const sms = basePath('sms-privacy-policy.html');
+---
+<Layout title="Privacy | 911 Cooling Services" description="What 911 Cooling Services saves about you, why, and how to turn visit counting off.">
+  <Header />
+  <main class="section pv" id="pv">
+    <div class="wrap">
+      <div class="pv-lang"><button type="button" data-l="en">English</button><button type="button" data-l="es">Español</button></div>
+
+      <div data-t="en" lang="en">
+        <h1>Privacy</h1>
+        <p class="d">Last updated December 19, 2026</p>
+        <p><b>The short version:</b> we use your information to take care of your AC. We do not sell it. We keep track of how people use our pages, and you can turn that off below.</p>
+
+        <h2>What we have about you</h2>
+        <ul>
+          <li><b>From your home warranty company:</b> your name, phone number, address, and what is wrong with your AC.</li>
+          <li><b>From you:</b> your answers on our form, the days that work for you, and anything you ask us for a quote on.</li>
+          <li><b>From your visit:</b> what our tech checked, and photos of the equipment.</li>
+        </ul>
+
+        <h2>What we save when you use our pages</h2>
+        <p>We save which pages you opened, how you got there (for example, from our text), how long you looked, how far you scrolled, which buttons you tapped, how much of a video you played, and if you started and sent our form. We also save the type of phone or computer, and sometimes the city.</p>
+        <p>If you open the link we texted you, we save the visit with your service request. Your browser keeps a random number so we know it is the same phone next time.</p>
+        <p>These visit records never include what you type or your IP address. We use them to make our pages better and to know if a message reached you. We delete them after about 6 months.</p>
+        <div class="pv-box">
+          <p data-say aria-live="polite"></p>
+          <button type="button" class="btn btn-red" data-off></button>
+        </div>
+
+        <h2>Who else sees your information</h2>
+        <ul>
+          <li><b>Your home warranty company,</b> so they can review and approve your repair.</li>
+          <li><b>Companies that help us do the work,</b> like the ones we use for our form (Jotform), scheduling, texts, email, quotes and payments. One of our tools uses AI to read the label in photos of the AC equipment.</li>
+          <li><b>Anyone the law requires.</b></li>
+        </ul>
+        <p>We do not sell your information. We do not use ad trackers on these pages. We never share your mobile number with anyone for their marketing.</p>
+
+        <h2>Texts</h2>
+        <p>Reply STOP to any text to stop them. The details are in our <a href={sms}>text message policy</a>.</p>
+
+        <h2>How long we keep it</h2>
+        <p>We keep your service records for as long as we need them for your repair, your warranty, and our own records. Visit records are deleted after about 6 months.</p>
+
+        <h2>Questions</h2>
+        <p>Want to see what we have, fix it, or ask us to delete it? Call us at <a href="tel:+13054499924">(305) 449-9924</a>. If this page changes, we will change the date at the top.</p>
+      </div>
+
+      <div data-t="es" lang="es">
+        <h1>Privacidad</h1>
+        <p class="d">Última actualización: 19 de diciembre de 2026</p>
+        <p><b>En pocas palabras:</b> usamos su información para atender su aire. No la vendemos. Guardamos cómo usa la gente nuestras páginas, y usted puede apagar eso más abajo.</p>
+
+        <h2>Qué tenemos de usted</h2>
+        <ul>
+          <li><b>De su compañía de garantía:</b> su nombre, teléfono, dirección y qué le pasa al aire.</li>
+          <li><b>De usted:</b> lo que contesta en el formulario, los días que le quedan bien y las cotizaciones que nos pide.</li>
+          <li><b>De la visita:</b> lo que revisó el técnico y las fotos del equipo.</li>
+        </ul>
+
+        <h2>Qué guardamos cuando usa nuestras páginas</h2>
+        <p>Guardamos qué páginas abrió, cómo llegó (por ejemplo, desde nuestro mensaje), cuánto tiempo estuvo, hasta dónde bajó, qué botones tocó, cuánto vio de un video y si empezó y mandó el formulario. También guardamos el tipo de teléfono o computadora y, a veces, la ciudad.</p>
+        <p>Si abre el enlace que le mandamos, guardamos esa visita con su solicitud de servicio. Su navegador guarda un número al azar para saber que es el mismo teléfono la próxima vez.</p>
+        <p>En ese registro nunca queda lo que usted escribe ni su dirección IP. Lo usamos para mejorar las páginas y para saber si le llegó un mensaje. Lo borramos después de unos 6 meses.</p>
+        <div class="pv-box">
+          <p data-say aria-live="polite"></p>
+          <button type="button" class="btn btn-red" data-off></button>
+        </div>
+
+        <h2>Quién más ve su información</h2>
+        <ul>
+          <li><b>Su compañía de garantía,</b> para que pueda revisar y aprobar la reparación.</li>
+          <li><b>Las compañías que nos ayudan a trabajar,</b> como las que usamos para el formulario (Jotform), las citas, los mensajes, el correo, las cotizaciones y los pagos. Una de esas herramientas usa inteligencia artificial para leer la etiqueta en las fotos del equipo.</li>
+          <li><b>Quien la ley nos exija.</b></li>
+        </ul>
+        <p>No vendemos su información. No usamos rastreadores de anuncios en estas páginas. Nunca le damos su número de celular a nadie para que le haga publicidad.</p>
+
+        <h2>Mensajes de texto</h2>
+        <p>Responda STOP a cualquier mensaje y dejamos de mandárselos. Los detalles están en nuestra <a href={sms}>política de mensajes de texto</a> (en inglés).</p>
+
+        <h2>Cuánto tiempo la guardamos</h2>
+        <p>Guardamos los datos de su servicio mientras nos hagan falta para la reparación, la garantía y nuestros propios archivos. El registro de visitas se borra después de unos 6 meses.</p>
+
+        <h2>Preguntas</h2>
+        <p>¿Quiere ver lo que tenemos, corregirlo o pedirnos que lo borremos? Llámenos al <a href="tel:+13054499924">(305) 449-9924</a>. Si esta página cambia, cambiamos la fecha de arriba.</p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+  <script is:inline>
+    (function () {
+      var W = {
+        en: { on: 'Visit counting is on for this phone or computer.', off: 'Visit counting is off for this phone or computer.', bOn: 'Turn it off', bOff: 'Turn it back on', no: 'This browser does not let us save your choice. Call us and we will help.' },
+        es: { on: 'El registro de visitas está encendido en este teléfono o computadora.', off: 'El registro de visitas está apagado en este teléfono o computadora.', bOn: 'Apagarlo', bOff: 'Volver a encenderlo', no: 'Este navegador no nos deja guardar su decisión. Llámenos y le ayudamos.' }
+      };
+      var root = document.getElementById('pv');
+      function off() { try { return localStorage.getItem('jpOff') === '1'; } catch (e) { return false; } }
+      function draw(fail) {
+        ['en', 'es'].forEach(function (l) {
+          var b = root.querySelector('[data-t="' + l + '"]');
+          b.querySelector('[data-say]').textContent = fail ? W[l].no : off() ? W[l].off : W[l].on;
+          b.querySelector('[data-off]').textContent = off() ? W[l].bOff : W[l].bOn;
+        });
+      }
+      function lang(l) {
+        root.querySelectorAll('[data-t]').forEach(function (b) { b.hidden = b.getAttribute('data-t') !== l; });
+        root.querySelectorAll('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === l)); });
+      }
+      root.querySelectorAll('[data-off]').forEach(function (b) { b.addEventListener('click', function () { var want = off() ? '0' : '1', ok = false; try { localStorage.setItem('jpOff', want); ok = localStorage.getItem('jpOff') === want; } catch (e) {} draw(!ok); }); });
+      root.querySelectorAll('[data-l]').forEach(function (b) { b.addEventListener('click', function () { lang(b.getAttribute('data-l')); }); });
+      draw(); lang(location.hash === '#es' ? 'es' : 'en');
+    })();
+  </script>
+</Layout>
+
+<style>
+  .pv { padding: 44px 0 70px; }
+  .pv .wrap { max-width: 780px; }
+  .pv h1 { font-size: 40px; line-height: 1.1; color: var(--navy); margin: 18px 0 4px; }
+  .pv h2 { font-size: 25px; line-height: 1.2; color: var(--navy); margin: 34px 0 8px; }
+  .pv p, .pv li { font-size: 18px; line-height: 1.6; }
+  .pv p { margin: 0 0 12px; }
+  .pv .d { color: #48566f; font-size: 16px; margin-bottom: 18px; }
+  .pv ul { margin: 0 0 12px; padding-left: 22px; list-style: disc; }
+  .pv li { margin: 0 0 8px; }
+  .pv a:not(.btn) { color: var(--navy); text-decoration: underline; }
+  .pv-lang { display: flex; gap: 8px; }
+  .pv-lang button { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--navy); font-weight: 700; font-size: 16px; cursor: pointer; }
+  .pv-lang button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .pv-box { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 8px; background: var(--ice-2); padding: 18px 20px; margin: 18px 0 0; }
+</style>
