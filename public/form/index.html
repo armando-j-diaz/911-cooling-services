@@ -21,11 +21,13 @@
   .btn{display:block;width:100%;margin-top:14px;padding:14px;border-radius:2px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 18px var(--head);cursor:pointer;text-align:center;text-decoration:none} .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
   .lnk{background:none;border:0;padding:10px 0;font:600 16px var(--body);color:var(--navy);text-decoration:underline;cursor:pointer}
   iframe{display:block;width:100%;border:0;min-height:620px;margin-top:8px} .c{text-align:center} .foot{text-align:center;color:var(--muted);font-size:13.5px;padding:18px 0 30px}
+  .tb{background:#f4f7fc;border-bottom:1px solid var(--line)} .tb .wrap{display:flex;gap:10px;padding-top:9px;padding-bottom:9px} .tb .wrap div{flex:1;text-align:center;font-size:13.5px;line-height:1.3;color:var(--muted)} .tb b{display:block;font:700 16px/1.25 var(--head);color:var(--navy)}
   button:focus-visible,a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><img src="https://job-page.jetac.workers.dev/logo-911.webp" width="800" height="537" alt="911 Cooling Services"><div class="acts"><a class="tel" href="tel:+13054499924" aria-label="Call (305) 449-9924"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="num">(305) 449-9924</span></a><button class="tel" id="lang" type="button">Español</button></div></div></header>
+<div class="tb" id="tb" hidden><div class="wrap"></div></div>
 <main class="wrap" id="app"></main>
 <p class="foot">911 Cooling Services · License CAC1825279</p>
 <script>
@@ -49,7 +51,11 @@ function formUrl(short) { var p = new URLSearchParams(short ? { wo: D.num } : { 
 function statusUrl(sent) { return (API ? '/status/?c=' + D.code : '/s/' + D.code) + (sent ? (API ? '&' : '?') + 'sent=1' : ''); }
 function go(v) { view = v; frame = null; render(); window.scrollTo(0, 0); }
 // The form that is open never gets rebuilt when they switch languages, so nothing they typed is lost.
+// The thin trust bar under the logo. Only things we can prove. No warranty company's name, so it is right for everyone.
+function trustBar() { var b = document.getElementById('tb'), T = D && D.trust; b.hidden = !T; if (!T) return; var es = lang === 'es';
+  b.firstChild.replaceChildren.apply(b.firstChild, [[T.count, es ? 'calificaciones de 5 estrellas' : 'five-star ratings'], [es ? 'Desde ' + T.since : 'Since ' + T.since, es ? 'en el sur de la Florida' : 'in South Florida'], [es ? 'Con licencia' : 'Licensed', es ? 'y seguro' : 'and insured']].map(function (x) { return h('div', {}, [h('b', { text: x[0] }), x[1]]); })); }
 function render() {
+  trustBar();
   document.documentElement.lang = lang; document.getElementById('lang').textContent = t('lang');
   if (!D) { app.replaceChildren(h('p', { class: 'sub', style: 'margin-top:28px' }, FAIL ? [t(FAIL) + ' ', h('a', { href: 'tel:+13054499924', text: '(305) 449-9924' }), '.'] : [t('loading')])); return; }
   if (!view) view = D.sent ? 'sent' : D.repeat ? 'ask' : 'new';
@@ -80,5 +86,6 @@ render();
 if (!D) { var m = location.search.match(/[?&]c=([a-z0-9]{12})(?:&|$)/);
   if (!m) { FAIL = 'nf'; render(); } else fetch(API + '/api/form?code=' + m[1]).then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? 'nf' : 'busy'); return r.json(); }).then(function (d) { D = d; render(); }).catch(function (e) { FAIL = e.message === 'nf' ? 'nf' : 'busy'; render(); }); }
 </script>
+<script src="https://job-page.jetac.workers.dev/track.js" defer></script>
 </body>
 </html>
