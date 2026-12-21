@@ -110,6 +110,12 @@
   .qbox{margin-top:12px;background:var(--tint);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:2px;padding:13px 16px} .qbox b{display:block;font-family:var(--head);font-weight:800;font-size:20px;line-height:1.25;color:var(--navy);margin-bottom:3px}
   .quote .yes{display:block;width:100%;margin-top:10px;padding:13px;border:2px solid var(--g);border-radius:2px;background:var(--g);color:#fff;font:700 17px var(--head);cursor:pointer} .quote .yes[disabled]{opacity:.6} .quote .said{margin-top:10px;padding:11px 13px;border:1.5px solid var(--g);border-left-width:6px;border-radius:2px;background:#f0f9f3} .quote .said b{display:block;font-family:var(--head);font-size:18px;color:var(--g)} .before{margin-top:12px;color:var(--muted);font-size:16px} .before b{color:var(--navy)}
   .quote .amt{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.2;color:var(--g);margin-top:2px} .quote .small{margin-top:2px} .quote .lnk{background:none;border:0;padding:8px 0 0;color:var(--muted);font:600 15px var(--head);text-decoration:underline}
+  /* A yellow item with a price: right now next to after, what they get, and the yes button. */
+  .spot{margin-top:14px;border-top:1px solid var(--line);padding-top:14px} .spot h4{margin:0;font-family:var(--head);font-weight:800;font-size:20px;color:var(--navy)} .spot .ncl{margin-top:3px;font-size:15px;font-weight:600;color:var(--red-dark)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .pair figure{margin:0} .pair figcaption{font-family:var(--head);font-weight:800;font-size:17px;color:var(--navy);margin-bottom:5px} .pair .aft figcaption{color:var(--g)} .pair img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;border:1px solid var(--line);cursor:zoom-in} .pair .aft img{border:2px solid var(--g)}
+  .spot .ai{margin-top:6px;font-size:14px;line-height:1.35;color:var(--muted)}
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px} .why b{display:block;font-family:var(--head);font-size:16.5px;color:var(--navy)} .why ul{list-style:none;margin:4px 0 0;padding:0} .why li{position:relative;padding:3px 0 3px 21px;font-size:15.5px;line-height:1.35} .why li:before{content:"✓";position:absolute;left:1px;color:var(--g);font-weight:700} .why .no li:before{content:"•";color:var(--muted);left:5px} @media (max-width:430px){.why{grid-template-columns:1fr;gap:10px}}
+  .tq{margin-top:12px;border:1.5px dashed var(--navy);border-radius:2px;padding:11px 13px;font-size:15.5px} .tq button,.tq a{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border:0;border-radius:2px;background:var(--navy);color:#fff;font:700 17px var(--head);text-align:center;text-decoration:none;cursor:pointer} .tq button[disabled]{opacity:.6}
   .foot a{color:inherit} .foot{font-size:13.5px;color:var(--muted);text-align:center;padding:16px 0 28px}
   .zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
   .zoom img{max-width:96vw;max-height:92vh}
@@ -160,6 +166,7 @@ var L = {
     statusL:'Service request status (real-time)', other:'Your other visits', closed:'This report is from your visit on {a}. Your service request was closed out on {b}.', tips:'Keep your AC healthy', tipsSub:'(DIY Maintenance & Upkeep)', closeT:'Questions?', call:'Call',
     qSee:'View your improvement quotes', seeUp:'New AC upgrade: see your members-only price (up to 50% off)',
     coolY:'When we left, your AC was cooling.', coolYT:'When we left, your AC was cooling ({d}°F at the vent).', coolN:'When we left, your AC was not cooling yet.', ap1:'American Home Shield still has to review one repair and decide if your plan covers it.', apN:'American Home Shield still has to review {n} repairs and decide what your plan covers.', coolNA:'American Home Shield has to review the repair first. They decide what your plan covers. We will call you as soon as we hear back.', coolNQ:'Call us at {c} and we will tell you what is next.', coolOk:'Nothing needs fixing right now.', yV:'Yes, do it on my next visit', yC:'Yes, I want this', yP:'I want this. Call me with the price', yOk:'✓ You said yes', gV:'We will plan it with your next visit.', gC:'We will call you from {p} to set a day.', gP:'We will call you from {p} with the price.', yUndo:'I changed my mind', goodB:'Good on our {d} visit:', qT:'Your improvement quotes', qTop:'Optional, and separate from your warranty work', qSub:'Say yes or no, your warranty work stays the same. If you say yes, you pay 911 Cooling directly.', qDay:'Quoted on {d}', qNo:'Ask us for the price, or check your email.', qCall:'Questions? Call us at', qOff:'I’m no longer interested', qHave:'✓ You have a quote. See it',
+    spNow:'Right now', spAfter:'After', spAi:'The After picture is made by AI from your photo. It shows about what to expect. Your result may look different.', spNc:'Optional. Done directly with us, not covered by American Home Shield.', spGet:'If you do it', spLeave:'If you leave it', tqT:'Technician: the official quote', tqM:'Get it ready to sign', tqW:'Making it…', tqO:'Open in Housecall Pro ›', tqE:'Housecall Pro did not answer. Tap to try again.',
     got:'Got it. We will go over this with you.', undone:'Removed.', err:'That did not go through. Please try again.',
     back:'Technician: back to jobs', noItems:'Your technician did not record any items on this visit.', lang:'Español',
     wo:'Work order', findT:'Find your service request', findP:'Type your American Home Shield work order number. It is in the email or text American Home Shield sent you.', findPh:'Work order number', findBtn:'Find it', findNo:'We could not find that number. Check the number, or call us at', findWait:'Too many tries. Please wait an hour, or call us at', lost:'Lost this link? Go to {url} and type your work order number.',
@@ -184,6 +191,7 @@ var L = {
     statusL:'Cómo va su servicio (en tiempo real)', other:'Sus otras visitas', closed:'Este reporte es de su visita del {a}. El servicio se cerró el {b}.', tips:'Cuide su aire', tipsSub:'(lo que puede hacer usted)', closeT:'¿Tiene preguntas?', call:'Llámenos al',
     qSee:'Ver sus cotizaciones de mejoras', seeUp:'Aire nuevo: vea su precio de miembro (hasta 50% menos)',
     coolY:'Cuando nos fuimos, su aire estaba enfriando.', coolYT:'Cuando nos fuimos, su aire estaba enfriando ({d}°F en la rejilla).', coolN:'Cuando nos fuimos, su aire todavía no estaba enfriando.', ap1:'American Home Shield todavía tiene que revisar una reparación y decidir si su plan la cubre.', apN:'American Home Shield todavía tiene que revisar {n} reparaciones y decidir qué cubre su plan.', coolNA:'American Home Shield primero tiene que revisar la reparación. Ellos deciden qué cubre su plan. Le llamamos apenas sepamos algo.', coolNQ:'Llámenos al {c} y le decimos qué sigue.', coolOk:'Por ahora no hay que arreglar nada.', yV:'Sí, háganlo en mi próxima visita', yC:'Sí, lo quiero', yP:'Lo quiero. Llámenme con el precio', yOk:'✓ Usted dijo que sí', gV:'Lo planificamos con su próxima visita.', gC:'Le llamamos del {p} para escoger el día.', gP:'Le llamamos del {p} con el precio.', yUndo:'Cambié de opinión', goodB:'En la visita del {d} estaban bien:', qT:'Sus cotizaciones de mejoras', qTop:'Es opcional y aparte del trabajo de su garantía', qSub:'Diga que sí o que no, el trabajo de su garantía sigue igual. Si dice que sí, le paga directo a 911 Cooling.', qDay:'Cotizado el {d}', qNo:'Pregúntenos el precio o revise su correo.', qCall:'¿Tiene preguntas? Llámenos al', qOff:'Ya no me interesa', qHave:'✓ Ya tiene una cotización. Véala aquí',
+    spNow:'Ahora', spAfter:'Después', spAi:'La foto de Después la hizo una IA con su foto. Muestra más o menos lo que puede esperar. El resultado puede verse distinto.', spNc:'Es opcional. Se hace directo con nosotros, American Home Shield no lo cubre.', spGet:'Si lo hace', spLeave:'Si lo deja así', tqT:'Técnico: la cotización oficial', tqM:'Prepararla para firmar', tqW:'Preparando…', tqO:'Abrir en Housecall Pro ›', tqE:'Housecall Pro no contestó. Toque para intentar otra vez.',
     got:'Listo. Lo hablamos con usted.', undone:'Listo, lo quitamos.', err:'No se pudo guardar. Inténtelo otra vez.',
     back:'Técnico: volver a los trabajos', noItems:'Su técnico no marcó nada en esta visita.', lang:'English',
     wo:'Orden', findT:'Busque su servicio', findP:'Escriba su número de orden de American Home Shield. Lo encuentra en el correo o en el mensaje de texto que ellos le mandaron.', findPh:'Número de orden', findBtn:'Buscar', findNo:'No encontramos ese número. Revíselo o llámenos al', findWait:'Ya lo intentó muchas veces. Espere una hora o llámenos al', lost:'¿Perdió este enlace? Entre a {url} y escriba su número de orden.',
@@ -283,6 +291,26 @@ function yesBox(q) {
   b.addEventListener('click', function () { send(true, b); });
   return [b];
 }
+// Quote on the spot (Armando, Dec 21): a yellow item with a price from the tech. Everything about it is right there, under the problem.
+function spotOf(offer) { return D.spot ? quotes().filter(function (q) { return q.offer === offer && q.get; })[0] : null; }
+function spotBox(q, item) {
+  var ph = D.photos[item] || [], id = ph.filter(function (x) { return (D.after || {})[x]; })[0], base = API + '/j/' + D.code + '/p/' + id, two = function (o) { return h('ul', {}, (o[lang] || o.en).map(function (x) { return h('li', { text: wc(x) }); })); };
+  function pic(src, k, cls) { return h('figure', { class: cls }, [ h('figcaption', { text: t(k) }), h('img', { src: src, alt: t(k), loading: 'lazy', onclick: function () { zoom(src); } }) ]); }
+  var off = h('button', { type: 'button', class: 'lnk', text: t('qOff') }); off.addEventListener('click', function () { setPick(q.offer, false, off); });
+  return h('div', { class: 'spot quote', id: 'q-' + q.offer }, [ h('h4', { text: q[lang] || q.en }), h('div', { class: 'ncl', text: t('spNc') }),
+    id ? h('div', { class: 'pair' }, [ pic(base, 'spNow', ''), pic(base + '/a?v=' + D.after[id], 'spAfter', 'aft') ]) : null, id ? h('div', { class: 'ai', text: t('spAi') }) : null,
+    h('div', { class: 'why' }, [ h('div', {}, [ h('b', { text: t('spGet') }), two(q.get) ]), h('div', { class: 'no' }, [ h('b', { text: t('spLeave') }), two(q.leave) ]) ]),
+    q.price ? h('div', { class: 'amt', style: 'margin-top:14px', text: q.price }) : null ].concat(yesBox(q), q.yes ? [] : [off], [ techQuote(q) ]));
+}
+// Only on the tech's own device, after they said yes: the official quote in Housecall Pro, to sign right there.
+function techQuote(q) {
+  if (!inPerson || API || !D.hcp || !q.yes || q.yes === 'price' || !q.price) return null;
+  var box = h('div', { class: 'tq' }, [t('tqT')]), b = h('button', { type: 'button', text: t('tqM') });
+  function get() { b.disabled = true; b.textContent = t('tqW');
+    fetch('/api/hcp-quote', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: D.code, offer: q.offer }) }).then(function (r) { if (r.status === 401) { box.remove(); throw new Error('out'); } if (!r.ok) throw new Error('x'); return r.json(); })
+      .then(function (j) { if (!j.url) { box.remove(); return; } box.replaceChild(h('a', { href: j.url, target: '_blank', rel: 'noopener', text: t('tqO') + (j.number ? ' #' + j.number : '') }), b); }).catch(function () { b.disabled = false; b.textContent = t('tqE'); }); }
+  b.addEventListener('click', get); box.appendChild(b); get(); return box; // starts by itself, so it is a link by the time he looks
+}
 function quoteRow(q) {
   var off = h('button', { type: 'button', class: 'lnk', text: t('qOff') });
   off.addEventListener('click', function () { setPick(q.offer, false, off); });
@@ -297,7 +325,7 @@ function offerRow(id, recommended) {
     recommended ? h('span', { class: 'rec', text: t('rec') }) : null,
     h('h3', { text: tx(o) }), h('p', { text: lang === 'es' ? o.blurb_es : o.blurb_en }),
     o.price ? h('div', { class: 'price', text: o.price }) : null,
-    quotes().some(function (q) { return q.offer === id; }) ? h('a', { class: 'pick on', href: '#quotes', text: t('qHave'), onclick: jump('quotes') }) : pickBtn(id, 'pick', t('pick'), t('picked')) ]) ]);
+    quotes().some(function (q) { return q.offer === id; }) ? h('a', { class: 'pick on', href: '#quotes', text: t('qHave'), onclick: jump(inline[id] ? 'q-' + id : 'quotes') }) : pickBtn(id, 'pick', t('pick'), t('picked')) ]) ]);
 }
 function dateText(iso) { try { return new Date(iso).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }); } catch (e) { return ''; } }
 function shortDay(d) { try { return new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: lang === 'es' ? 'long' : 'short', day: 'numeric', timeZone: 'UTC' }); } catch (e) { return d; } }
@@ -314,7 +342,8 @@ function itemRow(x, s, color) {
   var ths = kind ? [{ kind: kind }] : hit.length ? hit.map(function (o) { return o.then; }) : [x.it[s].then], kids = [ h('h3', { text: tx(x.it) }), h('div', { class: 'state', text: ageWords(x.a) || wrong || (own && x.a.note) || tx(x.it[s]) }),
     x.a.note && !(own && !wrong) ? h('div', { class: 'note', text: x.a.note }) : null ];
   var ph = D.photos[x.it.id] || [];
-  if (ph.length) kids.push(h('div', { class: 'photos' }, ph.map(function (id) { var src = API + '/j/' + D.code + '/p/' + id; return h('img', { src: src, alt: tx(x.it), loading: 'lazy', onclick: function () { zoom(src); } }); })));
+  var deals = s === 'y' ? ths.map(function (th) { return th && th.kind === 'improve' && !inline[th.offer] && spotOf(th.offer); }).filter(Boolean) : [], paired = deals.length && ph.some(function (x) { return (D.after || {})[x]; });
+  if (ph.length && !paired) kids.push(h('div', { class: 'photos' }, ph.map(function (id) { var src = API + '/j/' + D.code + '/p/' + id; return h('img', { src: src, alt: tx(x.it), loading: 'lazy', onclick: function () { zoom(src); } }); })));
   ths.forEach(function (th) {
     if (!th) return;
     if (th.kind === 'fixed') kids.push(h('div', { class: 'out done', text: '✓ ' + t('fixed') }));
@@ -322,12 +351,16 @@ function itemRow(x, s, color) {
     else if ((th.kind === 'office' || th.kind === 'house') && !D.closed) kids.push(h('div', { class: 'out' , text: t(th.kind === 'office' ? 'officeL' : 'houseL') }));
     else if (th.kind === 'watch') kids.push(h('div', { class: 'out soft', text: t('watch') }));
     else if (th.kind === 'tip') kids.push(h('div', { class: 'out soft', text: tx(th) }));
-    else if (th.kind === 'improve') kids.push(h('div', { class: 'out soft' }, [t('improve') + ' ' + tx(CFG.offers[th.offer]) + ' (', h('a', { href: '#improvements', text: t('seeImp'), onclick: jump('improvements') }), ').']));
+    else if (th.kind === 'improve' && deals.some(function (q) { return q.offer === th.offer; })) { inline[th.offer] = true; kids.push(spotBox(deals.filter(function (q) { return q.offer === th.offer; })[0], x.it.id)); }
+    else if (th.kind === 'improve') kids.push(h('div', { class: 'out soft' }, [t('improve') + ' ' + tx(CFG.offers[th.offer]) + ' (', h('a', { href: '#improvements', text: t('seeImp'), onclick: jump('improvements') }), ').']), D.spot && !D.closed ? h('div', { class: 'small', style: 'margin-top:4px', text: t('spNc') }) : null);
     else if (th.kind === 'upgrade') kids.push(h('div', { class: 'out' }, [h('span', { class: 'opt', text: t('excl') }), h('br'), h('a', { href: '#upgrade', text: t('seeUp'), onclick: jump('upgrade') })]));
   });
   return h('div', { class: 'rowi ' + (color || s) }, kids);
 }
+var inline = {}; // offers already shown with their price under the yellow item, so they are not listed twice
+function moreQuotes() { return quotes().filter(function (q) { return !inline[q.offer]; }); }
 function render() {
+  inline = {};
   langBtn.textContent = t('lang'); document.documentElement.lang = lang; document.title = t('title') + ' | 911 Cooling Services';
   app.innerHTML = '';
   var groups = { r: [], y: [], g: [], f: [] }, left = { autho: 0, office: 0, house: 0 }, recommended = [], showUpgrade = false, old = null, autho = { r: false, y: false };
@@ -371,7 +404,7 @@ function render() {
   app.appendChild(sec('topsec', top));
   function nextBox() { return h('div', { class: 'next' }, [h('h3', { text: t('nextT') }), h('ol', {}, [h('li', { text: t('next1') }), h('li', { text: t('next2') }), h('li', { text: t('next3') }), h('li', { text: t('next4') })])]); }
   function ageCard() { return itemRow(old, old.a.s, 'n'); }
-  function seeQuotes() { return quotes().length ? h('a', { class: 'btn qsee', href: '#quotes', text: t('qSee') + ' (' + quotes().length + ')', onclick: jump('quotes') }) : null; }
+  function seeQuotes() { return moreQuotes().length ? h('a', { class: 'btn qsee', href: '#quotes', text: t('qSee') + ' (' + moreQuotes().length + ')', onclick: jump('quotes') }) : null; }
   if (groups.r.length) {
     var kr = [h('h2', { text: '🛠️ ' + t('sec_r') })];
     groups.r.forEach(function (x) { kr.push(itemRow(x, 'r')); });
@@ -407,7 +440,7 @@ function render() {
   var ki = [ h('h2', { text: '✨ ' + t('impT') }), h('div', { class: 'notice' }, [h('b', { text: t('nc') }), h('span', { text: t('ncSub') })]) ];
   recommended.forEach(function (id) { ki.push(offerRow(id, true)); });
   rest.forEach(function (id) { ki.push(offerRow(id, false)); });
-  if (quotes().length) { var qs = sec('', [ h('h2', { text: '💬 ' + t('qT') }), h('div', { class: 'qbox' }, [ h('b', { text: t('qTop') }), t('qSub') ]) ].concat(quotes().map(quoteRow), [ h('p', { class: 'out soft' }, [ t('qCall') + ' ', h('a', { href: 'tel:' + CFG.phoneTel, text: CFG.phone }), '.' ]) ])); qs.id = 'quotes'; app.appendChild(qs); }
+  if (moreQuotes().length) { var qs = sec('', [ h('h2', { text: '💬 ' + t('qT') }), h('div', { class: 'qbox' }, [ h('b', { text: t('qTop') }), t('qSub') ]) ].concat(moreQuotes().map(quoteRow), [ h('p', { class: 'out soft' }, [ t('qCall') + ' ', h('a', { href: 'tel:' + CFG.phoneTel, text: CFG.phone }), '.' ]) ])); qs.id = 'quotes'; app.appendChild(qs); }
   var imp = sec('tint', ki); imp.id = 'improvements'; app.appendChild(imp);
   // Newer system, but some people just want a new AC: the same card, folded up.
   if (!showUpgrade && canUp) { var fold = h('details', { class: 'fold', open: upOpen || D.lead || qz.open ? 'open' : null }, [h('summary', { text: t('upFold') })].concat(upCard())); fold.addEventListener('toggle', function () { upOpen = fold.open; }); app.appendChild(sec('foldsec upc', [fold])); }
