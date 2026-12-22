@@ -301,6 +301,8 @@ function yesBox(q) {
 }
 // Quote on the spot (Armando, Dec 21): a yellow item with a price from the tech. Everything about it is right there, under the problem.
 function spotOf(offer) { return D.spot ? quotes().filter(function (q) { return q.offer === offer && q.get; })[0] : null; }
+// A quote from an earlier visit keeps its pictures.
+function keep(ph, q) { if (ph.length || !q.pic) return ph; if (q.pic.v) (D.after = D.after || {})[q.pic.id] = q.pic.v; return [q.pic.id]; }
 // Right now next to after. No after picture: just the photo.
 function pairOf(ph) {
   var id = ph.filter(function (x) { return (D.after || {})[x]; })[0], base = API + '/j/' + D.code + '/p/' + (id || ph[0]);
@@ -310,7 +312,7 @@ function pairOf(ph) {
 function spotBox(q, item) {
   var ph = (D.photos[item] || []).filter(function (x) { return (D.after || {})[x]; }), two = function (o) { return h('ul', {}, (o[lang] || o.en).map(function (x) { return h('li', { text: wc(x) }); })); };
   var off = h('button', { type: 'button', class: 'lnk', text: t('qOff') }); off.addEventListener('click', function () { setPick(q.offer, false, off); });
-  return h('div', { class: 'spot quote', id: 'q-' + q.offer }, [ h('h4', { text: q[lang] || q.en }), h('div', { class: 'ncl', text: t('spNc') }) ].concat(pairOf(ph), [
+  return h('div', { class: 'spot quote', id: 'q-' + q.offer }, [ h('h4', { text: q[lang] || q.en }), h('div', { class: 'ncl', text: t('spNc') }) ].concat(pairOf((D.photos[item] || []).length ? ph : keep(ph, q)), [
     h('div', { class: 'why' }, [ h('div', {}, [ h('b', { text: t('spGet') }), two(q.get) ]), h('div', { class: 'no' }, [ h('b', { text: t('spLeave') }), two(q.leave) ]) ]),
     q.price ? h('div', { class: 'amt', style: 'margin-top:14px', text: q.price }) : null ], yesBox(q), q.yes ? [] : [off], [ techQuote(q) ]));
 }
@@ -335,7 +337,7 @@ function quoteRow(q) {
   off.addEventListener('click', function () { setPick(q.offer, false, off); });
   return h('div', { class: 'offer quote' }, [ h('div', { class: 'ic', text: q.icon || '•' }), h('div', { class: 'tx' }, [
     h('h3', { text: (q[lang] || q.en) + (q.detail ? ' (' + q.detail + ')' : '') }),
-    h('div', { class: 'spot', style: 'border:0;margin:0;padding:0' }, D.spot ? pairOf(D.photos['q_' + q.offer] || []) : []),
+    h('div', { class: 'spot', style: 'border:0;margin:0;padding:0' }, D.spot ? pairOf(keep(D.photos['q_' + q.offer] || [], q)) : []),
     q.price ? h('div', { class: 'amt', text: q.price }) : h('p', { text: t('qNo') }),
     h('p', { class: 'small', text: t('qDay').replace('{d}', dayText(q.day)) }) ].concat(yesBox(q), q.yes ? [] : [off], [ techQuote(q) ])) ]);
 }
