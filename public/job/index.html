@@ -93,7 +93,7 @@
   .notice b{display:block;font-family:var(--head);font-weight:800;font-size:24px;line-height:1.2;margin-bottom:5px;color:var(--red-dark)}
   .sec.trust{text-align:center;padding:60px 0 34px} .sec.upsec{padding:18px 0 60px} .sec.upsec + .sec{padding-top:48px} .sec.foldsec{padding:64px 0} .h2sub{font-size:.72em;font-weight:600;color:var(--muted);white-space:nowrap}
   .checks b{color:var(--navy)}
-  .did li{padding-top:6px;padding-bottom:6px} .did li:before{top:6px} .did b{display:block} .did span{display:block;color:var(--mute);font-size:16px;line-height:1.35}
+  .did li{padding-top:4px;padding-bottom:4px;line-height:1.35} .did li:before{top:4px}
   .qz{margin-top:20px;border:2px solid var(--navy);border-radius:2px;padding:18px 16px} .qz .n{font-size:14.5px;color:var(--muted);font-weight:600} .qz h3{font-size:21px;font-weight:700;margin-top:2px} .qz .pick{padding:13px;font-size:17.5px;text-align:left} .qz .lnk{background:none;border:0;padding:8px 0;margin:8px 18px 0 0;color:var(--navy);font:600 15.5px var(--head);text-decoration:underline}
   .qz.ok{border-color:var(--g)} .qz.ok h3{color:var(--g)}
   .fin{margin-top:10px;font-family:var(--head);font-weight:700;color:var(--g);font-size:18px;line-height:1.3}
@@ -468,7 +468,7 @@ function render() {
   // AC preseason check: the work, and why each thing matters. Only what the tech tapped (Armando, Dec 22: some customers say we "did nothing").
   function didBox() {
     if (!done.length) return; var ph = D.photos.did || [];
-    app.appendChild(sec('', [ h('span', { class: 'opt', text: t('didK') }), h('h2', { text: '🧰 ' + t('didT') }), h('ul', { class: 'checks did' }, done.map(function (x) { return h('li', {}, [ h('b', { text: tx(x.c) + (x.id === 'temp' && D.supply_temp ? ': ' + D.supply_temp + '°F' : '') }), h('span', { text: tx(x.why) }) ]); })),
+    app.appendChild(sec('', [ h('span', { class: 'opt', text: t('didK') }), h('h2', { text: '🧰 ' + t('didT') }), h('ul', { class: 'checks did' }, done.map(function (x) { return h('li', {}, rich(x.ct && D.supply_temp ? tx(x.ct).replace('{t}', function () { return D.supply_temp; }) : tx(x.c))); })),
       ph.length ? h('div', { class: 'photos' }, ph.map(function (id) { var src = API + '/j/' + D.code + '/p/' + id; return h('img', { src: src, alt: t('didT'), loading: 'lazy', onclick: function () { zoom(src); } }); })) : null ]));
   }
   function ageCard() { return itemRow(old, old.a.s, 'n'); }
