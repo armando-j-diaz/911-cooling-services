@@ -110,8 +110,9 @@
   .offer h3{font-size:18px;font-weight:700}
   .offer p{margin-top:2px;font-size:16px}
   .offer.imp{display:block;padding:0;overflow:hidden} .imp .in{padding:12px 14px 14px} .side{display:flex;gap:12px;align-items:center}
-  .ba{display:grid;grid-template-columns:1fr 1fr;gap:3px} .ba div{position:relative;height:100px;overflow:hidden} .ba img{width:100%;height:100%;object-fit:cover;display:block} .ba b{position:absolute;left:0;bottom:0;padding:2px 8px;font:700 13px/1.4 var(--head);color:#fff;background:#b8141a} .ba div + div b{background:#15803d}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:3px} .ba div{position:relative;aspect-ratio:8/5;overflow:hidden} .ba img{width:100%;height:100%;object-fit:cover;display:block} .ba b{position:absolute;left:0;bottom:0;padding:2px 8px;font:700 13px/1.4 var(--head);color:#fff;background:#b8141a} .ba div + div b{background:#15803d}
   .offer .pic.ic{width:84px}
+  @media(min-width:600px){.offer.imp.two{display:grid;grid-template-columns:372px 1fr;align-items:center} .two .ba{padding:14px 0 14px 14px} .two .ba div{border-radius:2px}} /* computers: the photos on the left, so they never stretch into strips */
   .pic{flex:none;width:84px;height:84px;object-fit:cover;border-radius:2px;display:block} .offer .pic.ic{display:grid;place-items:center;background:#eef3fa;font-size:36px;line-height:1}
   .rec{display:block;font-weight:700;font-size:14.5px;color:var(--g);margin-bottom:2px}
   .price{font-weight:700;margin-top:4px}
@@ -363,7 +364,7 @@ function pic(x) { return x.img ? h('img', { class: 'pic', src: API + '/imp/' + x
 function offerRow(id, recommended) {
   var o = CFG.offers[id]; if (!o) return null;
   var words = h('div', { class: 'tx' }, [ recommended ? h('span', { class: 'rec', text: t('rec') }) : null, h('h3', { text: tx(o) }), h('p', { text: lang === 'es' ? o.blurb_es : o.blurb_en }), o.price ? h('div', { class: 'price', text: o.price }) : null ]);
-  return h('div', { class: 'offer imp' }, [ o.ba ? baBox(o) : null, h('div', { class: 'in' }, [ o.ba ? words : h('div', { class: 'side' }, [pic(o), words]),
+  return h('div', { class: 'offer imp' + (o.ba ? ' two' : '') }, [ o.ba ? baBox(o) : null, h('div', { class: 'in' }, [ o.ba ? words : h('div', { class: 'side' }, [pic(o), words]),
     quotes().some(function (q) { return q.offer === id; }) ? h('a', { class: 'pick on', href: '#quotes', text: t('qHave'), onclick: jump(inline[id] ? 'q-' + id : 'quotes') }) : pickBtn(id, 'pick', t('pick'), t('picked')) ]) ]);
 }
 function dateText(iso) { try { return new Date(iso).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }); } catch (e) { return ''; } }
