@@ -93,6 +93,7 @@
   .notice b{display:block;font-family:var(--head);font-weight:800;font-size:24px;line-height:1.2;margin-bottom:5px;color:var(--red-dark)}
   .sec.trust{text-align:center;padding:60px 0 34px} .sec.upsec{padding:18px 0 60px} .sec.upsec + .sec{padding-top:48px} .sec.foldsec{padding:64px 0} .h2sub{font-size:.72em;font-weight:600;color:var(--muted);white-space:nowrap}
   .checks b{color:var(--navy)}
+  .did li{padding-top:6px;padding-bottom:6px} .did li:before{top:6px} .did b{display:block} .did span{display:block;color:var(--mute);font-size:16px;line-height:1.35}
   .qz{margin-top:20px;border:2px solid var(--navy);border-radius:2px;padding:18px 16px} .qz .n{font-size:14.5px;color:var(--muted);font-weight:600} .qz h3{font-size:21px;font-weight:700;margin-top:2px} .qz .pick{padding:13px;font-size:17.5px;text-align:left} .qz .lnk{background:none;border:0;padding:8px 0;margin:8px 18px 0 0;color:var(--navy);font:600 15.5px var(--head);text-decoration:underline}
   .qz.ok{border-color:var(--g)} .qz.ok h3{color:var(--g)}
   .fin{margin-top:10px;font-family:var(--head);font-weight:700;color:var(--g);font-size:18px;line-height:1.3}
@@ -156,8 +157,8 @@ var CFG = null;
 var L = {
   en: { more:'More below', upMain:'Back to the main problem', upTop:'Back to the top', title:'Your AC service report', tech:'Technician', sum_f:'fixed', sum_g:'good', sum_y:'to watch', sum_r:'need attention',
     sec_r:'Needs attention', sec_f:'Fixed on this visit', fixed:'Fixed', officeL:'Our office is reviewing this and will contact you.', houseL:'The house is not giving the AC power. A licensed electrician has to fix that first.', ofc:'Our office is reviewing the repair and will contact you.', fxOk:'We fixed what was wrong, and nothing else needs fixing right now.', sec_y:'Keep an eye on', sec_g:'Looking good',
-    clT:'How to get it fixed', clA:'A repair needs its own request with American Home Shield. It takes a few minutes:', cl1:'Open a repair request in the American Home Shield app or on their website.', cl2:'Tell them what we found. You can copy this:', cl3:'If you want us to do the repair, ask for 911 Cooling Services. They make the final choice.', clS:'They charge their usual service fee for a repair visit, and they decide what your plan covers.', clC:'Copy', clD:'✓ Copied', clB:'Go to American Home Shield', claim:'Needs a repair request with American Home Shield', title_heat:'Your preseason heating check report', title_cool:'Your preseason AC check report', title_any:'Your preseason check report', tuOk:'✅ Your system is good to go. Nothing needs fixing right now.', tuF:'Your system is good to go. You only need a new air filter.', tu1:'We found 1 thing that needs a repair.', tuN:'We found {n} things that need a repair.', heatN:'When we left, your heater was not working yet.',
-    didT:'What we did on this visit', didR:'Vent temperature: {n}°F', didS:'A preseason check catches small problems early, before you really need your system.', nextT:'What happens next', next1:'We send American Home Shield the photos and details.', next2:'They decide what your plan covers.', next3:'If any part is not covered, we go over the price with you first. You decide.', next4:'We come back and finish.',
+    clT:'How to get it fixed', clA:'A repair needs its own request with American Home Shield. It takes a few minutes:', cl1:'Open a repair request in the American Home Shield app or on their website.', cl2:'Tell them what we found. You can copy this:', cl3:'If you want us to do the repair, ask for 911 Cooling Services. They make the final choice.', clS:'They charge their usual service fee for a repair visit, and they decide what your plan covers.', clC:'Copy', clD:'✓ Copied', clB:'Go to American Home Shield', claim:'Needs a repair request with American Home Shield', title_t:'Your AC preseason check report', tuOk:'✅ Your AC is good to go. Nothing needs fixing right now.', tuY:'Nothing needs fixing right now. We did see something that could be better.', tuF:'Your AC is good to go. You only need a new air filter.', tu1:'We found 1 thing that needs a repair.', tuN:'We found {n} things that need a repair.',
+    didT:'What we did today', didK:'Preventive maintenance', nextT:'What happens next', next1:'We send American Home Shield the photos and details.', next2:'They decide what your plan covers.', next3:'If any part is not covered, we go over the price with you first. You decide.', next4:'We come back and finish.',
     autho:'Needs American Home Shield authorization',
     watch:'Working today. Nothing to do right now.',
     ageY:'About {n} years old', ageG:'Made in {y}', improve:'We can help:', seeImp:'see Improvements', excl:'American Home Shield member exclusive', upFold:'Thinking about a new AC? See your members-only price',
@@ -181,8 +182,8 @@ var L = {
     nf:'We could not find that report.', nf2:'The link may be wrong, or the report is not ready yet. Call us at', loading:'Loading your report…', lic:'License' },
   es: { more:'Hay más abajo', upMain:'Volver al problema principal', upTop:'Volver arriba', title:'El reporte de su aire', tech:'Técnico', sum_f:'arreglado', sum_g:'bien', sum_y:'para vigilar', sum_r:'por atender',
     sec_r:'Hay que atender esto', sec_f:'Arreglado en esta visita', fixed:'Arreglado', officeL:'Nuestra oficina lo está revisando y se comunicará con usted.', houseL:'La casa no le está dando corriente al aire. Primero lo tiene que arreglar un electricista con licencia.', ofc:'Nuestra oficina está revisando la reparación y se comunicará con usted.', fxOk:'Arreglamos lo que estaba mal y no hace falta nada más por ahora.', sec_y:'Para vigilar', sec_g:'Todo bien aquí',
-    clT:'Cómo repararlo', clA:'La reparación se pide aparte con American Home Shield. Toma unos minutos:', cl1:'Pida la reparación en la aplicación o en la página de American Home Shield.', cl2:'Dígales lo que encontramos. Puede copiar esto (en inglés):', cl3:'Si quiere que la reparación la hagamos nosotros, pida a 911 Cooling Services. Ellos deciden a quién mandan.', clS:'Ellos cobran su tarifa normal por la visita de reparación y deciden qué cubre su plan.', clC:'Copiar', clD:'✓ Copiado', clB:'Ir a American Home Shield', claim:'Hay que pedirle la reparación a American Home Shield', title_heat:'El reporte del chequeo de su calefacción', title_cool:'El reporte del chequeo de su aire', title_any:'El reporte de su chequeo', tuOk:'✅ Su equipo está listo para la temporada. Por ahora no hay que arreglar nada.', tuF:'Su equipo está listo. Solo le hace falta un filtro nuevo.', tu1:'Encontramos 1 cosa que hay que reparar.', tuN:'Encontramos {n} cosas que hay que reparar.', heatN:'Cuando nos fuimos, la calefacción todavía no funcionaba.',
-    didT:'Lo que hicimos en esta visita', didR:'Temperatura en la rejilla: {n}°F', didS:'El chequeo de pretemporada encuentra los problemas chicos a tiempo, antes de que de verdad necesite el equipo.', nextT:'Qué pasa ahora', next1:'Le mandamos las fotos y los detalles a American Home Shield.', next2:'Ellos deciden qué cubre su plan.', next3:'Si algo no está cubierto, primero le decimos cuánto cuesta y usted decide.', next4:'Volvemos y terminamos el trabajo.',
+    clT:'Cómo repararlo', clA:'La reparación se pide aparte con American Home Shield. Toma unos minutos:', cl1:'Pida la reparación en la aplicación o en la página de American Home Shield.', cl2:'Dígales lo que encontramos. Puede copiar esto (en inglés):', cl3:'Si quiere que la reparación la hagamos nosotros, pida a 911 Cooling Services. Ellos deciden a quién mandan.', clS:'Ellos cobran su tarifa normal por la visita de reparación y deciden qué cubre su plan.', clC:'Copiar', clD:'✓ Copiado', clB:'Ir a American Home Shield', claim:'Hay que pedirle la reparación a American Home Shield', title_t:'El reporte del chequeo de su aire', tuOk:'✅ Su aire está listo para la temporada. Por ahora no hay que arreglar nada.', tuY:'Por ahora no hay que arreglar nada. Sí vimos algo que podría estar mejor.', tuF:'Su aire está listo. Solo le hace falta un filtro nuevo.', tu1:'Encontramos 1 cosa que hay que reparar.', tuN:'Encontramos {n} cosas que hay que reparar.',
+    didT:'Lo que hicimos hoy', didK:'Mantenimiento preventivo', nextT:'Qué pasa ahora', next1:'Le mandamos las fotos y los detalles a American Home Shield.', next2:'Ellos deciden qué cubre su plan.', next3:'Si algo no está cubierto, primero le decimos cuánto cuesta y usted decide.', next4:'Volvemos y terminamos el trabajo.',
     autho:'American Home Shield tiene que autorizarlo',
     watch:'Hoy funciona. Por ahora no hay que hacer nada.',
     ageY:'Tiene unos {n} años', ageG:'Fabricado en {y}', improve:'Le podemos ayudar:', seeImp:'vea las mejoras', excl:'Exclusivo para miembros de American Home Shield', upFold:'¿Está pensando en un aire nuevo? Vea su precio de miembro',
@@ -370,7 +371,7 @@ function wrongs(it, a) { var o = (a && it[a.s] && it[a.s].opts) || []; return o.
 function kindOf(it, a) { if (!a || a.s !== 'r') return ''; if (a.fx && it.r.opts) return 'fixed'; var k = wrongs(it, a).map(function (o) { return o.then.kind; }); k = k.indexOf('autho') >= 0 ? 'autho' : k.indexOf('office') >= 0 ? 'office' : k[0] || (it.r.then || {}).kind || ''; return D && D.tune && (k === 'office' || k === 'autho') ? 'claim' : D && D.always && k === 'office' ? 'autho' : k; }
 // A preseason check found something broken. The repair is a new request with American Home Shield, so we make that part easy (Armando, Dec 22). list: [[what, what is wrong], ...] in English, because they send it to them.
 function claimBox(list, day) {
-  var say = '911 Cooling did my ' + { heat: 'preseason heating check', cool: 'preseason AC check', any: 'preseason check' }[D.tune] + (day ? ' on ' + new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '') + ' and found a problem. ' + list.map(function (x) { return x[0] + ': ' + (x[1] || 'needs repair').toLowerCase() + '.'; }).join(' ');
+  var say = '911 Cooling did my AC preseason check' + (day ? ' on ' + new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '') + ' and found a problem. ' + list.map(function (x) { return x[0] + ': ' + (x[1] || 'needs repair').toLowerCase() + '.'; }).join(' ');
   var box = h('div', { class: 'cp', text: say }), b = h('button', { type: 'button', class: 'cpb', text: t('clC') });
   b.addEventListener('click', function () {
     var ok = function () { b.textContent = t('clD'); setTimeout(function () { b.textContent = t('clC'); }, 2500); }, old = function () { var r = document.createRange(); r.selectNodeContents(box); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { if (document.execCommand('copy')) ok(); } catch (e) {} };
@@ -379,7 +380,7 @@ function claimBox(list, day) {
   return h('div', { class: 'next', id: 'fixit' }, [ h('h3', { text: t('clT') }), h('p', { text: t('clA') }), h('ol', {}, [ h('li', { text: t('cl1') }), h('li', {}, [ t('cl2'), box, b ]), h('li', { text: t('cl3') }) ]), h('p', { class: 'sm', text: t('clS') }),
     D.other ? null : h('a', { class: 'btn alt', href: 'https://www.ahs.com/', target: '_blank', rel: 'noopener', text: t('clB') }) ]);
 }
-function titleT() { return t(D && D.tune ? 'title_' + D.tune : 'title'); }
+function titleT() { return t(D && D.tune ? 'title_t' : 'title'); }
 function ageWords(a) { return a && a.yr ? t(a.s === 'g' ? 'ageG' : 'ageY').replace('{n}', Number(D.day.slice(0, 4)) - a.yr).replace('{y}', a.yr) : ''; } // read from the label on the unit
 function itemRow(x, s, color) {
   // What the tech tapped, or their own words. Never a ready-made description that could be wrong (Armando, Dec 18).
@@ -436,8 +437,6 @@ function render() {
     h('p', { class: 'meta', text: [D.first, D.street, dayText(D.day), D.tech && (t('tech') + ': ' + D.tech), D.ahs && (t('wo') + ' ' + D.ahs)].filter(Boolean).join(' · ') }) ];
   // One plain sentence first: what is left? If it was cooling, we do not say it: they can tell (Armando, Dec 22). Not cooling: we say it, with what happens next.
   var nAp = D.closed ? 0 : left.autho, nOf = D.closed ? 0 : left.office, nHs = D.closed ? 0 : left.house, say = [];
-  var ht = D.answers.heat, cold = !D.tune && ht && ht.s === 'r' && !ht.fx; // a heating repair: the Heater line says if it heats
-  if (cold && !D.closed) say.push(t('heatN'));
   if (D.cooling === 'no') say.push(t('coolN'));
   if (left.claim) say.push(t(left.claim === 1 ? 'tu1' : 'tuN').replace('{n}', left.claim)); else
   if (D.cooling === 'no' && !D.closed) say.push(nAp ? t('coolNA') : nOf ? t('ofc') : nHs ? t('houseL') : t('coolNQ').replace('{c}', CFG.phone));
@@ -445,36 +444,37 @@ function render() {
   else if (nOf) say.push(t('ofc'));
   else if (nHs) say.push(t('houseL'));
   else if (D.tune && groups.r.length === 1 && groups.r[0].it.id === 'filter') say.push(t('tuF'));
-  else if (D.tune && total && !groups.r.length && !redLeft) say.push(t('tuOk'));
+  else if (D.tune && !groups.r.length && !redLeft && (total || (D.did && D.did.d.length))) say.push(t(D.did && D.did.ok === 'no' && groups.y.some(function (x) { return !x.it.yn; }) ? 'tuY' : 'tuOk'));
   else if (D.cooling === 'yes' && !groups.r.length && !redLeft) say.push(t(groups.f.length ? 'fxOk' : 'coolOk'));
   if (say.length) top.push(h('p', { class: 'lede', text: say.join(' ') }));
-  if (total) top.push(h('div', { class: 'score' }, [
+  var done = D.tune && D.did ? CFG.did.filter(function (x) { return D.did.d.indexOf(x.id) >= 0; }) : [];
+  if (total && !done.length) top.push(h('div', { class: 'score' }, [
     groups.f.length + doneN ? h('div', { class: 'g' }, [h('b', { text: String(groups.f.length + doneN) }), h('span', { text: t('sum_f') })]) : null,
     h('div', { class: 'g' }, [h('b', { text: String(groups.g.length) }), h('span', { text: t('sum_g') })]),
     h('div', { class: 'y' }, [h('b', { text: String(groups.y.length) }), h('span', { text: t('sum_y') })]),
     h('div', { class: 'r' }, [h('b', { text: String(groups.r.length) }), h('span', { text: t('sum_r') })]) ]));
-  else top.push(h('p', { class: 'meta', text: t('noItems') }));
+  else if (!done.length) top.push(h('p', { class: 'meta', text: t('noItems') }));
   if (D.closed) top.push(h('p', { class: 'out soft', text: t('closed').replace('{a}', dayText(D.day)).replace('{b}', dayText(D.closed)) }));
   // Needs approval: the status button goes right under "What happens next" (Armando, Dec 16). Otherwise it goes after the good news. Always at the bottom too.
   var serious = left.claim || ((autho.r || autho.y || left.office) && !D.closed), stat = function () { return D.status ? h('a', { class: 'btn navy', href: D.statusUrl ? D.statusUrl : API ? '/status/?c=' + D.code : '/s/' + D.code + (inPerson ? '?ip=1' : ''), text: t('statusL') }) : null; };
   app.appendChild(sec('topsec', top));
   function nextBox() { return h('div', { class: 'next' }, [h('h3', { text: t('nextT') }), h('ol', {}, [h('li', { text: t('next1') }), h('li', { text: t('next2') }), h('li', { text: t('next3') }), h('li', { text: t('next4') })])]); }
-  // Preseason check: the work, in plain words. Only what the tech really marked today (Armando, Dec 22: some customers say we "did nothing").
+  // AC preseason check: the work, and why each thing matters. Only what the tech tapped (Armando, Dec 22: some customers say we "did nothing").
   function didBox() {
-    var l = D.tune ? CFG.items.filter(function (it) { return it.did && D.answers[it.id]; }).map(function (it) { var a = D.answers[it.id]; return tx(a.s === 'g' && it.pre && it.pre.did || it.did); }) : []; if (!l.length) return;
-    if (D.supply_temp) l.push(t('didR').replace('{n}', D.supply_temp));
-    app.appendChild(sec('', [ h('h2', { text: '🧰 ' + t('didT') }), h('ul', { class: 'checks' }, l.map(function (x) { return h('li', { text: x }); })), h('p', { class: 'out soft', text: t('didS') }) ]));
+    if (!done.length) return; var ph = D.photos.did || [];
+    app.appendChild(sec('', [ h('span', { class: 'opt', text: t('didK') }), h('h2', { text: '🧰 ' + t('didT') }), h('ul', { class: 'checks did' }, done.map(function (x) { return h('li', {}, [ h('b', { text: tx(x.c) + (x.id === 'temp' && D.supply_temp ? ': ' + D.supply_temp + '°F' : '') }), h('span', { text: tx(x.why) }) ]); })),
+      ph.length ? h('div', { class: 'photos' }, ph.map(function (id) { var src = API + '/j/' + D.code + '/p/' + id; return h('img', { src: src, alt: t('didT'), loading: 'lazy', onclick: function () { zoom(src); } }); })) : null ]));
   }
   function ageCard() { return itemRow(old, old.a.s, 'n'); }
   function seeQuotes() { return moreQuotes().length ? h('a', { class: 'btn qsee', href: '#quotes', text: t('qSee') + ' (' + moreQuotes().length + ')', onclick: jump('quotes') }) : null; }
-  if (!groups.r.length) didBox();
+  didBox();
   if (groups.r.length) {
     var kr = [h('h2', { text: '🛠️ ' + t('sec_r') })];
     groups.r.forEach(function (x) { kr.push(itemRow(x, 'r')); });
     if (left.claim) kr.push(claimBox(groups.r.filter(function (x) { return kindOf(x.it, x.a) === 'claim'; }).map(function (x) { return [x.it.en, wrongs(x.it, x.a).map(function (o) { return o.en; }).join(', ')]; }), D.day), stat());
     else if (autho.r && !D.closed) kr.push(nextBox(), stat()); else if (left.office && !D.closed) kr.push(stat()); // right under the repairs it is about
     if (old) kr.push(ageCard());
-    var main = sec('', kr); main.id = 'main'; app.appendChild(main); didBox();
+    var main = sec('', kr); main.id = 'main'; app.appendChild(main);
   } else if (old) app.appendChild(sec('', [ageCard()]));
   if (groups.f.length) app.appendChild(sec('', [h('h2', { text: '🔧 ' + t('sec_f') })].concat(groups.f.map(function (x) { return itemRow(x, 'r', 'f'); }))));
   if ((D.finished || []).length) { var fs = sec('', [ h('h2', { text: '✨ ' + t('fnT') }) ].concat(D.finished.map(finBox))); fs.id = 'finished'; app.appendChild(fs); }
@@ -487,7 +487,7 @@ function render() {
   var beforeL = Object.keys(goodB).sort().reverse().map(function (d) { return h('p', { class: 'before' }, [ h('b', { text: t('goodB').replace('{d}', shortDay(d)) }), ' ' + goodB[d].join(', ') ]); });
   if (groups.g.length || beforeL.length) {
     app.appendChild(sec('', [ h('h2', { text: '✅ ' + t('sec_g') }),
-      h('div', { class: 'list' }, groups.g.map(function (x) { return h('div', {}, [h('b', { text: tx(x.it) }), h('span', { text: ageWords(x.a) || tx(D.tune && x.it.pre && x.it.pre.g || x.it.g) })]); })) ].concat(beforeL, [ serious ? null : stat(), seeQuotes() ])));
+      h('div', { class: 'list' }, groups.g.map(function (x) { return h('div', {}, [h('b', { text: tx(x.it) }), h('span', { text: ageWords(x.a) || tx(x.it.g) })]); })) ].concat(beforeL, [ serious ? null : stat(), seeQuotes() ])));
   } else if ((!serious && stat()) || seeQuotes()) app.appendChild(sec('', [serious ? null : stat(), seeQuotes()]));
   if (CFG.trust) app.appendChild(sec('trust', [ h('div', { class: 'stars', text: '★★★★★', 'aria-hidden': 'true' }), h('b', { text: CFG.trust.count + ' ' + t('trust1') }), h('span', { text: t(D.other ? 'trust2o' : 'trust2').replace('{y}', CFG.trust.since) }),
     D.other ? null : h('span', { class: 'ind', text: t('trust3') }), h('p', { class: 'small', text: t('trustS').replace('{y}', CFG.trust.since).replace('{t}', CFG.trust.through) }) ]));
