@@ -208,15 +208,15 @@ const OPTS=[
 ];
 const ITEMS=[
   {id:'thermo',name:'Smart thermostat',blurb:'Set your temperature from your phone. Helps keep your power bill down.',ratio:'4/3',expand:true,
-   slides:[['img/th-nest.jpg','Nest Learning Thermostat (4th gen)'],['img/th-ecobee.jpg','ecobee smart thermostat'],['img/th-touch.jpg','Honeywell touch-screen Wi-Fi thermostat'],['img/th-basic.jpg','Basic Wi-Fi thermostat']]},
-  {id:'duct',name:'Duct cleaning',blurb:'Less dust and cleaner air coming out of every vent.',ratio:'4/3',tag:'Photo',
-   slides:[['img/duct.jpg','Duct cleaning']]},
+   slides:[['img/thermo-ba.jpg','Old thermostat, then a smart one (example)','img/thermo-sq.jpg'],['img/th-nest.jpg','Nest Learning Thermostat (4th gen)'],['img/th-ecobee.jpg','ecobee smart thermostat'],['img/th-touch.jpg','Honeywell touch-screen Wi-Fi thermostat'],['img/th-basic.jpg','Basic Wi-Fi thermostat']]},
+  {id:'duct',name:'Duct cleaning',blurb:'Less dust and cleaner air coming out of every vent.',ratio:'4/3',tag:'',
+   slides:[['img/duct-ba.jpg','Duct cleaning: before and after','img/duct-sq.jpg']]},
   {id:'iaq',name:'Indoor air quality',blurb:'Whole-home purifier or UV light. Helps with dust, allergies, mold and odors.',ratio:'4/3',
    slides:[['img/iaq-purifier.jpg','Whole-home air purifier (goes in your ducts)'],['img/iaq-uv.jpg','UV light inside the AC']]},
   {id:'mini',name:'Mini split install',blurb:'Cool a garage, office or new room your main AC can’t reach.',ratio:'4/3',tag:'Photo',
    slides:[['img/mini.jpg','Mini split on a wall']]},
-  {id:'coil',name:'Coil cleaning',blurb:'Buildup on your indoor coil can restrict airflow and reduce cooling.',ratio:'1208/750',tag:'Before/after',
-   slides:[['img/coil.jpg','Coil cleaning: before and after']]}
+  {id:'coil',name:'Coil cleaning',blurb:'Buildup on your indoor coil can restrict airflow and reduce cooling.',ratio:'1208/750',tag:'',
+   slides:[['img/coil.jpg','Coil cleaning: before and after','img/coil-sq.jpg']]}
 ];
 ITEMS.forEach(it=>{it.slides.forEach(s=>s[0]='/extras/'+s[0])});
 const NAME={};ITEMS.forEach(it=>NAME[it.id]=it.name);
@@ -251,7 +251,7 @@ const list=document.getElementById('list');
 const st={idx:{},big:{},open:false};
 list.innerHTML=ITEMS.map(it=>{
   st.idx[it.id]=0;const n=it.slides.length;
-  const imgs=it.slides.map((s,j)=>`<img src="${s[0]}" alt="${esc(s[1])}" class="${j?'':'act'}"${j?' loading="lazy"':''}>`).join('');
+  const pics=k=>it.slides.map((s,j)=>`<img src="${k&&s[2]||s[0]}" alt="${esc(s[1])}" class="${j?'':'act'}"${j?' loading="lazy"':''}>`).join('');
   const opts=it.expand?`<div class="opts" data-opts><p style="margin:0;font-weight:700">Which one?</p>${OPTS.map(o=>`<button type="button" class="opt" data-opt="${o.id}"><span class="mk">○</span><span><b>${esc(o.name)}</b><small>${esc(o.desc)}</small></span></button>`).join('')}</div>`:'';
   const {regular,feedback,prefix='',suffix=''}=PRICES[it.id];
   const price=prefix+(DISC?feedback:regular)+suffix;
@@ -260,10 +260,10 @@ list.innerHTML=ITEMS.map(it=>{
     `<p class="report-note">Dirty or frozen indoor coils showed up in 8.5% of AC repair jobs.*</p><p class="report-note">*Based on a review of 3,009 completed AC repair jobs, mostly in Miami-Dade and Broward.</p>`:'';
   return `<article class="row" data-id="${it.id}">
     <div class="main">
-      <button type="button" class="th" data-big aria-label="See a bigger photo of ${esc(it.name)}">${imgs}<span class="tt">${n>1?'1/'+n:it.tag}</span></button>
+      <button type="button" class="th" data-big aria-label="See a bigger photo of ${esc(it.name)}">${pics(1)}${n>1||it.tag?`<span class="tt">${n>1?'1/'+n:it.tag}</span>`:''}</button>
       <div class="txt"><h2>${esc(it.name)}</h2><div class="prices">${comparison}<span class="price">${esc(price)}</span></div><p>${esc(it.blurb)}</p>${reportNote}</div>
     </div>
-    <div class="big" style="aspect-ratio:${it.ratio}">${imgs}<span class="cap">${esc(it.slides[0][1])}</span></div>
+    <div class="big" style="aspect-ratio:${it.ratio}">${pics()}<span class="cap">${esc(it.slides[0][1])}</span></div>
     ${opts}
     <div class="acts"><div class="links"><button type="button" class="lk" data-big aria-expanded="false">See photo</button></div>
     <button type="button" class="pick" data-pick>I want this</button></div>
