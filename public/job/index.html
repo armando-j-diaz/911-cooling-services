@@ -374,7 +374,7 @@ function visitUrl(d) { return API ? '?c=' + D.code + '&v=' + d : '/j/' + D.code 
 function jump(id) { return function (e) { e.preventDefault(); var el = document.getElementById(id); if (el) el.scrollIntoView(); }; }
 function wrongs(it, a) { var o = (a && it[a.s] && it[a.s].opts) || []; return o.filter(function (o) { return (a.p || []).indexOf(o.id) >= 0; }).concat(o.length && a.s === 'r' ? (a.x || []).map(function (w) { return { en: w, es: w, then: { kind: 'office' } }; }) : []); } // a.x = the tech's own words
 // Same rules as kindOf() in index.js and tech.html.
-function kindOf(it, a) { if (!a || a.s !== 'r') return ''; if (a.fx && it.r.opts) return 'fixed'; var k = wrongs(it, a).map(function (o) { return o.then.kind; }); k = k.indexOf('autho') >= 0 ? 'autho' : k.indexOf('office') >= 0 ? 'office' : k[0] || (it.r.then || {}).kind || ''; return D && D.tune && (k === 'office' || k === 'autho') ? 'claim' : D && D.always && k === 'office' ? 'autho' : k; }
+function kindOf(it, a) { if (a && a.fx && ((a.s === 'r' && it.r.opts) || (it.fix && a.s !== 'g'))) return 'fixed'; if (!a || a.s !== 'r') return ''; var k = wrongs(it, a).map(function (o) { return o.then.kind; }); k = k.indexOf('autho') >= 0 ? 'autho' : k.indexOf('office') >= 0 ? 'office' : k[0] || (it.r.then || {}).kind || ''; return D && D.tune && (k === 'office' || k === 'autho') ? 'claim' : D && D.always && k === 'office' ? 'autho' : k; }
 // A preseason check found something broken. The repair is a new request with American Home Shield, so we make that part easy (Armando, Dec 22). list: [[what, what is wrong], ...] in English, because they send it to them.
 function claimBox(list, day) {
   var say = '911 Cooling did my AC preseason check' + (day ? ' on ' + new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '') + ' and found a problem. ' + list.map(function (x) { return x[0] + ': ' + (x[1] || 'needs repair').toLowerCase() + '.'; }).join(' ');
@@ -390,7 +390,7 @@ function titleT() { return t(D && D.tune ? 'title_t' : 'title'); }
 function ageWords(a) { return a && a.yr ? t(a.s === 'g' ? 'ageG' : 'ageY').replace('{n}', Number(D.day.slice(0, 4)) - a.yr).replace('{y}', a.yr) : ''; } // read from the label on the unit
 function itemRow(x, s, color) {
   // What the tech tapped, or their own words. Never a ready-made description that could be wrong (Armando, Dec 18).
-  var hit = wrongs(x.it, x.a), wrong = hit.map(tx).join(', '), own = s === 'r' && x.it.r.opts, kind = own ? kindOf(x.it, x.a) : '';
+  var hit = wrongs(x.it, x.a), wrong = hit.map(tx).join(', '), own = s === 'r' && x.it.r.opts, kind = own || kindOf(x.it, x.a) === 'fixed' ? kindOf(x.it, x.a) : '';
   var ths = kind ? [{ kind: kind }] : hit.length ? hit.map(function (o) { return o.then; }) : [x.it[s].then], kids = [ h('h3', { text: tx(x.it) }), h('div', { class: 'state', text: ageWords(x.a) || wrong || (own && x.a.note) || tx(x.it[s]) }),
     x.a.note && x.it.id !== 'age' && !(own && !wrong) ? h('div', { class: 'note', text: x.a.note }) : null ];
   var ph = D.photos[x.it.id] || [];
@@ -398,7 +398,7 @@ function itemRow(x, s, color) {
   if (ph.length && !paired) kids.push(h('div', { class: 'photos' }, ph.map(function (id) { var src = API + '/j/' + D.code + '/p/' + id; return h('img', { src: src, alt: tx(x.it), loading: 'lazy', onclick: function () { zoom(src); } }); })));
   ths.forEach(function (th) {
     if (!th) return;
-    if (th.kind === 'fixed') kids.push(h('div', { class: 'out done', text: '✓ ' + t('fixed') }));
+    if (th.kind === 'fixed') kids.push(h('div', { class: 'out done', text: '✓ ' + (x.it.fix ? tx(x.it.fix) : t('fixed')) }));
     else if (th.kind === 'autho' && !D.closed) kids.push(h('div', { class: 'out autho' }, [h('span', { text: '❗' }), h('span', { text: t('autho') })]));
     else if (th.kind === 'claim') kids.push(h('div', { class: 'out autho' }, [h('span', { text: '❗' }), h('a', { href: '#fixit', style: 'color:inherit', text: t('claim'), onclick: jump('fixit') })]));
     else if ((th.kind === 'office' || th.kind === 'house') && !D.closed) kids.push(h('div', { class: 'out' , text: t(th.kind === 'office' ? 'officeL' : 'houseL') }));
@@ -482,7 +482,7 @@ function render() {
     if (old) kr.push(ageCard());
     var main = sec('', kr); main.id = 'main'; app.appendChild(main);
   } else if (old) app.appendChild(sec('', [ageCard()]));
-  if (groups.f.length) app.appendChild(sec('', [h('h2', { text: '🔧 ' + t('sec_f') })].concat(groups.f.map(function (x) { return itemRow(x, 'r', 'f'); }))));
+  if (groups.f.length) app.appendChild(sec('', [h('h2', { text: '🔧 ' + t('sec_f') })].concat(groups.f.map(function (x) { return itemRow(x, x.a.s, 'f'); }))));
   if ((D.finished || []).length) { var fs = sec('', [ h('h2', { text: '✨ ' + t('fnT') }) ].concat(D.finished.map(finBox))); fs.id = 'finished'; app.appendChild(fs); }
   if (groups.y.length) {
     var ky = [h('h2', { text: '👀 ' + t('sec_y') })];
