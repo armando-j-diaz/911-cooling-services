@@ -109,6 +109,9 @@
   .offer .tx{flex:1;min-width:0}
   .offer h3{font-size:18px;font-weight:700}
   .offer p{margin-top:2px;font-size:16px}
+  .offer.imp{display:block;padding:0;overflow:hidden} .imp .in{padding:12px 14px 14px} .side{display:flex;gap:12px;align-items:center}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:3px} .ba div{position:relative;height:100px;overflow:hidden} .ba img{width:100%;height:100%;object-fit:cover;display:block} .ba b{position:absolute;left:0;bottom:0;padding:2px 8px;font:700 13px/1.4 var(--head);color:#fff;background:#b8141a} .ba div + div b{background:#15803d}
+  .pic{flex:none;width:84px;height:84px;object-fit:cover;border-radius:2px;display:block} .pic.ic{display:grid;place-items:center;background:#eef3fa;font-size:36px;line-height:1}
   .rec{display:block;font-weight:700;font-size:14.5px;color:var(--g);margin-bottom:2px}
   .price{font-weight:700;margin-top:4px}
   .pick{display:block;width:100%;margin-top:10px;padding:10px;border-radius:2px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:16.5px}
@@ -158,7 +161,7 @@ var L = {
   en: { more:'More below', upMain:'Back to the main problem', upTop:'Back to the top', title:'Your AC service report', tech:'Technician', sum_f:'fixed', sum_g:'good', sum_y:'to watch', sum_r:'need attention',
     sec_r:'Needs attention', sec_f:'Fixed on this visit', fixed:'Fixed', officeL:'Our office is reviewing this and will contact you.', houseL:'The house is not giving the AC power. A licensed electrician has to fix that first.', ofc:'Our office is reviewing the repair and will contact you.', fxOk:'We fixed what was wrong, and nothing else needs fixing right now.', sec_y:'Keep an eye on', sec_g:'Looking good',
     clT:'How to get it fixed', clA:'A repair needs its own request with American Home Shield. It takes a few minutes:', cl1:'Open a repair request in the American Home Shield app or on their website.', cl2:'Tell them what we found. You can copy this:', cl3:'If you want us to do the repair, ask for 911 Cooling Services. They make the final choice.', clS:'They charge their usual service fee for a repair visit, and they decide what your plan covers.', clC:'Copy', clD:'✓ Copied', clB:'Go to American Home Shield', claim:'Needs a repair request with American Home Shield', title_t:'Your AC preseason check report', tuOk:'✅ Your AC is good to go. Nothing needs fixing right now.', tuY:'Nothing needs fixing right now. We did see something that could be better.', tuF:'Your AC is good to go. You only need a new air filter.', tu1:'We found 1 thing that needs a repair.', tuN:'We found {n} things that need a repair.',
-    didT:'What we did today', didK:'Preventive maintenance', nextT:'What happens next', next1:'We send American Home Shield the photos and details.', next2:'They decide what your plan covers.', next3:'If any part is not covered, we go over the price with you first. You decide.', next4:'We come back and finish.',
+    didT:'What we did today', didK:'Preventive maintenance', baB:'Before', baA:'After', nextT:'What happens next', next1:'We send American Home Shield the photos and details.', next2:'They decide what your plan covers.', next3:'If any part is not covered, we go over the price with you first. You decide.', next4:'We come back and finish.',
     autho:'Needs American Home Shield authorization',
     watch:'Working today. Nothing to do right now.',
     ageY:'About {n} years old', ageG:'Made in {y}', improve:'We can help:', seeImp:'see Improvements', excl:'American Home Shield member exclusive', upFold:'Thinking about a new AC? See your members-only price',
@@ -183,7 +186,7 @@ var L = {
   es: { more:'Hay más abajo', upMain:'Volver al problema principal', upTop:'Volver arriba', title:'El reporte de su aire', tech:'Técnico', sum_f:'arreglado', sum_g:'bien', sum_y:'para vigilar', sum_r:'por atender',
     sec_r:'Hay que atender esto', sec_f:'Arreglado en esta visita', fixed:'Arreglado', officeL:'Nuestra oficina lo está revisando y se comunicará con usted.', houseL:'La casa no le está dando corriente al aire. Primero lo tiene que arreglar un electricista con licencia.', ofc:'Nuestra oficina está revisando la reparación y se comunicará con usted.', fxOk:'Arreglamos lo que estaba mal y no hace falta nada más por ahora.', sec_y:'Para vigilar', sec_g:'Todo bien aquí',
     clT:'Cómo repararlo', clA:'La reparación se pide aparte con American Home Shield. Toma unos minutos:', cl1:'Pida la reparación en la aplicación o en la página de American Home Shield.', cl2:'Dígales lo que encontramos. Puede copiar esto (en inglés):', cl3:'Si quiere que la reparación la hagamos nosotros, pida a 911 Cooling Services. Ellos deciden a quién mandan.', clS:'Ellos cobran su tarifa normal por la visita de reparación y deciden qué cubre su plan.', clC:'Copiar', clD:'✓ Copiado', clB:'Ir a American Home Shield', claim:'Hay que pedirle la reparación a American Home Shield', title_t:'El reporte del chequeo de su aire', tuOk:'✅ Su aire está listo para la temporada. Por ahora no hay que arreglar nada.', tuY:'Por ahora no hay que arreglar nada. Sí vimos algo que podría estar mejor.', tuF:'Su aire está listo. Solo le hace falta un filtro nuevo.', tu1:'Encontramos 1 cosa que hay que reparar.', tuN:'Encontramos {n} cosas que hay que reparar.',
-    didT:'Lo que hicimos hoy', didK:'Mantenimiento preventivo', nextT:'Qué pasa ahora', next1:'Le mandamos las fotos y los detalles a American Home Shield.', next2:'Ellos deciden qué cubre su plan.', next3:'Si algo no está cubierto, primero le decimos cuánto cuesta y usted decide.', next4:'Volvemos y terminamos el trabajo.',
+    didT:'Lo que hicimos hoy', didK:'Mantenimiento preventivo', baB:'Antes', baA:'Después', nextT:'Qué pasa ahora', next1:'Le mandamos las fotos y los detalles a American Home Shield.', next2:'Ellos deciden qué cubre su plan.', next3:'Si algo no está cubierto, primero le decimos cuánto cuesta y usted decide.', next4:'Volvemos y terminamos el trabajo.',
     autho:'American Home Shield tiene que autorizarlo',
     watch:'Hoy funciona. Por ahora no hay que hacer nada.',
     ageY:'Tiene unos {n} años', ageG:'Fabricado en {y}', improve:'Le podemos ayudar:', seeImp:'vea las mejoras', excl:'Exclusivo para miembros de American Home Shield', upFold:'¿Está pensando en un aire nuevo? Vea su precio de miembro',
@@ -353,12 +356,13 @@ function quoteRow(q) {
     q.price ? h('div', { class: 'amt', text: q.price }) : h('p', { text: t('qNo') }),
     h('p', { class: 'small', text: t('qDay').replace('{d}', dayText(q.day)) }) ].concat(yesBox(q), q.yes ? [] : [off], [ techQuote(q) ])) ]);
 }
+// A real before and after on top, or one small photo next to the words. No photo: the icon in the same spot.
+function baBox(x) { return h('div', { class: 'ba' }, ['before', 'after'].map(function (k) { return h('div', {}, [ h('img', { src: API + '/imp/' + x.ba + '-' + k + '.webp', alt: '', width: '480', height: '300', loading: 'lazy' }), h('b', { text: t(k === 'before' ? 'baB' : 'baA') }) ]); })); }
+function pic(x) { return x.img ? h('img', { class: 'pic', src: API + '/imp/' + x.img + '.webp', alt: '', width: '300', height: '300', loading: 'lazy' }) : h('div', { class: 'pic ic', 'aria-hidden': 'true', text: x.icon || '•' }); }
 function offerRow(id, recommended) {
   var o = CFG.offers[id]; if (!o) return null;
-  return h('div', { class: 'offer' }, [ h('div', { class: 'ic', text: o.icon || '•' }), h('div', { class: 'tx' }, [
-    recommended ? h('span', { class: 'rec', text: t('rec') }) : null,
-    h('h3', { text: tx(o) }), h('p', { text: lang === 'es' ? o.blurb_es : o.blurb_en }),
-    o.price ? h('div', { class: 'price', text: o.price }) : null,
+  var words = h('div', { class: 'tx' }, [ recommended ? h('span', { class: 'rec', text: t('rec') }) : null, h('h3', { text: tx(o) }), h('p', { text: lang === 'es' ? o.blurb_es : o.blurb_en }), o.price ? h('div', { class: 'price', text: o.price }) : null ]);
+  return h('div', { class: 'offer imp' }, [ o.ba ? baBox(o) : null, h('div', { class: 'in' }, [ o.ba ? words : h('div', { class: 'side' }, [pic(o), words]),
     quotes().some(function (q) { return q.offer === id; }) ? h('a', { class: 'pick on', href: '#quotes', text: t('qHave'), onclick: jump(inline[id] ? 'q-' + id : 'quotes') }) : pickBtn(id, 'pick', t('pick'), t('picked')) ]) ]);
 }
 function dateText(iso) { try { return new Date(iso).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }); } catch (e) { return ''; } }
