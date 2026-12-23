@@ -314,7 +314,7 @@ function render() {
   else if (D.show.resched === 'call') more.push(h('p', { class: 'meta', style: 'margin-top:16px' }, [ t('reschedCall') + ' ', h('a', { href: 'tel:' + D.phoneTel, text: D.phone }), '.' ]));
   if (D.show.extras) more.push(extras());
   if (D.show.improve) more.push(h('a', { class: 'btn alt', href: reportUrl(D.reportCode, D.reportDay) + '#improvements', text: t('improve') }));
-  more.push(h('a', { class: 'btn alt', href: 'tel:' + D.phoneTel, text: t('call') + ' ' + D.phone }));
+  more.push(h('a', { class: 'btn alt', href: 'tel:' + D.phoneTel, text: t('call') + ' ' + D.phone.replace(/ /g, '\u00a0').replace(/-/g, '\u2011') }));
   var hasQ = D.quotes && D.quotes.length;
   app.appendChild(sec(hasQ || (D.visits && D.visits.length) || D.show.preExtras ? '' : 'last', more));
   if (hasQ) app.appendChild(quoteList());
