@@ -18,6 +18,7 @@
   @media (min-width:640px){.top img{height:66px} .tel .num{display:inline}}
   h1{font:800 28px/1.15 var(--head);color:var(--navy);text-align:center;margin:24px 0 6px;text-wrap:balance} .sub{text-align:center;color:var(--muted);margin:0}
   .card{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:14px 16px;margin:20px 0 0} .card dt{font:700 13px var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)} .card dd{margin:0 0 10px;font-weight:600;font-size:18px} .card dd:last-child{margin:0}
+  .card.next{margin-top:22px} .card.next dt{font-size:17px;letter-spacing:0;text-transform:none;color:var(--navy)} .card.next dd{font-weight:400;margin-bottom:14px} .card.next dd:last-child{margin:0}
   .btn{display:block;width:100%;margin-top:14px;padding:14px;border-radius:2px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 18px var(--head);cursor:pointer;text-align:center;text-decoration:none} .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
   .lnk{background:none;border:0;padding:10px 0;font:600 16px var(--body);color:var(--navy);text-decoration:underline;cursor:pointer}
   iframe{display:block;width:100%;border:0;min-height:620px;margin-top:8px} .c{text-align:center} .foot a{color:inherit} .foot{text-align:center;color:var(--muted);font-size:13.5px;padding:18px 0 30px}
@@ -37,9 +38,11 @@ var API = 'https://job-page.jetac.workers.dev';   /* empty on the server */
 var L = {
   en: { lang: 'Español', hi: 'Hi{f}, tell us about your AC', hiS: 'About 3 minutes. It helps your tech come prepared.', wb: 'Welcome back{n}', same: 'Is everything still the same?', addr: 'Address', phone: 'Phone', yes: 'Everything is the same', no: 'Something changed',
     sh: 'Almost done', shS: '3 quick questions. About 1 minute.', ch: 'Tell us what changed', chS: 'About 3 minutes.', back: 'Back', stuck: 'Form not showing? Open it here', got: 'We already have your form. Thank you{n}!', st: 'View your status page', again: 'I need to change something', tu: 'Hi{f}, let’s get ready for your AC preseason check', tuS: 'About 3 minutes. We already answered the first question for you.', tuSh: '3 quick questions. About 1 minute.', loading: 'Loading…', saving: 'Saving your form…',
+    ty: 'Thank you{n}! We got your info.', nx: 'What happens next', nx1: 'We’ll call and text you with your appointment time.', wk: 'We schedule weekend requests on Monday.', off: 'AC leaking or not cooling?', off1: 'Turn it off 4 hours before your visit, because if it’s frozen, your tech may not be able to check it.', q: 'Questions? Call or text',
     nf: 'We could not find that form. The link may be wrong. Call us at', busy: 'This page can’t load right now. Try again in a few minutes, or call us at' },
   es: { lang: 'English', hi: 'Hola{f}, cuéntenos de su aire', hiS: 'Son unos 3 minutos. Así el técnico llega preparado. El formulario está en inglés.', wb: 'Qué bueno verle de nuevo{n}', same: '¿Todo sigue igual?', addr: 'Dirección', phone: 'Teléfono', yes: 'Todo sigue igual', no: 'Algo cambió',
     sh: 'Ya casi', shS: 'Son 3 preguntas cortas, en inglés.', ch: 'Díganos qué cambió', chS: 'Son unos 3 minutos. El formulario está en inglés.', back: 'Volver', stuck: '¿No ve el formulario? Ábralo aquí', got: 'Ya tenemos su formulario. ¡Gracias{n}!', st: 'Ver su página de estado', again: 'Necesito cambiar algo', tu: 'Hola{f}, preparemos el chequeo de pretemporada de su aire', tuS: 'Son unos 3 minutos. Ya le contestamos la primera pregunta. El formulario está en inglés.', tuSh: 'Son 3 preguntas cortas, en inglés.', loading: 'Cargando…', saving: 'Guardando su formulario…',
+    ty: '¡Gracias{n}! Ya tenemos su información.', nx: 'Qué sigue ahora', nx1: 'Le llamaremos y le enviaremos un mensaje con la hora de su cita.', wk: 'Las solicitudes del fin de semana se programan el lunes.', off: '¿El aire gotea o no enfría?', off1: 'Apáguelo 4 horas antes de la visita, porque si está congelado, es posible que el técnico no pueda revisarlo.', q: '¿Preguntas? Llame o escriba al',
     nf: 'No encontramos ese formulario. Puede que el enlace esté mal. Llámenos al', busy: 'Esta página no carga en este momento. Inténtelo en unos minutos o llámenos al' }
 };
 var SHORT = '261217457437056', FULL = '261596245237059'; // the two live Jotforms. Their webhooks go to Intake-4 and Intake-2
@@ -49,7 +52,7 @@ function t(k) { return (L[lang][k] || L.en[k]).replace('{n}', D && D.first ? ', 
 function h(tag, attrs, kids) { var el = document.createElement(tag); for (var k in (attrs || {})) { if (attrs[k] == null) continue; if (k === 'class') el.className = attrs[k]; else if (k === 'text') el.textContent = attrs[k]; else if (k === 'on') el.addEventListener('click', attrs[k]); else el.setAttribute(k, attrs[k]); } (kids || []).forEach(function (c) { if (c) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); return el; }
 function formUrl(short) { var p = new URLSearchParams(short ? { wo: D.num } : { jobNum: D.num, address: D.address }); if (D.tune) p.set(short ? 'whatIssue' : 'q3_checkbox1', 'Pre-Season Check'); /* a preseason check: nothing is wrong, so that question comes answered */ return 'https://form.jotform.com/' + (short ? SHORT : FULL) + '?' + String(p).replace(/\+/g, '%20'); } // %20: Jotform does not turn a + back into a space for a checkbox, and then nothing is marked // the same names Intake-1 uses today
 function statusUrl(sent) { return (API ? '/status/?c=' + D.code : '/s/' + D.code) + (sent ? (API ? '&' : '?') + 'sent=1' : ''); }
-function go(v) { view = v; frame = null; render(); window.scrollTo(0, 0); }
+function go(v) { view = v; frame = null; gone = false; render(); window.scrollTo(0, 0); }
 // The form that is open never gets rebuilt when they switch languages, so nothing they typed is lost.
 // The thin trust bar under the logo. Only things we can prove. No warranty company's name, so it is right for everyone.
 function trustBar() { var b = document.getElementById('tb'), T = D && D.trust; b.hidden = !T; if (!T) return; var es = lang === 'es';
@@ -59,6 +62,9 @@ function render() {
   document.documentElement.lang = lang; document.getElementById('lang').textContent = t('lang');
   if (!D) { app.replaceChildren(h('p', { class: 'sub', style: 'margin-top:28px' }, FAIL ? [t(FAIL) + ' ', h('a', { href: 'tel:+13054499924', text: '(305) 449-9924' }), '.'] : [t('loading')])); return; }
   if (!view) view = D.sent ? 'sent' : D.repeat ? 'ask' : 'new';
+  if (view === 'sent' && D.next !== 'status') { var wk = /Sat|Sun/.test(new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'America/New_York' }));
+    return app.replaceChildren(h('h1', { text: t('ty') }), h('dl', { class: 'card next' }, [h('dt', { text: t('nx') }), h('dd', { text: t('nx1') + (wk ? ' ' + t('wk') : '') }), D.tune ? null : h('dt', { text: t('off') }), D.tune ? null : h('dd', { text: t('off1') })]),
+      h('p', { class: 'c', style: 'margin:20px 0 0' }, [t('q') + ' ', h('a', { href: 'tel:+13054499924', text: '(305) 449-9924' })]), h('p', { class: 'c' }, [h('button', { class: 'lnk', type: 'button', text: t('again'), on: function () { go('change'); } })])); }
   if (view === 'sent') return app.replaceChildren(h('h1', { text: t('got') }), h('a', { class: 'btn', href: statusUrl(false), text: t('st') }), h('p', { class: 'c' }, [h('button', { class: 'lnk', type: 'button', text: t('again'), on: function () { go('change'); } })]));
   if (view === 'ask') return app.replaceChildren(h('h1', { text: t('wb') }), h('p', { class: 'sub', text: t('same') }), h('dl', { class: 'card' }, [h('dt', { text: t('addr') }), h('dd', { text: D.show }), D.phone ? h('dt', { text: t('phone') }) : null, D.phone ? h('dd', { text: D.phone }) : null]),
     h('button', { class: 'btn', type: 'button', text: t('yes'), on: function () { go('short'); } }), h('button', { class: 'btn alt', type: 'button', text: t('no'), on: function () { go('change'); } }));
@@ -69,8 +75,9 @@ function render() {
   // The second time it loads is Jotform's own thank-you page (with an ad). Cover it for the moment it takes to open the status page. If it was something else, it comes back.
   frame.addEventListener('load', function () { if (++loads < 2) return; var f = this, p = h('p', { class: 'sub', role: 'status', style: 'margin-top:40px', text: t('saving') }); f.hidden = true; f.before(p); window.scrollTo(0, 0); setTimeout(function () { if (!gone) { p.remove(); f.hidden = false; } }, 4000); });
 }
-function sent() { // Jotform says the form went through: remember it, then their status page
+function sent() { // Jotform says the form went through: remember it, then the thank-you, or their status page once that is on (FORM_NEXT in config.js)
   if (gone) return; gone = true; var body = JSON.stringify({ code: D.code });
+  if (D.next !== 'status') { fetch(API + '/api/form-sent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, keepalive: true }).catch(function () {}); D.sent = true; return go('sent'); }
   var leave = function () { location.href = statusUrl(true); }, late = setTimeout(leave, 2500);
   fetch(API + '/api/form-sent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, keepalive: true }).catch(function () {}).then(function () { clearTimeout(late); leave(); });
 }
